@@ -61,16 +61,25 @@ final class SettingsController
             'response_time'           => $v->text('response_time', 1, 20, 'Antwortzeit'),
             'requests_closed_message' => $v->text('requests_closed_message', 10, 300, 'Hinweis bei geschlossenen Anfragen', true),
             'announcement'            => $v->text('announcement', 0, 200, 'Ankündigung'),
+            'maintenance_message'     => $v->text('maintenance_message', 10, 400, 'Text auf der Wartungsseite', true),
+            'maintenance_until'       => trim((string)($_POST['maintenance_until'] ?? '')),
         ];
+        if ($values['maintenance_until'] !== '' && !\DateTimeImmutable::createFromFormat('!Y-m-d\TH:i', $values['maintenance_until'])) {
+            $v->addError('maintenance_until', 'Ungültiges Datum.');
+        }
         if ($v->fails()) {
             fail_back($v->errors(), '/verwaltung');
         }
         foreach (Settings::TOGGLES as $key) {
             $values[$key] = ($_POST[$key] ?? '') === '1' ? '1' : '0';
         }
+        $was = Settings::on('maintenance');
         Settings::set($values);
         audit('staff:' . $staff['id'], 'settings_general');
-        flash('success', 'Gespeichert.');
+        if ($was !== ($values['maintenance'] === '1')) {
+            audit('staff:' . $staff['id'], $values['maintenance'] === '1' ? 'maintenance_on' : 'maintenance_off');
+        }
+        flash('success', $was !== ($values['maintenance'] === '1') ? ($values['maintenance'] === '1' ? 'Wartungsmodus ist an.' : 'Wartungsmodus ist aus – die Website ist wieder erreichbar.') : 'Gespeichert.');
         redirect('/verwaltung');
     }
 

@@ -24,6 +24,7 @@
   <script src="<?= e(asset('/assets/js/main.js')) ?>" defer></script>
 </head>
 <body>
+  <?php if (\App\Services\Maintenance::previewing()): ?><div class="maint-banner" role="status">🛠️ Wartungsmodus aktiv – nur du siehst die Website gerade.</div><?php endif ?>
   <canvas id="petals" aria-hidden="true"></canvas>
   <div class="progress" id="progress" aria-hidden="true"></div>
 

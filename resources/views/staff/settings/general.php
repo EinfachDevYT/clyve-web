@@ -8,6 +8,19 @@ $toggle = static function (string $key, string $label, string $hint) use ($setti
 
 <form class="stack-lg" action="/verwaltung" method="post">
   <?= csrf_field() ?>
+  <section class="panel glass stack" id="wartung">
+    <div class="row-between"><h2>Wartungsmodus</h2><?= $settings['maintenance'] === '1' ? '<span class="badge badge-warn">aktiv</span>' : '<span class="badge badge-muted">aus</span>' ?></div>
+    <?= $toggle('maintenance', 'Website in Wartung', 'Besucher sehen eine Wartungsseite. Staff-Bereich, Impressum, Datenschutz und die Lizenz-API für Bots laufen weiter.') ?>
+    <div class="grid-2">
+      <label class="field<?= invalid('maintenance_message') ?>"><span>Text auf der Wartungsseite</span>
+        <textarea name="maintenance_message" rows="3" maxlength="400"><?= e(old('maintenance_message', $settings['maintenance_message'])) ?></textarea><?= error_for('maintenance_message') ?></label>
+      <label class="field<?= invalid('maintenance_until') ?>"><span>Voraussichtlich bis <small class="muted">(optional, nur Anzeige)</small></span>
+        <input type="datetime-local" name="maintenance_until" value="<?= e(old('maintenance_until', $settings['maintenance_until'])) ?>"><?= error_for('maintenance_until') ?></label>
+    </div>
+    <?php if ($settings['maintenance'] === '1'): ?>
+      <p class="muted small">Selbst ansehen: <a href="<?= e(\App\Services\Maintenance::previewUrl((int)$user['id'])) ?>" target="_blank" rel="noopener noreferrer" class="maint-preview-link">Website im Wartungsmodus öffnen ↗</a> (Link gilt 15 Minuten, danach 8 Stunden in diesem Browser)</p>
+    <?php endif ?>
+  </section>
   <div class="grid-2 gap-lg align-start">
     <section class="panel glass stack">
       <h2>Aufträge</h2>

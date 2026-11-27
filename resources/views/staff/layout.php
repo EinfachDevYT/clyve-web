@@ -45,6 +45,7 @@
       </div>
     </aside>
     <main id="app" class="staff-main" data-swap="main">
+      <?php if (\App\Services\Maintenance::active()): ?><div class="notice notice-warn maint-staff">🛠️ <b>Wartungsmodus ist an</b> – Besucher sehen nur die Wartungsseite.<?php if (($user['role'] ?? '') === 'admin'): ?> <a href="/verwaltung#wartung">Ausschalten</a><?php endif ?></div><?php endif ?>
       <?php if ($flashes): ?>
         <div class="toasts" data-toasts>
           <?php foreach ($flashes as $f): ?><div class="toast toast-<?= e($f['type']) ?>" role="status"><?= e($f['msg']) ?></div><?php endforeach ?>

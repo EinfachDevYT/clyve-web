@@ -177,6 +177,12 @@ Page `/scripts` with framework filter and „Auf Tebex kaufen“. Products are m
 synced from your Tebex store with one click (`tebex.webstore_token`, `tebex.store_url`).
 Payment, licensing/escrow and receipts for buyers are handled by Tebex.
 
+## Maintenance mode
+
+Verwaltung → Allgemein → „Wartungsmodus“ or `php bin/maintenance.php on|off|status` puts the public site into
+maintenance (HTTP 503 page with your text and an optional "back at" time). The staff area, imprint, privacy policy,
+license API and cron keep working; admins get a preview link to see the site anyway.
+
 ## Backups & error alerts
 
 `bin/cron.php` also makes a daily, integrity-checked and compressed copy of the database in `storage/backups/`

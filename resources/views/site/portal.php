@@ -25,6 +25,7 @@ $hasServices = $user && \App\Services\Settings::on('hosting_customer_view') && D
   <script src="<?= e(asset('/assets/js/main.js')) ?>" defer></script>
 </head>
 <body class="is-staff is-portal">
+  <?php if (\App\Services\Maintenance::previewing()): ?><div class="maint-banner" role="status">🛠️ Wartungsmodus aktiv – nur du siehst die Website gerade.</div><?php endif ?>
   <div class="progress" id="progress" aria-hidden="true"></div>
   <div class="staff">
     <aside class="staff-side" data-swap="nav">

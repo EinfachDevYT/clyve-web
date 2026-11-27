@@ -12,6 +12,7 @@
   <script src="<?= e(asset('/assets/js/main.js')) ?>" defer></script>
 </head>
 <body class="is-staff is-portal">
+  <?php if (\App\Services\Maintenance::previewing()): ?><div class="maint-banner" role="status">🛠️ Wartungsmodus aktiv – nur du siehst die Website gerade.</div><?php endif ?>
   <main id="app" data-swap="main">
     <?php if ($flashes): ?>
       <div class="toasts" data-toasts>

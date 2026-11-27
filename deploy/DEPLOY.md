@@ -343,6 +343,20 @@ sudo systemctl reload php8.4-fpm
 
 Den Dateinamen durch das gewünschte Backup ersetzen. Passt etwas nicht, liegt der alte Stand in `storage/app.sqlite.vorher`.
 
+## Wartungsmodus
+
+Im Staff-Bereich unter Verwaltung → Allgemein → „Wartungsmodus“ – oder auf dem Server, z. B. während eines Updates:
+
+```bash
+sudo -u www-data php /var/www/clyve-web/bin/maintenance.php on "Kurze Pause für Updates." --bis "2026-11-27 18:00"
+```
+```bash
+sudo -u www-data php /var/www/clyve-web/bin/maintenance.php off
+```
+
+Besucher sehen dann eine Wartungsseite (HTTP 503). Staff-Bereich, Impressum, Datenschutz, die Lizenz-API für Bots
+und der Cronjob laufen weiter. Über den Link in den Einstellungen kannst du die Website trotzdem ansehen.
+
 ## Fehler-Meldungen
 
 Bei Serverfehlern (und fehlgeschlagenen Backups) schickt die Website eine Meldung an den Discord-Webhook aus

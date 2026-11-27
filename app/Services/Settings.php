@@ -33,11 +33,14 @@ final class Settings
         'staff_require_2fa'       => '0',
         'security_mails'          => '1',
         'error_alerts'            => '1',
+        'maintenance'             => '0',
+        'maintenance_message'     => 'Wir bringen gerade ein paar Neuerungen auf die Seite. In Kürze ist alles wieder erreichbar – danke für deine Geduld!',
+        'maintenance_until'       => '',
     ];
 
     public const TOGGLES = [
         'requests_open', 'type_fivem', 'type_web', 'type_bot', 'type_other',
-        'registration_open', 'registration_verify', 'tickets_enabled', 'shop_enabled',
+        'registration_open', 'registration_verify', 'tickets_enabled', 'shop_enabled', 'maintenance',
     ];
 
     public const HOSTING_TOGGLES = ['hosting_auto_suspend', 'hosting_api_enabled', 'hosting_notify_discord', 'hosting_customer_view'];
