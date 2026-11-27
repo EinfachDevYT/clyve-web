@@ -69,12 +69,31 @@
     <svg class="branch branch-f" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 110 C 260 60, 420 120, 620 80 S 980 40, 1200 90" />
     </svg>
-    <div class="footer-inner">
-      <a class="brand" href="/" aria-label="Clyve.dev"><img src="/assets/brand/clyve-logo.svg" alt="Clyve.dev" class="brand-logo brand-logo-lg" width="170" height="40"></a>
-      <p class="mono muted">Danke fürs Vorbeischauen — crafted in the void</p>
-      <nav class="footer-links">
-        <a href="https://github.com/EinfachDevYT" target="_blank" rel="noopener">GitHub</a>
+    <div class="footer-inner footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Clyve.dev"><img src="/assets/brand/clyve-logo.svg" alt="Clyve.dev" class="brand-logo brand-logo-lg" width="170" height="40"></a>
+        <p class="muted">FiveM-Scripts, Websites und Discord-Bots nach Maß – mit Festpreis, Kundenpanel und Support.</p>
+        <a class="pill pill-sm" href="/#anfrage">Projekt anfragen</a>
+      </div>
+      <nav class="footer-col" aria-label="Leistungen">
+        <h3>Leistungen</h3>
+        <a href="/?typ=fivem#anfrage">FiveM-Scripts</a>
+        <a href="/?typ=web#anfrage">Websites</a>
+        <a href="/?typ=bot#anfrage">Discord-Bots</a>
+        <?php if (\App\Services\Settings::on('shop_enabled')): ?><a href="/scripts">Script-Shop</a><?php endif ?>
+      </nav>
+      <nav class="footer-col" aria-label="Kunden">
+        <h3>Kunden</h3>
+        <a href="/login">Kundenpanel</a>
+        <a href="/registrieren">Konto erstellen</a>
+        <a href="/#ablauf">So läuft ein Auftrag</a>
+        <a href="/#faq">Häufige Fragen</a>
+      </nav>
+      <nav class="footer-col" aria-label="Kontakt &amp; Rechtliches">
+        <h3>Kontakt &amp; Recht</h3>
+        <?php if (($mail = (string)config('business.email', '')) !== ''): ?><a href="mailto:<?= e($mail) ?>"><?= e($mail) ?></a><?php endif ?>
         <a href="https://discord.com/users/267311011520970752" target="_blank" rel="noopener">Discord</a>
+        <a href="https://github.com/EinfachDevYT" target="_blank" rel="noopener">GitHub</a>
         <a href="/impressum">Impressum</a>
         <a href="/datenschutz">Datenschutz</a>
       </nav>

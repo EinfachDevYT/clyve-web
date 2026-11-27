@@ -17,6 +17,9 @@ final class HomeController
             'openTypes' => Settings::openTypes(),
             'details'   => RequestService::DETAILS,
             'settings'  => Settings::all(),
+            'products'  => Settings::on('shop_enabled')
+                ? \App\Core\Db::all('SELECT * FROM products WHERE active = 1 ORDER BY featured DESC, sort, title LIMIT 3')
+                : [],
         ], '');
     }
 

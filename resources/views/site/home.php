@@ -1,3 +1,8 @@
+<?php
+use App\Services\Tebex;
+$shop = \App\Services\Settings::on('shop_enabled');
+$check = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+?>
 <section id="start" class="hero" data-title="">
   <svg class="branch branch-l" viewBox="0 0 520 420" aria-hidden="true">
     <path d="M-20 30 C 120 60, 210 40, 300 120 S 420 230, 360 330" />
@@ -16,83 +21,115 @@
       <span class="grad">Einfach</span> umgesetzt.
     </h1>
     <p class="lead">
-      Ich entwickle <b>FiveM Scripts</b>, <b>Websites</b> und <b>Discord Bots</b> –
-      sauber, performant und genau so, wie du sie brauchst.
+      <b>FiveM-Scripts</b>, <b>Websites</b> und <b>Discord-Bots</b> nach Maß – mit Festpreis vor dem Start,
+      Fortschritt live im Kundenpanel und Support nach dem Release.
     </p>
-    <p class="typer mono" aria-live="polite"><span id="typer"></span><span class="caret">▍</span></p>
     <div class="hero-cta">
-      <a class="pill" href="#anfrage">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 15.2c-1.4 1.2-1.8 4.6-1.8 4.6s3.4-.4 4.6-1.8c.7-.8.6-2-.1-2.7a1.9 1.9 0 0 0-2.7-.1z"/><path d="M11.5 14 8 10.5a20 20 0 0 1 1.9-3.6C12.2 3.4 15.6 2.3 20 2.3c0 4.4-1.1 7.8-4.6 10.1A20 20 0 0 1 11.5 14z"/><path d="M8.4 11.2H4.2s.5-2.8 1.9-3.7"/><path d="M12.8 15.6v4.2s2.8-.5 3.7-1.9"/></g></svg>
-        Auftrag anfragen
-      </a>
-      <a class="pill pill-ghost" href="https://discord.com/users/267311011520970752" target="_blank" rel="noopener">Direkt auf Discord</a>
+      <a class="pill" href="#anfrage">Kostenloses Angebot anfragen</a>
+      <?php if ($shop): ?>
+        <a class="pill pill-ghost" href="/scripts">Fertige Scripts ansehen</a>
+      <?php else: ?>
+        <a class="pill pill-ghost" href="#leistungen">Leistungen ansehen</a>
+      <?php endif ?>
     </div>
-    <ul class="hero-facts mono">
-      <li><b>Saarland</b><span>Standort</span></li>
-      <li><b>Lua · Py · PHP · JS</b><span>Sprachen</span></li>
-      <li><b><?= e($settings['response_time']) ?></b><span>Antwortzeit</span></li>
+    <ul class="trust-row">
+      <li><?= $check ?>Festpreis vor Start</li>
+      <li><?= $check ?>Antwort in <?= e($settings['response_time']) ?></li>
+      <li><?= $check ?>Doku &amp; Einrichtung</li>
+      <li><?= $check ?>Support nach Release</li>
     </ul>
   </div>
 </section>
 
-<div class="divider" aria-hidden="true"><span></span><img src="/assets/img/blossom.svg" alt="" /><span></span></div>
-
 <section id="leistungen" class="section" data-title="Leistungen">
   <header class="section-head">
-    <p class="kicker mono">01 — Leistungen</p>
+    <p class="kicker mono">Leistungen</p>
     <h2>Was ich für dich baue</h2>
+    <p class="sub">Von der kleinen Anpassung bis zum kompletten System – individuell für dein Projekt.</p>
   </header>
 
   <div class="cards">
     <article class="card reveal" data-service="fivem">
       <div class="card-icon">🚗</div>
-      <h3>FiveM Scripts</h3>
-      <p>Performante Resources für Roleplay-Server – Jobs, NUI-Interfaces, Systeme &amp; Custom Props/Maps.</p>
+      <h3>FiveM-Scripts</h3>
+      <p>Jobs, Systeme und NUI-Oberflächen für deinen Roleplay-Server – performant und leicht anpassbar.</p>
       <ul class="ticks">
-        <li>ESX · QBCore · Qbox</li>
-        <li>Optimiert auf 0.00 ms Idle</li>
-        <li>Saubere Configs &amp; Locales</li>
+        <li>ESX, QBCore &amp; Qbox</li>
+        <li>Optimiert auf 0.00 ms im Leerlauf</li>
+        <li>Übersichtliche Config &amp; Übersetzungen</li>
       </ul>
+      <p class="card-fit"><b>Ideal für</b> Server, die sich von der Masse abheben wollen.</p>
       <a class="card-link" href="#anfrage" data-pick="fivem">Script anfragen →</a>
     </article>
 
     <article class="card reveal" data-service="web">
       <div class="card-icon">🌐</div>
       <h3>Websites</h3>
-      <p>Moderne Web-Plattformen mit Dashboards, Login &amp; Ticket-Systemen – auf Wunsch selbstgehostet.</p>
+      <p>Landingpages, Portale und Dashboards mit Login, Tickets und mehr – schnell, sicher und auf jedem Gerät.</p>
       <ul class="ticks">
-        <li>PHP · JavaScript · Tailwind</li>
         <li>Responsive &amp; schnell</li>
-        <li>Hosting &amp; Deployment</li>
+        <li>Login, Kundenbereich &amp; Admin</li>
+        <li>Einrichtung &amp; Hosting auf Wunsch</li>
       </ul>
+      <p class="card-fit"><b>Ideal für</b> Communities, Projekte und kleine Unternehmen.</p>
       <a class="card-link" href="#anfrage" data-pick="web">Website anfragen →</a>
     </article>
 
     <article class="card reveal" data-service="bot">
       <div class="card-icon">🤖</div>
-      <h3>Discord Bots</h3>
-      <p>discord.py Bots mit Cog-Struktur: Tickets, Bewerbungen, Verify, Welcome, Rollen &amp; mehr.</p>
+      <h3>Discord-Bots</h3>
+      <p>Tickets, Bewerbungen, Verify, Willkommen und Rollen – genau auf deinen Server zugeschnitten.</p>
       <ul class="ticks">
         <li>Slash-Commands &amp; Buttons</li>
         <li>Datenbank-Anbindung</li>
-        <li>24/7 Hosting möglich</li>
+        <li>24/7-Hosting inklusive möglich</li>
       </ul>
+      <p class="card-fit"><b>Ideal für</b> Discord-Server, die Arbeit automatisieren wollen.</p>
       <a class="card-link" href="#anfrage" data-pick="bot">Bot anfragen →</a>
+    </article>
+  </div>
+</section>
+
+<section id="vorteile" class="section section-tight" data-title="Warum Clyve.dev">
+  <header class="section-head">
+    <p class="kicker mono">Warum Clyve.dev</p>
+    <h2>Worauf du dich verlassen kannst</h2>
+  </header>
+  <div class="benefits">
+    <article class="benefit reveal">
+      <span class="benefit-icon" aria-hidden="true">💶</span>
+      <h3>Festpreis statt Überraschungen</h3>
+      <p>Du bekommst vor dem Start ein klares Angebot. Bezahlt wird in der Regel 50 % zum Start und 50 % bei Übergabe.</p>
+    </article>
+    <article class="benefit reveal">
+      <span class="benefit-icon" aria-hidden="true">📈</span>
+      <h3>Immer wissen, wo dein Projekt steht</h3>
+      <p>Status, Fortschritt in Prozent, Nachrichten und Angebote siehst du jederzeit in deinem Kundenpanel.</p>
+    </article>
+    <article class="benefit reveal">
+      <span class="benefit-icon" aria-hidden="true">🧩</span>
+      <h3>Sauber gebaut &amp; dokumentiert</h3>
+      <p>Strukturierter Code, übersichtliche Config und eine kurze Doku zur Einrichtung. Den Quellcode gibt es auf Wunsch gegen Aufpreis.</p>
+    </article>
+    <article class="benefit reveal">
+      <span class="benefit-icon" aria-hidden="true">🛟</span>
+      <h3>Support, auch nach dem Release</h3>
+      <p>Fehler in meinem Code behebe ich kostenlos. Für Fragen gibt es Tickets direkt im Kundenpanel.</p>
     </article>
   </div>
 </section>
 
 <section id="ablauf" class="section" data-title="Ablauf">
   <header class="section-head">
-    <p class="kicker mono">02 — Ablauf</p>
-    <h2>Von der Idee zum Release</h2>
+    <p class="kicker mono">Ablauf</p>
+    <h2>In vier Schritten zum Release</h2>
   </header>
 
   <ol class="steps">
     <li class="step reveal">
       <span class="step-n mono">01</span>
       <h3>Anfrage</h3>
-      <p>Du beschreibst dein Projekt über das Formular – je genauer, desto besser.</p>
+      <p>Du beschreibst dein Projekt über das Formular – kostenlos und unverbindlich.</p>
     </li>
     <li class="step reveal">
       <span class="step-n mono">02</span>
@@ -102,23 +139,97 @@
     <li class="step reveal">
       <span class="step-n mono">03</span>
       <h3>Entwicklung</h3>
-      <p>Regelmäßige Updates &amp; Previews, damit du immer weißt, wo das Projekt steht.</p>
+      <p>Du verfolgst den Fortschritt live und bekommst Zwischenstände zum Testen.</p>
     </li>
     <li class="step reveal">
       <span class="step-n mono">04</span>
       <h3>Übergabe</h3>
-      <p>Fertiges Projekt inkl. Einrichtung, kurzer Doku und Support nach Release.</p>
+      <p>Fertiges Projekt inkl. Einrichtung, Doku, Beleg und Support nach dem Release.</p>
     </li>
   </ol>
 </section>
 
-<div class="divider" aria-hidden="true"><span></span><img src="/assets/img/blossom.svg" alt="" /><span></span></div>
+<section id="kundenpanel" class="section section-tight" data-title="Kundenpanel">
+  <div class="panel-showcase">
+    <div class="panel-copy">
+      <p class="kicker mono">Kundenpanel</p>
+      <h2>Alles zu deinem Auftrag an einem Ort</h2>
+      <p class="sub">Nach deiner Anfrage hast du jederzeit den Überblick – ohne Nachrichten in fünf verschiedenen Chats.</p>
+      <ul class="panel-list">
+        <li><?= $check ?><span><b>Anfragen &amp; Angebote</b> – Verlauf, Rückfragen und Angebot mit einem Klick annehmen</span></li>
+        <li><?= $check ?><span><b>Fortschritt live</b> – Status und Prozent, sobald es losgeht</span></li>
+        <li><?= $check ?><span><b>Support-Tickets</b> – direkter Draht, auch nach dem Release</span></li>
+        <li><?= $check ?><span><b>Rechnungen als PDF</b> – jederzeit abrufbar</span></li>
+        <li><?= $check ?><span><b>Gehostete Bots</b> – Laufzeit und Status im Blick</span></li>
+      </ul>
+      <div class="hero-cta hero-cta-left">
+        <a class="pill" href="/registrieren">Kostenloses Konto erstellen</a>
+        <a class="pill pill-ghost" href="/login">Zum Kundenpanel</a>
+      </div>
+    </div>
+    <div class="panel-mock glass" aria-hidden="true">
+      <div class="mock-side">
+        <img src="/assets/brand/clyve-mark.svg" alt="" width="26" height="26">
+        <span class="is-on"></span><span></span><span></span><span></span>
+      </div>
+      <div class="mock-main">
+        <p class="mock-kicker mono">Meine Anfragen</p>
+        <div class="mock-card">
+          <div class="mock-row"><b>Ticket-Bot für Nova RP</b><span class="badge badge-info">In Arbeit</span></div>
+          <div class="mock-progress"><i></i></div>
+          <small>65 % · Zwischenstand zum Testen verfügbar</small>
+        </div>
+        <div class="mock-card">
+          <div class="mock-row"><b>Job-Script Mechaniker</b><span class="badge badge-ok">Angebot angenommen</span></div>
+          <small>Festpreis bestätigt · Start nächste Woche</small>
+        </div>
+        <div class="mock-card mock-card-dim">
+          <div class="mock-row"><b>Rechnung Q-2026-0004</b><span class="badge badge-ok">Bezahlt</span></div>
+          <small>PDF herunterladen</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<?php if ($shop && $products): ?>
+<section id="scripts" class="section section-tight" data-title="Scripts">
+  <header class="section-head">
+    <p class="kicker mono">Script-Shop</p>
+    <h2>Fertige Scripts – sofort einsatzbereit</h2>
+    <p class="sub">Kauf und Auslieferung laufen sicher über Tebex.</p>
+  </header>
+  <div class="product-grid product-grid-home">
+    <?php foreach ($products as $pr): ?>
+      <article class="product glass reveal">
+        <div class="product-media">
+          <?php if ($pr['image_url'] !== '' && Tebex::safeImage($pr['image_url']) !== ''): ?>
+            <img src="<?= e($pr['image_url']) ?>" alt="" loading="lazy" referrerpolicy="no-referrer">
+          <?php else: ?>
+            <img class="product-placeholder" src="/assets/brand/clyve-mark.svg" alt="">
+          <?php endif ?>
+        </div>
+        <div class="product-body">
+          <?php if ($pr['category']): ?><p class="kicker mono"><?= e($pr['category']) ?></p><?php endif ?>
+          <h3><?= e($pr['title']) ?></h3>
+          <?php if ($pr['summary']): ?><p class="muted"><?= e($pr['summary']) ?></p><?php endif ?>
+        </div>
+        <footer class="product-foot">
+          <b class="product-price"><?= e($pr['price_label']) ?></b>
+          <a class="card-link" href="/scripts">Details →</a>
+        </footer>
+      </article>
+    <?php endforeach ?>
+  </div>
+  <p class="center-cta"><a class="pill pill-ghost" href="/scripts">Alle Scripts ansehen</a></p>
+</section>
+<?php endif ?>
 
 <section id="anfrage" class="section" data-title="Auftrag anfragen">
   <header class="section-head">
-    <p class="kicker mono">03 — Anfrage</p>
+    <p class="kicker mono">Projekt anfragen</p>
     <h2>Erzähl mir von deinem Projekt</h2>
-    <p class="sub">Kostenlos &amp; unverbindlich. Ich antworte in der Regel innerhalb von <?= e($settings['response_time']) ?>. 🌸</p>
+    <p class="sub">Kostenlos &amp; unverbindlich – in 4 kurzen Schritten. Du bekommst in der Regel innerhalb von <?= e($settings['response_time']) ?> eine Antwort.</p>
   </header>
 
   <?php
@@ -270,27 +381,47 @@
 
 <section id="faq" class="section" data-title="FAQ">
   <header class="section-head">
-    <p class="kicker mono">04 — FAQ</p>
+    <p class="kicker mono">FAQ</p>
     <h2>Häufige Fragen</h2>
   </header>
 
   <div class="faq">
     <details class="glass reveal">
       <summary>Was kostet ein Projekt?</summary>
-      <p>Das hängt vom Umfang ab. Nach deiner Anfrage bekommst du einen transparenten Festpreis – ohne versteckte Kosten.</p>
+      <p>Das hängt vom Umfang ab. Nach deiner Anfrage bekommst du einen transparenten Festpreis – ohne versteckte Kosten. Die Anfrage selbst ist kostenlos und unverbindlich.</p>
     </details>
     <details class="glass reveal">
       <summary>Wie wird bezahlt?</summary>
       <p>Üblicherweise 50 % zum Start und 50 % bei Übergabe. Kleine Aufträge können auch komplett bei Übergabe bezahlt werden.</p>
     </details>
     <details class="glass reveal">
+      <summary>Wie verfolge ich den Stand meines Projekts?</summary>
+      <p>Über dein Kundenpanel – oder ohne Konto über den privaten Link aus deiner Bestätigungs-Mail. Dort siehst du Status, Fortschritt und alle Nachrichten.</p>
+    </details>
+    <details class="glass reveal">
       <summary>Bekomme ich den Quellcode?</summary>
-      <p>Ja. Du erhältst den vollständigen, unverschlüsselten Code – sauber strukturiert und kommentiert.</p>
+      <p>Auf Wunsch ja: Den vollständigen, offenen Quellcode (Open Source) gibt es gegen Aufpreis – sag es einfach in deiner Anfrage, dann steht es direkt im Angebot. Ohne diese Option bekommst du das fertige Projekt zur Nutzung, mit Config für alle wichtigen Einstellungen.</p>
     </details>
     <details class="glass reveal">
       <summary>Gibt es Support nach der Übergabe?</summary>
       <p>Klar. Bugs, die auf meinen Code zurückgehen, behebe ich kostenlos. Erweiterungen sprechen wir gerne separat ab.</p>
     </details>
+    <details class="glass reveal">
+      <summary>Kannst du meinen Discord-Bot auch hosten?</summary>
+      <p>Ja. Auf Wunsch läuft dein Bot bei mir rund um die Uhr – Laufzeit und Status siehst du im Kundenpanel, vor Ablauf bekommst du eine Erinnerung.</p>
+    </details>
   </div>
 </section>
-  
+
+<section class="section section-tight">
+  <div class="final-cta glass">
+    <div>
+      <h2>Bereit für dein Projekt?</h2>
+      <p class="muted">Beschreib kurz, was du brauchst – du bekommst ein unverbindliches Angebot mit Festpreis.</p>
+    </div>
+    <div class="hero-cta">
+      <a class="pill" href="#anfrage">Jetzt anfragen</a>
+      <a class="pill pill-ghost" href="https://discord.com/users/267311011520970752" target="_blank" rel="noopener">Auf Discord schreiben</a>
+    </div>
+  </div>
+</section>
