@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Controllers\Staff;
 
+use App\Controllers\Concerns\DiscordLinking;
 use App\Controllers\Concerns\SecuritySettings;
 use App\Core\Auth;
 use App\Core\Db;
@@ -13,6 +14,7 @@ use App\Services\Account;
 /** Personal settings of the signed-in staff member. */
 final class ProfileController
 {
+    use DiscordLinking;
     use SecuritySettings;
 
     protected function base(): string

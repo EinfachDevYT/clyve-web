@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Controllers\Site;
 
+use App\Controllers\Concerns\DiscordLinking;
 use App\Controllers\Concerns\SecuritySettings;
 use App\Core\Auth;
 use App\Core\Db;
@@ -14,6 +15,7 @@ use App\Services\CustomerProfile;
 /** Personal settings in the customer area: profile and security. */
 final class SettingsController
 {
+    use DiscordLinking;
     use SecuritySettings;
 
     protected function base(): string

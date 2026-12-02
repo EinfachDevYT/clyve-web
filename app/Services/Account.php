@@ -25,6 +25,8 @@ final class Account
         'codes_viewed'     => 'Wiederherstellungscodes angezeigt',
         'sessions_revoked' => 'Auf anderen Geräten abgemeldet',
         'email_verified'   => 'E-Mail-Adresse bestätigt',
+        'discord_linked'   => 'Discord-Konto verbunden',
+        'discord_unlinked' => 'Discord-Konto getrennt',
     ];
 
     private const TTL = ['reset' => 3600, 'invite' => 604800, 'email' => 86400, 'verify' => 172800];

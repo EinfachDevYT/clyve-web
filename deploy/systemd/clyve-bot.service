@@ -1,0 +1,27 @@
+# Clyve.dev Discord-Bot (discord/bot) als Dienst. Siehe discord/README.md → „Dauerhaft laufen lassen“.
+[Unit]
+Description=Clyve.dev Discord-Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=clyve-bot
+Group=clyve-bot
+WorkingDirectory=/opt/clyve-web/discord/bot
+EnvironmentFile=/opt/clyve-web/discord/bot/.env
+Environment=STATE_FILE=/var/lib/clyve-bot/state.json
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/clyve-bot-venv/bin/python /opt/clyve-web/discord/bot/main.py
+Restart=always
+RestartSec=10
+
+StateDirectory=clyve-bot
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadOnlyPaths=/opt/clyve-web
+
+[Install]
+WantedBy=multi-user.target

@@ -55,7 +55,7 @@
       <dt>Name</dt><dd><?= e(\App\Services\CustomerProfile::addressedName($customer)) ?></dd>
       <dt>Telefon</dt><dd><?= $customer['phone'] ? '<a href="tel:' . e(preg_replace('/[^\d+]/', '', $customer['phone'])) . '">' . e($customer['phone']) . '</a>' : '–' ?></dd>
       <dt>E-Mail</dt><dd class="kv-mail"><a href="mailto:<?= e($customer['email']) ?>"><?= str_replace('@', '@<wbr>', e($customer['email'])) ?></a></dd>
-      <dt>Discord</dt><dd<?= $customer['discord'] ? ' class="mono"' : '' ?>><?= e($customer['discord'] ?: '–') ?></dd>
+      <dt>Discord</dt><dd<?= $customer['discord'] ? ' class="mono"' : '' ?>><?= e($customer['discord'] ?: '–') ?><?php if ($customer['discord_id']): ?><br><span class="badge badge-ok" title="Discord-ID <?= e($customer['discord_id']) ?>">verknüpft</span><?php endif ?></dd>
       <dt>Firma</dt><dd><?= e($customer['company'] ?: '–') ?><?= $customer['vat_id'] ? '<br><small class="mono">USt-IdNr. ' . e($customer['vat_id']) . '</small>' : '' ?></dd>
       <dt>Anschrift</dt><dd><?php if (\App\Services\CustomerProfile::complete($customer)): ?><?= e(\App\Services\CustomerProfile::streetLine($customer)) ?><br><?php if ($customer['address_extra']): ?><?= e($customer['address_extra']) ?><br><?php endif ?><?= e($customer['zip']) ?> <?= e($customer['city']) ?><br><?= e($customer['country']) ?><?php else: ?><span class="badge badge-warn">fehlt</span><?php endif ?></dd>
       <dt>E-Mail bestätigt</dt><dd><?= $customer['email_verified_at'] ? '<span class="badge badge-ok">Ja</span>' : '<span class="badge badge-warn">Ausstehend</span>' ?></dd>
@@ -74,6 +74,9 @@
           <form action="/kunden/<?= (int)$customer['id'] ?>/bestaetigen" method="post" data-confirm="E-Mail-Adresse manuell als bestätigt markieren? Nur, wenn du sicher bist, dass sie dem Kunden gehört."><?= csrf_field() ?><button class="pill pill-sm pill-ghost pill-block" type="submit">E-Mail manuell bestätigen</button></form>
         <?php endif ?>
         <form action="/kunden/<?= (int)$customer['id'] ?>/passwort-link" method="post" data-confirm="Link zum Zurücksetzen des Passworts erstellen?"><?= csrf_field() ?><button class="pill pill-sm pill-ghost pill-block" type="submit">Passwort-Link erstellen</button></form>
+        <?php if ($customer['discord_id']): ?>
+          <form action="/kunden/<?= (int)$customer['id'] ?>/discord-trennen" method="post" data-confirm="Discord-Verknüpfung entfernen? Der Kunde verliert die Kunden-Rolle auf dem Server."><?= csrf_field() ?><button class="pill pill-sm pill-ghost pill-block" type="submit">Discord trennen</button></form>
+        <?php endif ?>
         <?php if ($customer['totp_enabled_at']): ?>
           <form action="/kunden/<?= (int)$customer['id'] ?>/2fa-reset" method="post" data-confirm="Zwei-Faktor-Anmeldung des Kunden zurücksetzen? Nur nach sicherer Identitätsprüfung!"><?= csrf_field() ?><button class="pill pill-sm pill-ghost pill-block" type="submit">2FA zurücksetzen</button></form>
         <?php endif ?>

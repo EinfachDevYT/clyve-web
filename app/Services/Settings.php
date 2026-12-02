@@ -37,6 +37,10 @@ final class Settings
         'maintenance_title'       => 'Wir sind gleich zurück 🌸',
         'maintenance_message'     => 'Wir bringen gerade ein paar Neuerungen auf die Seite. In Kürze ist alles wieder erreichbar – danke für deine Geduld!',
         'maintenance_until'       => '',
+        'bot_token_hash'          => '',
+        'bot_seen_at'             => '',
+        'bot_dm_customers'        => '1',
+        'bot_staff_resets'        => '1',
     ];
 
     public const TOGGLES = [

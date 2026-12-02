@@ -301,6 +301,12 @@ echo '*/5 * * * * www-data php /var/www/clyve-web/bin/cron.php' | sudo tee /etc/
 Ohne Cronjob läuft die Prüfung beim Öffnen des Staff-Bereichs und nach Lizenzabfragen mit, Erinnerungen kommen dann aber unregelmäßig.
 Wichtig: den Cronjob **nicht** als `root` laufen lassen.
 
+## Discord-Bot
+
+Der Bot in `discord/bot` (Regeln akzeptieren, Kunden-Rolle, `/konto`, Tickets im Team-Kanal, Kundenabfrage) läuft als
+eigener Dienst und spricht nur über `https://clyve.dev/api/v1/bot/…` mit der Website – er braucht keinen Zugriff auf
+Datenbank oder `storage/`. Einrichtung und systemd-Dienst: siehe **[discord/README.md](../discord/README.md)**.
+
 ## Backup
 
 Die Website sichert die Datenbank selbst: täglich ab 3 Uhr über denselben Cronjob wie oben (`bin/cron.php`).

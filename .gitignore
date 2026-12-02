@@ -5,3 +5,7 @@
 .idea/
 .vscode/
 __pycache__/
+discord/bot/.env
+discord/bot/state.json
+discord/bot/state.tmp
+__pycache__/

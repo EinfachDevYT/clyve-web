@@ -8,6 +8,7 @@ use App\Core\Db;
 use App\Core\RateLimiter;
 use App\Core\Validator;
 use App\Core\View;
+use App\Services\DiscordBot;
 use App\Services\Notifier;
 
 final class TicketController
@@ -56,6 +57,7 @@ final class TicketController
             return $id;
         });
         Notifier::newTicket(['id' => $id, 'subject' => $subject], $user, $body);
+        DiscordBot::ticketEvent('ticket.created', ['id' => $id], $body);
 
         flash('success', 'Ticket erstellt. Wir melden uns schnellstmöglich.');
         redirect('/konto/tickets/' . $id);
@@ -101,6 +103,7 @@ final class TicketController
             Db::exec("UPDATE tickets SET status = 'open', updated_at = datetime('now') WHERE id = ?", [$ticket['id']]);
         });
         Notifier::newTicket($ticket, $user, $body);
+        DiscordBot::ticketEvent('ticket.customer_reply', $ticket, $body);
         redirect($back);
     }
 
@@ -109,6 +112,7 @@ final class TicketController
         $user = Auth::require();
         $ticket = $this->owned(id_param($p), (int)$user['id']);
         Db::exec("UPDATE tickets SET status = 'closed', updated_at = datetime('now') WHERE id = ?", [$ticket['id']]);
+        DiscordBot::ticketEvent('ticket.status', $ticket, null, ['by_customer' => true]);
         flash('info', 'Ticket geschlossen.');
         redirect('/konto/tickets/' . $ticket['id']);
     }

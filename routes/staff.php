@@ -101,6 +101,8 @@ $router->post('/verwaltung/test-mail', [SettingsController::class, 'testMail']);
 $router->get('/verwaltung/integrationen', [SettingsController::class, 'integrations']);
 $router->post('/verwaltung/integrationen', [SettingsController::class, 'updateIntegrations']);
 $router->post('/verwaltung/discord-test', [SettingsController::class, 'testDiscord']);
+$router->post('/verwaltung/bot-token', [SettingsController::class, 'botToken']);
+$router->post('/verwaltung/bot', [SettingsController::class, 'updateBot']);
 $router->get('/verwaltung/hosting', [SettingsController::class, 'hosting']);
 $router->post('/verwaltung/hosting', [SettingsController::class, 'updateHosting']);
 $router->get('/verwaltung/backups', [SettingsController::class, 'backups']);
@@ -121,6 +123,7 @@ $router->post('/kunden/{id}/2fa-reset', [CustomerController::class, 'resetTwoFac
 $router->post('/kunden/{id}/bestaetigen', [CustomerController::class, 'verifyEmail']);
 $router->post('/kunden/{id}/passwort-link', [CustomerController::class, 'sendResetLink']);
 $router->post('/kunden/{id}/loeschen', [CustomerController::class, 'destroy']);
+$router->post('/kunden/{id}/discord-trennen', [CustomerController::class, 'unlinkDiscord']);
 
 $router->get('/einstellungen', [ProfileController::class, 'profile']);
 $router->post('/einstellungen', [ProfileController::class, 'updateProfile']);
@@ -134,5 +137,8 @@ $router->post('/einstellungen/sicherheit/2fa/deaktivieren', [ProfileController::
 $router->post('/einstellungen/sicherheit/2fa/codes', [ProfileController::class, 'renewCodes']);
 $router->post('/einstellungen/sicherheit/2fa/codes/anzeigen', [ProfileController::class, 'revealCodes']);
 $router->post('/einstellungen/sicherheit/abmelden', [ProfileController::class, 'revokeSessions']);
+$router->post('/einstellungen/discord/trennen', [ProfileController::class, 'unlinkDiscord']);
+$router->get('/discord/{token}', [ProfileController::class, 'showDiscordLink']);
+$router->post('/discord/{token}', [ProfileController::class, 'confirmDiscordLink']);
 
 return $router;

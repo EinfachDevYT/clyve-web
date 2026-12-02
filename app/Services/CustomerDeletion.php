@@ -49,6 +49,7 @@ final class CustomerDeletion
     {
         $id = (int)$customer['id'];
         $keep = self::mustKeep($customer);
+        $discordId = Db::value('SELECT discord_id FROM customers WHERE id = ?', [$id]);
 
         Db::transaction(static function () use ($id, $keep): void {
             // requests behind a receipt or service are business records; the rest goes
@@ -74,13 +75,16 @@ final class CustomerDeletion
                    email = ?, name = ?, password_hash = ?, discord = '', company = '', vat_id = '', phone = '',
                    salutation = '', first_name = '', last_name = '', street = '', house_number = '', address_extra = '',
                    zip = '', city = '', country = '', totp_secret = NULL, totp_enabled_at = NULL, totp_last_step = 0,
-                   email_verified_at = NULL, devlog_seen_at = NULL, password_changed_at = NULL,
+                   email_verified_at = NULL, devlog_seen_at = NULL, discord_id = NULL, discord_linked_at = NULL, password_changed_at = NULL,
                    session_version = session_version + 1, deleted_at = datetime('now')
                  WHERE id = ?",
                 ['geloescht-' . $id . '-' . bin2hex(random_bytes(4)) . '@invalid', 'Gelöschter Kunde #' . $id, password_hash(bin2hex(random_bytes(32)), PASSWORD_DEFAULT), $id]
             );
         });
 
+        if (is_string($discordId) && $discordId !== '') {
+            DiscordBot::event('unlink.customer', ['discord_id' => $discordId, 'account_id' => $id, 'closed' => true]);
+        }
         return $keep ? 'anonymised' : 'deleted';
     }
 

@@ -35,6 +35,8 @@ ROLES = [
     {"key": "dev", "name": "Developer", "color": 0x7C3AED, "hoist": True, "permissions": P.MANAGE_MESSAGES | P.MANAGE_THREADS | P.TIMEOUT},
     {"key": "support", "name": "Support", "color": 0xC4B5FD, "hoist": True, "permissions": P.MANAGE_MESSAGES | P.MANAGE_THREADS | P.TIMEOUT},
     {"key": "customer", "name": "Kunde", "color": 0xF0ABFC, "hoist": True, "permissions": 0},
+    # given by the bot (discord/bot) once someone clicks "Regeln akzeptieren" – unlocks everything below START
+    {"key": "member", "name": "Mitglied", "color": 0x8B7FA8, "permissions": 0},
     {"key": "bots", "name": "Bots", "color": 0x5F5578, "permissions": 0},
     {"key": "ping_devlog", "name": "Devlog-Ping", "color": 0x6D28D9, "mentionable": True, "permissions": 0},
     {"key": "ping_releases", "name": "Release-Ping", "color": 0x6D28D9, "mentionable": True, "permissions": 0},
@@ -42,14 +44,20 @@ ROLES = [
 ]
 
 # who may see / write
+# @everyone only sees 🌸 START (welcome, rules, info) until the rules are accepted → role "Mitglied"
 READ_ONLY = {"everyone": {"allow": P.VIEW | P.HISTORY | P.REACT, "deny": P.SEND | P.PUBLIC_THREADS | P.THREAD_SEND},
              "staff": {"allow": P.SEND}}
-OPEN = {"everyone": {"allow": P.VIEW | P.SEND | P.HISTORY | P.REACT | P.ATTACH | P.EMBED | P.THREAD_SEND}}
+MEMBERS_READ_ONLY = {"everyone": {"deny": P.VIEW | P.SEND | P.PUBLIC_THREADS | P.THREAD_SEND},
+                     "member": {"allow": P.VIEW | P.HISTORY | P.REACT},
+                     "staff": {"allow": P.VIEW | P.SEND}}
+OPEN = {"everyone": {"deny": P.VIEW},
+        "member": {"allow": P.VIEW | P.SEND | P.HISTORY | P.REACT | P.ATTACH | P.EMBED | P.THREAD_SEND | P.CONNECT | P.SPEAK},
+        "staff": {"allow": P.VIEW}}
 CUSTOMERS = {"everyone": {"deny": P.VIEW},
              "customer": {"allow": P.VIEW | P.SEND | P.HISTORY | P.REACT | P.ATTACH | P.EMBED},
              "staff": {"allow": P.VIEW | P.SEND}}
 TEAM = {"everyone": {"deny": P.VIEW},
-        "staff": {"allow": P.VIEW | P.SEND | P.HISTORY | P.ATTACH | P.EMBED | P.CONNECT | P.SPEAK}}
+        "staff": {"allow": P.VIEW | P.SEND | P.HISTORY | P.ATTACH | P.EMBED | P.CONNECT | P.SPEAK | P.THREAD_SEND}}
 
 
 def ch(key, name, type_, access, topic="", tags=None):
@@ -64,9 +72,9 @@ CATEGORIES = [
         ch("info", "💡・infos", "text", READ_ONLY, "Leistungen, Ablauf eines Auftrags und Support."),
     ]},
     {"name": "📣 NEWS", "channels": [
-        ch("news", "📣・ankündigungen", "news", READ_ONLY, "Neuigkeiten rund um Clyve.dev."),
-        ch("devlog", "📰・devlog", "news", READ_ONLY, "Neu · Verbessert · Behoben – direkt von der Website."),
-        ch("releases", "🚀・releases", "news", READ_ONLY, "Neue Scripts und Updates aus dem Shop."),
+        ch("news", "📣・ankündigungen", "news", MEMBERS_READ_ONLY, "Neuigkeiten rund um Clyve.dev."),
+        ch("devlog", "📰・devlog", "news", MEMBERS_READ_ONLY, "Neu · Verbessert · Behoben – direkt von der Website."),
+        ch("releases", "🚀・releases", "news", MEMBERS_READ_ONLY, "Neue Scripts und Updates aus dem Shop."),
     ]},
     {"name": "💬 COMMUNITY", "channels": [
         ch("chat", "💬・chat", "text", OPEN, "Allgemeiner Chat – sei nett zueinander. 🌸"),
@@ -87,6 +95,7 @@ CATEGORIES = [
     {"name": "🔒 TEAM", "channels": [
         ch("team_chat", "🔒・team-chat", "text", TEAM, "Intern."),
         ch("site_events", "🔔・website", "text", TEAM, "Neue Anfragen, Tickets und Hosting-Meldungen von der Website (Webhook)."),
+        ch("tickets", "🎫・tickets", "text", TEAM, "Website-Tickets live vom Bot – mit Antworten, Schließen und Verlauf. Ein Thread pro Ticket."),
         ch("mod_log", "🛡️・mod-log", "text", TEAM, "Discord-Systemmeldungen für Moderatoren."),
         ch("team_voice", "🔒 Team", "voice", TEAM),
     ]},
@@ -135,11 +144,11 @@ def messages(site):
                     "**4 · Keine geleakten Scripts** – Kein Teilen, Anbieten oder Anfragen von Leaks oder Cracks.",
                     "**5 · Keine Selbstjustiz** – Probleme mit anderen? Melde dich beim <@&team>.",
                     "**6 · Datenschutz** – Keine privaten Daten (eigene oder fremde) öffentlich posten.",
-                    "**7 · Support** – Kundensupport läuft über Tickets auf der Website, nicht per DM.",
+                    "**7 · Support** – Kundensupport läuft über Tickets auf der Website (`/ticket`), nicht per DM.",
                     "**8 · Discord-Regeln** – Es gelten die [Community-Richtlinien](https://discord.com/guidelines) "
                     "und [Nutzungsbedingungen](https://discord.com/terms).",
                 ]),
-                "footer": {"text": "Mit dem Schreiben auf diesem Server akzeptierst du die Regeln. Das Team kann Verstöße ahnden."},
+                "footer": {"text": "Klick unten auf „Regeln akzeptieren“, um alle Kanäle freizuschalten. Das Team kann Verstöße ahnden."},
             }],
         }],
         "info": [{
@@ -178,21 +187,13 @@ def messages(site):
 
 WELCOME_SCREEN = {
     "description": "FiveM-Scripts, Websites & Discord-Bots – engineered by EinfachDev. 🌸",
+    # only channels @everyone can see – the rest unlocks with "Regeln akzeptieren"
     "channels": [
-        ("rules", "Kurz die Regeln lesen", "📜"),
+        ("rules", "Regeln lesen & akzeptieren – schaltet alles frei", "📜"),
+        ("welcome", "Willkommen bei Clyve.dev", "🌸"),
         ("info", "Leistungen & Ablauf eines Auftrags", "💡"),
-        ("devlog", "Was sich gerade tut", "📰"),
-        ("help", "Fragen stellen", "❓"),
-        ("chat", "Mit der Community quatschen", "💬"),
     ],
 }
 
-ONBOARDING = {
-    "defaults": ["welcome", "rules", "info", "news", "devlog", "releases", "chat", "offtopic", "showcase", "help", "feedback"],
-    "title": "Worüber möchtest du benachrichtigt werden?",
-    "options": [
-        ("Devlogs", "Neue Features & Updates der Website", "📰", "ping_devlog"),
-        ("Script-Releases", "Neue Scripts im Shop", "🚀", "ping_releases"),
-        ("Ankündigungen", "Wichtige News", "📣", "ping_news"),
-    ],
-}
+# Discord's own onboarding needs channels everyone can write in, which the rules gate doesn't allow.
+# setup.py turns it off; the bot offers the ping roles (Devlog-Ping, …) after "Regeln akzeptieren" and via /pings.

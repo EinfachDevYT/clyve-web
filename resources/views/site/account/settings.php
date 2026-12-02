@@ -13,4 +13,5 @@
     <?php App\Core\View::partial('site/account/_profile_fields', ['c' => $user, 'emailField' => ob_get_clean()]) ?>
     <div><button class="pill" type="submit">Speichern</button></div>
   </form>
+  <?php App\Core\View::partial('shared/discord-card', ['user' => $user]) ?>
 <?php App\Core\View::partial('shared/security/_page', ['user' => $user, 'active' => 'profil', 'inner' => ob_get_clean()]) ?>
