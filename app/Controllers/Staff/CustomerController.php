@@ -95,6 +95,15 @@ final class CustomerController
         redirect($result === 'deleted' ? '/kunden' : $back);
     }
 
+    public function unlinkDiscord(array $p): void
+    {
+        $admin = Auth::requireAdmin();
+        $customer = Db::one('SELECT * FROM customers WHERE id = ?', [id_param($p)]) ?? abort(404);
+        \App\Services\DiscordBot::unlink('customer', (int)$customer['id'], 'staff:' . $admin['id']);
+        flash('success', 'Discord-Verknüpfung entfernt.');
+        redirect('/kunden/' . $customer['id']);
+    }
+
     public function sendResetLink(array $p): void
     {
         $admin = Auth::requireAdmin();

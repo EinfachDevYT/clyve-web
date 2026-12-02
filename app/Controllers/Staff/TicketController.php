@@ -8,6 +8,7 @@ use App\Core\Auth;
 use App\Core\Db;
 use App\Core\Validator;
 use App\Core\View;
+use App\Services\DiscordBot;
 
 final class TicketController
 {
@@ -62,6 +63,7 @@ final class TicketController
             Db::exec("INSERT INTO ticket_messages (ticket_id, author_type, author_id, body) VALUES (?, 'staff', ?, ?)", [$ticket['id'], $staff['id'], $body]);
             Db::exec("UPDATE tickets SET status = ?, updated_at = datetime('now') WHERE id = ?", [$close ? 'closed' : 'answered', $ticket['id']]);
         });
+        DiscordBot::ticketEvent('ticket.staff_reply', $ticket, $body, ['staff_name' => $staff['name'], 'via' => 'web']);
         flash('success', 'Antwort gesendet.');
         redirect($back);
     }
@@ -76,6 +78,7 @@ final class TicketController
         }
         Db::exec("UPDATE tickets SET status = ?, updated_at = datetime('now') WHERE id = ?", [$status, $ticket['id']]);
         audit('staff:' . $staff['id'], 'ticket_status', "#{$ticket['id']} {$status}");
+        DiscordBot::ticketEvent('ticket.status', $ticket, null, ['staff_name' => $staff['name']]);
         redirect('/tickets/' . $ticket['id']);
     }
 

@@ -21,7 +21,7 @@ import urllib.request
 import uuid
 from pathlib import Path
 
-from server import CATEGORIES, ONBOARDING, P, ROLES, WELCOME_SCREEN, messages
+from server import CATEGORIES, P, ROLES, WELCOME_SCREEN, messages
 
 API = os.environ.get("DISCORD_API", "https://discord.com/api/v10").rstrip("/")
 TOKEN = os.environ.get("DISCORD_TOKEN", "")
@@ -156,6 +156,7 @@ def main():
                 out.append({"id": target, "type": kind, "allow": str(rule.get("allow", 0)), "deny": str(rule.get("deny", 0))})
 
         add(guild_id, access.get("everyone"))
+        add(role_ids["member"], access.get("member"))
         add(role_ids["customer"], access.get("customer"))
         for sid in staff:
             add(sid, access.get("staff"))
@@ -223,11 +224,10 @@ def main():
         soft("Willkommensbildschirm", lambda: api("PATCH", f"/guilds/{guild_id}/welcome-screen", {
             "enabled": True, "description": WELCOME_SCREEN["description"],
             "welcome_channels": [{"channel_id": ids[k], "description": d, "emoji_name": e} for k, d, e in WELCOME_SCREEN["channels"]]}))
-        soft("Onboarding (Ping-Rollen)", lambda: api("PUT", f"/guilds/{guild_id}/onboarding", {
-            "enabled": True, "mode": 0, "default_channel_ids": [ids[k] for k in ONBOARDING["defaults"] if k in ids],
-            "prompts": [{"type": 0, "title": ONBOARDING["title"], "single_select": False, "required": False, "in_onboarding": True,
-                         "options": [{"title": t, "description": d, "emoji_name": e, "role_ids": [role_ids[r]], "channel_ids": []}
-                                     for t, d, e, r in ONBOARDING["options"]]}]}))
+        # the bot's rules gate replaces Discord onboarding (it needs channels @everyone can write in)
+        soft("Onboarding ausschalten", lambda: api("PUT", f"/guilds/{guild_id}/onboarding", {
+            "enabled": False, "mode": 0, "prompts": [],
+            "default_channel_ids": [ids[k] for k in ("welcome", "rules", "info") if k in ids]}))
 
     # ---------- messages ----------
     def fill(v):
@@ -276,9 +276,10 @@ def main():
 ⚠️  Community ist aus: Ankündigungs- und Forenkanäle wurden als Textkanäle angelegt.
    Aktiviere Community in den Servereinstellungen und starte das Skript erneut.
 """) + f"""
-Weitere Schritte (nur im Discord-Client möglich):
-   • Dir selbst die Rolle „{ROLES[0]['name']}“ geben, Kunden die Rolle „Kunde“
-   • Den Bot danach wieder entfernen – er wird nur für das Setup gebraucht
+Weitere Schritte:
+   • Dir selbst die Rollen „{ROLES[0]['name']}“ und „Mitglied“ geben
+   • Den Bot laufen lassen: discord/bot (siehe discord/README.md) – er vergibt „Mitglied“ nach dem
+     Akzeptieren der Regeln und „Kunde“ automatisch an verknüpfte Kundenkonten
 """)
 
 

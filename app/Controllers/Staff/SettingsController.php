@@ -398,7 +398,51 @@ final class SettingsController
             'hasDevlogHook' => Settings::hasSecret('devlog_webhook'),
             'tebex'      => (array)config('tebex', []),
             'imageHosts' => Tebex::imageHosts(),
+            'bot'        => [
+                'enabled'  => \App\Services\DiscordBot::enabled(),
+                'online'   => \App\Services\DiscordBot::online(),
+                'seen'     => Settings::get('bot_seen_at'),
+                'token'    => $this->takeBotToken(),
+                'api'      => \App\Services\Account::baseUrl('customer'),
+                'linked'   => (int)\App\Core\Db::value('SELECT COUNT(*) FROM customers WHERE discord_id IS NOT NULL'),
+                'staff'    => (int)\App\Core\Db::value('SELECT COUNT(*) FROM staff WHERE discord_id IS NOT NULL AND active = 1'),
+            ],
         ], 'Integrationen');
+    }
+
+    private function takeBotToken(): ?string
+    {
+        $token = $_SESSION['_bot_token'] ?? null;
+        unset($_SESSION['_bot_token']);
+        return is_string($token) ? $token : null;
+    }
+
+    /** Creates (or revokes) the API token of the Discord bot. Shown exactly once. */
+    public function botToken(): void
+    {
+        $staff = Auth::requireAdmin();
+        if (($_POST['revoke'] ?? '') === '1') {
+            \App\Services\DiscordBot::revoke();
+            audit('staff:' . $staff['id'], 'bot_token_revoked');
+            flash('success', 'Bot-Token widerrufen – der Bot hat keinen Zugriff mehr.');
+        } else {
+            $_SESSION['_bot_token'] = \App\Services\DiscordBot::newToken();
+            audit('staff:' . $staff['id'], 'bot_token_created');
+            flash('success', 'Neuer Bot-Token erstellt. Ein alter Token funktioniert ab sofort nicht mehr.');
+        }
+        redirect('/verwaltung/integrationen');
+    }
+
+    public function updateBot(): void
+    {
+        $staff = Auth::requireAdmin();
+        Settings::set([
+            'bot_dm_customers' => ($_POST['bot_dm_customers'] ?? '') === '1' ? '1' : '0',
+            'bot_staff_resets' => ($_POST['bot_staff_resets'] ?? '') === '1' ? '1' : '0',
+        ]);
+        audit('staff:' . $staff['id'], 'settings_bot');
+        flash('success', 'Bot-Einstellungen gespeichert.');
+        redirect('/verwaltung/integrationen');
     }
 
     public function updateIntegrations(): void

@@ -42,3 +42,40 @@
 <?php if ($hasWebhook): ?>
   <form class="mt" action="/verwaltung/discord-test" method="post"><?= csrf_field() ?><button class="pill pill-sm pill-ghost" type="submit">Test-Nachricht an Discord senden</button></form>
 <?php endif ?>
+
+<section class="panel glass stack mt" id="bot">
+  <div class="row-between">
+    <h2>Discord-Bot</h2>
+    <?php if (!$bot['enabled']): ?><span class="badge badge-muted">aus</span>
+    <?php elseif ($bot['online']): ?><span class="badge badge-ok">online</span>
+    <?php else: ?><span class="badge badge-warn"><?= $bot['seen'] !== '' ? 'zuletzt ' . e(date_de($bot['seen'], true)) : 'noch nie verbunden' ?></span><?php endif ?>
+  </div>
+  <p class="muted small">Der Bot aus <code>discord/bot</code> verbindet den Discord-Server mit der Website: Regeln akzeptieren → Mitglied, verknüpfte Kundenkonten bekommen automatisch die Rolle „Kunde“, Tickets erscheinen im Team-Kanal und können dort beantwortet werden, Team-Mitglieder fragen Kunden ab und schicken z. B. Passwort-Links. Einrichtung: siehe <code>discord/README.md</code>.</p>
+
+  <?php if ($bot['token']): ?>
+    <div class="notice stack"><b>Dein Bot-Token – wird nur jetzt angezeigt</b>
+      <span class="small">In die <code>.env</code> des Bots eintragen: <code>CLYVE_API_URL=<?= e($bot['api']) ?></code> und:</span>
+      <code class="mono small break">CLYVE_API_TOKEN=<?= e($bot['token']) ?></code>
+      <div><button type="button" class="chip-btn" data-copy="<?= e($bot['token']) ?>">Token kopieren</button></div></div>
+  <?php endif ?>
+
+  <?php if ($bot['enabled']): ?>
+    <dl class="kv">
+      <dt>Verknüpfte Kunden</dt><dd><?= $bot['linked'] ?></dd>
+      <dt>Verknüpfte Team-Mitglieder</dt><dd><?= $bot['staff'] ?></dd>
+    </dl>
+    <form class="stack" action="/verwaltung/bot" method="post">
+      <?= csrf_field() ?>
+      <label class="consent"><input type="checkbox" name="bot_dm_customers" value="1"<?= \App\Services\Settings::on('bot_dm_customers') ? ' checked' : '' ?>><span>Kunden per Discord-DM benachrichtigen, wenn das Team auf ihr Ticket antwortet</span></label>
+      <label class="consent"><input type="checkbox" name="bot_staff_resets" value="1"<?= \App\Services\Settings::on('bot_staff_resets') ? ' checked' : '' ?>><span>Auch Mitarbeiter (nicht nur Admins) dürfen per Bot Passwort-Links an Kunden schicken – der Link geht immer nur an die E-Mail-Adresse des Kunden</span></label>
+      <div><button class="pill pill-sm" type="submit">Speichern</button></div>
+    </form>
+  <?php endif ?>
+
+  <div class="row-gap">
+    <form action="/verwaltung/bot-token" method="post"<?= $bot['enabled'] ? ' data-confirm="Neuen Token erstellen? Der alte funktioniert dann nicht mehr."' : '' ?>><?= csrf_field() ?><button class="pill pill-sm<?= $bot['enabled'] ? ' pill-ghost' : '' ?>" type="submit"><?= $bot['enabled'] ? 'Neuen Token erstellen' : 'Bot-Token erstellen' ?></button></form>
+    <?php if ($bot['enabled']): ?>
+      <form action="/verwaltung/bot-token" method="post" data-confirm="Bot-Token widerrufen? Der Bot verliert sofort den Zugriff."><?= csrf_field() ?><input type="hidden" name="revoke" value="1"><button class="pill pill-sm pill-ghost" type="submit">Token widerrufen</button></form>
+    <?php endif ?>
+  </div>
+</section>

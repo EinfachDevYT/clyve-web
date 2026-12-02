@@ -58,6 +58,9 @@ $router->post('/konto/einstellungen/sicherheit/2fa/deaktivieren', [SettingsContr
 $router->post('/konto/einstellungen/sicherheit/2fa/codes', [SettingsController::class, 'renewCodes']);
 $router->post('/konto/einstellungen/sicherheit/abmelden', [SettingsController::class, 'revokeSessions']);
 $router->post('/konto/einstellungen/konto-schliessen', [SettingsController::class, 'closeAccount']);
+$router->post('/konto/einstellungen/discord/trennen', [SettingsController::class, 'unlinkDiscord']);
+$router->get('/konto/discord/{token}', [SettingsController::class, 'showDiscordLink']);
+$router->post('/konto/discord/{token}', [SettingsController::class, 'confirmDiscordLink']);
 
 $router->get('/konto/tickets', [TicketController::class, 'index']);
 $router->get('/konto/tickets/neu', [TicketController::class, 'create']);

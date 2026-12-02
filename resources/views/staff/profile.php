@@ -18,5 +18,6 @@
       <dt>Zwei-Faktor</dt><dd><?= $user['has_2fa'] ? '<span class="badge badge-ok">Aktiv</span>' : '<a href="/einstellungen/sicherheit/2fa">Jetzt einrichten →</a>' ?></dd>
     </dl>
   </section>
+  <?php App\Core\View::partial('shared/discord-card', ['user' => $user]) ?>
 </div>
 <?php App\Core\View::partial('shared/security/_page', ['user' => $user, 'active' => 'profil', 'inner' => ob_get_clean()]) ?>
