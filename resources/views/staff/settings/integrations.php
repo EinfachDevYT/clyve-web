@@ -50,11 +50,11 @@
     <?php elseif ($bot['online']): ?><span class="badge badge-ok">online</span>
     <?php else: ?><span class="badge badge-warn"><?= $bot['seen'] !== '' ? 'zuletzt ' . e(date_de($bot['seen'], true)) : 'noch nie verbunden' ?></span><?php endif ?>
   </div>
-  <p class="muted small">Der Bot aus <code>discord/bot</code> verbindet den Discord-Server mit der Website: Regeln akzeptieren → Mitglied, verknüpfte Kundenkonten bekommen automatisch die Rolle „Kunde“, Tickets erscheinen im Team-Kanal und können dort beantwortet werden, Team-Mitglieder fragen Kunden ab und schicken z. B. Passwort-Links. Einrichtung: siehe <code>discord/README.md</code>.</p>
+  <p class="muted small">Der Bot (Repository <code>clyve-bot</code>) verbindet den Discord-Server mit der Website: Regeln akzeptieren → Mitglied, verknüpfte Kundenkonten bekommen automatisch die Rolle „Kunde“, Tickets erscheinen im Team-Kanal und können dort beantwortet werden, Team-Mitglieder fragen Kunden ab und schicken z. B. Passwort-Links. Einrichtung: siehe README von <code>clyve-bot</code>.</p>
 
   <?php if ($bot['token']): ?>
     <div class="notice stack"><b>Dein Bot-Token – wird nur jetzt angezeigt</b>
-      <span class="small">In die <code>.env</code> des Bots eintragen: <code>CLYVE_API_URL=<?= e($bot['api']) ?></code> und:</span>
+      <span class="small">In die <code>.env</code> von clyve-bot eintragen: <code>CLYVE_API_URL=<?= e($bot['api']) ?></code> und:</span>
       <code class="mono small break">CLYVE_API_TOKEN=<?= e($bot['token']) ?></code>
       <div><button type="button" class="chip-btn" data-copy="<?= e($bot['token']) ?>">Token kopieren</button></div></div>
   <?php endif ?>

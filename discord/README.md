@@ -5,7 +5,7 @@ Two parts:
 | | What | Runs |
 |---|---|---|
 | `setup.py` | builds the server once: roles, channels, permissions, artwork, welcome texts, webhooks | once, again after changes to `server.py` |
-| `bot/` | the Clyve bot, synced with the website: rules gate, customer role, `/konto`, tickets, staff tools | permanently (systemd) |
+| [clyve-bot](https://github.com/EinfachDevYT/clyve-bot) | the Clyve bot (own repo), synced with the website: rules gate, customer role, `/konto`, tickets, staff tools | permanently (Docker/systemd) |
 
 ## What the bot does
 
@@ -61,61 +61,16 @@ Existing members then need to click „Regeln akzeptieren“ once – or give th
 
 ## 2. Bot
 
+The bot lives in its own repository: **[EinfachDevYT/clyve-bot](https://github.com/EinfachDevYT/clyve-bot)** –
+setup, Docker/systemd and the full command list are in its README. Short version:
+
 1. Website: Staff → **Verwaltung → Integrationen → Discord-Bot → „Bot-Token erstellen“** (shown once).
-2. Configure:
+2. In clyve-bot: `.env` with `DISCORD_TOKEN` (same bot as above), `GUILD_ID`, `CLYVE_API_URL=https://clyve.dev`,
+   `CLYVE_API_TOKEN`, then start it (`python bot/main.py`, Docker or systemd).
+3. Every team member: `/team verknuepfen` once and confirm in the staff area.
 
-```bash
-cp discord/bot/.env.example discord/bot/.env
-```
-
-   Fill in `DISCORD_TOKEN` (same bot as above), `GUILD_ID`, `CLYVE_API_URL` (`https://clyve.dev`) and `CLYVE_API_TOKEN`.
-   Roles/channels are found by the names from `server.py`; IDs can be set in `.env` if you renamed them.
-3. Start (Python 3.10+):
-
-```bash
-python3 -m venv .venv && .venv/bin/pip install -r discord/bot/requirements.txt
-```
-```bash
-.venv/bin/python discord/bot/main.py
-```
-
-On start the bot registers its slash commands on the server and posts the „Regeln akzeptieren“ button in 📜・regeln
-if it isn't there yet. The integration page on the website then shows the bot as **online**.
-
-4. In Discord (as admin): `/setup panel` in e.g. 💡・infos posts a customer panel (Mein Konto · Konto verknüpfen · Ticket erstellen).
-   `/setup regeln` re-posts the rules button, `/setup sync` compares all customer roles now.
-5. Every team member: `/team verknuepfen` once and confirm in the staff area.
-
-### Permanently (systemd)
-
-```bash
-sudo useradd --system --home /var/lib/clyve-bot clyve-bot
-```
-```bash
-sudo python3 -m venv /opt/clyve-bot-venv && sudo /opt/clyve-bot-venv/bin/pip install -r /opt/clyve-web/discord/bot/requirements.txt
-```
-```bash
-sudo cp /opt/clyve-web/deploy/systemd/clyve-bot.service /etc/systemd/system/ && sudo systemctl enable --now clyve-bot
-```
-
-Paths in the unit assume the repository in `/opt/clyve-web` – adjust if needed. `.env` must be readable for `clyve-bot`
-(`sudo chown root:clyve-bot discord/bot/.env && sudo chmod 640 discord/bot/.env`). Logs: `journalctl -u clyve-bot -f`.
-
-### Commands
-
-| Command | Who | |
-|---|---|---|
-| `/konto` | everyone | own customer overview |
-| `/verknuepfen` · `/trennen` | everyone | link / unlink the customer account |
-| `/ticket` | everyone | create a ticket (website) + own open tickets |
-| `/pings` | members | ping roles |
-| `/team verknuepfen` · `/team trennen` · `/team status` | team | link the staff account |
-| `/kunde suchen` · `/kunde info` · `/kunde passwort` · right-click → Kundeninfo | team | customer lookup + quick actions |
-| `/tickets [status] [nummer]` | team | list / open tickets |
-| `/setup regeln` · `/setup panel` · `/setup sync` | admins | bot messages, role sync |
-
-Team commands are hidden for members without „Nachrichten verwalten“ (Clyve Team, Developer, Support have it);
-the website decides what each person may actually do.
+The website side (API, linking pages, event queue, settings) is in this repository:
+`app/Controllers/Api/BotController.php`, `app/Services/DiscordBot.php`, `app/Controllers/Concerns/DiscordLinking.php`.
 
 ## What `setup.py` creates
 

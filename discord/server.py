@@ -35,7 +35,7 @@ ROLES = [
     {"key": "dev", "name": "Developer", "color": 0x7C3AED, "hoist": True, "permissions": P.MANAGE_MESSAGES | P.MANAGE_THREADS | P.TIMEOUT},
     {"key": "support", "name": "Support", "color": 0xC4B5FD, "hoist": True, "permissions": P.MANAGE_MESSAGES | P.MANAGE_THREADS | P.TIMEOUT},
     {"key": "customer", "name": "Kunde", "color": 0xF0ABFC, "hoist": True, "permissions": 0},
-    # given by the bot (discord/bot) once someone clicks "Regeln akzeptieren" – unlocks everything below START
+    # given by the bot (repository clyve-bot) once someone clicks "Regeln akzeptieren" – unlocks everything below START
     {"key": "member", "name": "Mitglied", "color": 0x8B7FA8, "permissions": 0},
     {"key": "bots", "name": "Bots", "color": 0x5F5578, "permissions": 0},
     {"key": "ping_devlog", "name": "Devlog-Ping", "color": 0x6D28D9, "mentionable": True, "permissions": 0},

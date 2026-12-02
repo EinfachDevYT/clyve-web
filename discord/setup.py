@@ -278,7 +278,7 @@ def main():
 """) + f"""
 Weitere Schritte:
    • Dir selbst die Rollen „{ROLES[0]['name']}“ und „Mitglied“ geben
-   • Den Bot laufen lassen: discord/bot (siehe discord/README.md) – er vergibt „Mitglied“ nach dem
+   • Den Bot laufen lassen: github.com/EinfachDevYT/clyve-bot – er vergibt „Mitglied“ nach dem
      Akzeptieren der Regeln und „Kunde“ automatisch an verknüpfte Kundenkonten
 """)
 
