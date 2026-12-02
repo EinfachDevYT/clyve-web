@@ -6,7 +6,7 @@ Safe to run again – existing roles and channels (matched by name) are updated,
     DISCORD_TOKEN=… [GUILD_ID=…] [SITE_URL=https://clyve.dev] python3 discord/setup.py [--clean] [--repost]
 
     --clean   delete Discord's default channels ("general", "Text Channels", …)
-    --repost  post the welcome/rules/info messages again even if the bot already posted them
+    --repost  replace the welcome/rules/info messages (the old ones from this bot are deleted)
 
 Only the Python standard library is used (3.9+).
 """
@@ -217,7 +217,8 @@ def main():
                     channel, _ = ensure(spec, cur.get("parent_id"), cur.get("position", 0), spec["type"])
                     ids[spec["key"]] = channel["id"]
                     log("↻ ", f"{spec['name']} → {'Ankündigungskanal' if spec['type'] == 'news' else 'Forum'}")
-    soft("System-Kanal", lambda: api("PATCH", f"/guilds/{guild_id}", {"system_channel_id": ids["chat"], "system_channel_flags": 0b1100}))
+    # join messages off: new members can't see #chat yet – the bot greets them there once they accept the rules
+    soft("System-Kanal", lambda: api("PATCH", f"/guilds/{guild_id}", {"system_channel_id": ids["chat"], "system_channel_flags": 0b1101}))
 
     # ---------- welcome screen + onboarding ----------
     if community:
@@ -244,10 +245,13 @@ def main():
         channel_id = ids.get(key)
         if not channel_id:
             continue
-        recent = api("GET", f"/channels/{channel_id}/messages?limit=20")
-        if any(m.get("author", {}).get("id") == me["id"] for m in recent) and "--repost" not in ARGS:
-            log("· ", f"Nachrichten in {key} schon vorhanden (--repost zum Neusenden)")
+        recent = api("GET", f"/channels/{channel_id}/messages?limit=50")
+        own = [m for m in recent if m.get("author", {}).get("id") == me["id"]]
+        if own and "--repost" not in ARGS:
+            log("· ", f"Nachrichten in {key} schon vorhanden (--repost zum Ersetzen)")
             continue
+        for m in own:
+            soft(f"Alte Nachricht in {key}", lambda: api("DELETE", f"/channels/{channel_id}/messages/{m['id']}"))
         for msg in items:
             payload = fill(msg)
             image = payload.pop("image", None)

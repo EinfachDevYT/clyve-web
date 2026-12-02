@@ -118,12 +118,13 @@ def messages(site):
                 "color": COLOR,
                 "title": "Willkommen bei Clyve.dev 🌸",
                 "description": "Hier entstehen **FiveM-Scripts**, **Websites** und **Discord-Bots** nach Maß – sauber, "
-                               "performant und mit Liebe zum Detail.\n\nSchau dich um, stell Fragen in <#help> und bleib "
-                               "in <#devlog> auf dem Laufenden.",
+                               "performant und mit Liebe zum Detail.\n\n"
+                               "**So geht's los:** Lies die Regeln in <#rules> und klick auf **„Regeln akzeptieren“** – "
+                               "danach sind Chat, Fragen-Forum, Devlog und Releases für dich frei.",
                 "fields": [
-                    {"name": "📜 Erst lesen", "value": "<#rules>", "inline": True},
-                    {"name": "💡 Leistungen & Ablauf", "value": "<#info>", "inline": True},
-                    {"name": "💬 Quatschen", "value": "<#chat>", "inline": True},
+                    {"name": "1 · Regeln", "value": "<#rules>", "inline": True},
+                    {"name": "2 · Leistungen & Ablauf", "value": "<#info>", "inline": True},
+                    {"name": "3 · Schon Kunde?", "value": "`/verknuepfen` → Rolle **Kunde**", "inline": True},
                 ],
                 "image": {"url": "attachment://welcome.png"},
                 "footer": {"text": "Engineered by EinfachDev"},
@@ -148,8 +149,12 @@ def messages(site):
                     "**8 · Discord-Regeln** – Es gelten die [Community-Richtlinien](https://discord.com/guidelines) "
                     "und [Nutzungsbedingungen](https://discord.com/terms).",
                 ]),
-                "footer": {"text": "Klick unten auf „Regeln akzeptieren“, um alle Kanäle freizuschalten. Das Team kann Verstöße ahnden."},
+                "footer": {"text": "Mit dem Klick auf „Regeln akzeptieren“ schaltest du alle Kanäle frei. Das Team kann Verstöße ahnden."},
             }],
+            # handled by the Clyve bot (github.com/EinfachDevYT/clyve-bot) – same application as this setup
+            "components": [{"type": 1, "components": [
+                {"type": 2, "style": 3, "label": "Regeln akzeptieren", "emoji": {"name": "✅"}, "custom_id": "clyve:rules:accept"},
+            ]}],
         }],
         "info": [{
             "embeds": [

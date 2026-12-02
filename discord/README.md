@@ -49,7 +49,7 @@ DISCORD_TOKEN=your-bot-token python3 discord/setup.py --clean
 ```
 
 - `GUILD_ID=…` – only if the bot is on more than one server · `SITE_URL=…` – website for the buttons (default `https://clyve.dev`)
-- `--clean` removes Discord's default channels · `--repost` posts the welcome/rules/info messages again
+- `--clean` removes Discord's default channels · `--repost` replaces the welcome/rules/info messages (old ones are deleted)
 
 At the end it prints the webhook URLs and the devlog role ID – enter them on the website under
 Verwaltung → Integrationen. Give yourself the roles „Clyve Team“ and „Mitglied“.
@@ -57,7 +57,10 @@ Verwaltung → Integrationen. Give yourself the roles „Clyve Team“ and „Mi
 The script can be run again any time; roles and channels are matched by name and updated.
 **Already ran it before the bot existed?** Run it again: it adds the role „Mitglied“, the channel 🎫・tickets, locks the
 community channels behind the rules and turns Discord's own onboarding off (the bot handles ping roles now).
+Use `--repost` once so the welcome text and the rules (now with the „Regeln akzeptieren“ button inside) are updated.
+Run the setup with the **same bot token** as clyve-bot, then the button belongs to the bot that handles it.
 Existing members then need to click „Regeln akzeptieren“ once – or give them „Mitglied“ by hand.
+Discord's own join messages are switched off; the bot greets new members in 💬・chat once they accepted the rules.
 
 ## 2. Bot
 
