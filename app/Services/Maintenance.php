@@ -81,6 +81,7 @@ final class Maintenance
             exit;
         }
         View::render('errors/maintenance', [
+            'title'   => Settings::get('maintenance_title') ?: Settings::DEFAULTS['maintenance_title'],
             'message' => Settings::get('maintenance_message'),
             'until'   => self::untilLabel(),
         ], 'Wartung', null);

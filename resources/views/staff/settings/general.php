@@ -11,6 +11,8 @@ $toggle = static function (string $key, string $label, string $hint) use ($setti
   <section class="panel glass stack" id="wartung">
     <div class="row-between"><h2>Wartungsmodus</h2><?= $settings['maintenance'] === '1' ? '<span class="badge badge-warn">aktiv</span>' : '<span class="badge badge-muted">aus</span>' ?></div>
     <?= $toggle('maintenance', 'Website in Wartung', 'Besucher sehen eine Wartungsseite. Staff-Bereich, Impressum, Datenschutz und die Lizenz-API für Bots laufen weiter.') ?>
+    <label class="field<?= invalid('maintenance_title') ?>"><span>Überschrift der Wartungsseite</span>
+      <input type="text" name="maintenance_title" maxlength="80" required value="<?= e(old('maintenance_title', $settings['maintenance_title'])) ?>"><?= error_for('maintenance_title') ?></label>
     <div class="grid-2">
       <label class="field<?= invalid('maintenance_message') ?>"><span>Text auf der Wartungsseite</span>
         <textarea name="maintenance_message" rows="3" maxlength="400"><?= e(old('maintenance_message', $settings['maintenance_message'])) ?></textarea><?= error_for('maintenance_message') ?></label>

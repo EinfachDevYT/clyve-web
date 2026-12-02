@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-// php bin/maintenance.php on ["Text"] [--bis "2026-11-27 18:00"] | off | status
+// php bin/maintenance.php on ["Text"] [--titel "Überschrift"] [--bis "2026-11-27 18:00"] | off | status
 if (PHP_SAPI !== 'cli') {
     exit(1);
 }
@@ -26,6 +26,15 @@ if ($cmd === 'on') {
         $values['maintenance_until'] = $d->format('Y-m-d\TH:i');
         array_splice($rest, $i, 2);
     }
+    if (($i = array_search('--titel', $rest, true)) !== false) {
+        $title = trim((string)($rest[$i + 1] ?? ''));
+        if (mb_strlen($title) < 2 || mb_strlen($title) > 80) {
+            fwrite(STDERR, "Titel muss 2–80 Zeichen haben.\n");
+            exit(1);
+        }
+        $values['maintenance_title'] = $title;
+        array_splice($rest, $i, 2);
+    }
     if ($rest && trim($rest[0]) !== '') {
         $values['maintenance_message'] = mb_substr(trim($rest[0]), 0, 400);
     }
@@ -39,6 +48,6 @@ if ($cmd === 'on') {
 } elseif ($cmd === 'status') {
     echo Maintenance::active() ? 'AN. ' . Maintenance::untilLabel() . "\n" : "AUS\n";
 } else {
-    fwrite(STDERR, "Verwendung: php bin/maintenance.php on [\"Text\"] [--bis \"JJJJ-MM-TT HH:MM\"] | off | status\n");
+    fwrite(STDERR, "Verwendung: php bin/maintenance.php on [\"Text\"] [--titel \"Überschrift\"] [--bis \"JJJJ-MM-TT HH:MM\"] | off | status\n");
     exit(1);
 }

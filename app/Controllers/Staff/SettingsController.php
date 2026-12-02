@@ -61,6 +61,7 @@ final class SettingsController
             'response_time'           => $v->text('response_time', 1, 20, 'Antwortzeit'),
             'requests_closed_message' => $v->text('requests_closed_message', 10, 300, 'Hinweis bei geschlossenen Anfragen', true),
             'announcement'            => $v->text('announcement', 0, 200, 'Ankündigung'),
+            'maintenance_title'       => $v->text('maintenance_title', 2, 80, 'Überschrift der Wartungsseite'),
             'maintenance_message'     => $v->text('maintenance_message', 10, 400, 'Text auf der Wartungsseite', true),
             'maintenance_until'       => trim((string)($_POST['maintenance_until'] ?? '')),
         ];

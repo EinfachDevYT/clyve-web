@@ -26,7 +26,7 @@
     <div class="maint-card">
       <img class="maint-logo" src="/assets/brand/clyve-logo.svg" alt="Clyve.dev" width="190" height="56">
       <p class="kicker mono">Wartung</p>
-      <h1>Wir sind gleich zurück 🌸</h1>
+      <h1><?= e($title) ?></h1>
       <p class="maint-text"><?= nl2p($message) ?></p>
       <?php if ($until !== ''): ?><p class="maint-until mono"><?= e($until) ?></p><?php endif ?>
       <p class="maint-links"><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></p>

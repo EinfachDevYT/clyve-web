@@ -34,6 +34,7 @@ final class Settings
         'security_mails'          => '1',
         'error_alerts'            => '1',
         'maintenance'             => '0',
+        'maintenance_title'       => 'Wir sind gleich zurück 🌸',
         'maintenance_message'     => 'Wir bringen gerade ein paar Neuerungen auf die Seite. In Kürze ist alles wieder erreichbar – danke für deine Geduld!',
         'maintenance_until'       => '',
     ];
