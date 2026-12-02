@@ -12,7 +12,7 @@ use App\Services\Mailer;
 use App\Services\Settings;
 
 /**
- * API for the Clyve Discord bot (discord/bot), /api/v1/bot/…
+ * API for the Clyve Discord bot (repository clyve-bot), /api/v1/bot/…
  *
  * Every call needs "Authorization: Bearer clybot_…" (Verwaltung → Integrationen → Discord-Bot).
  * Staff calls also send "X-Discord-User: <id>" – the website checks that this Discord account is

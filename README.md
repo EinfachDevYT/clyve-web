@@ -208,7 +208,7 @@ Restore steps: see `deploy/DEPLOY.md`.
 ## Discord server & bot
 
 `discord/setup.py` (Python, no dependencies) builds the matching Discord server (roles, channels, artwork, welcome texts, webhooks for the
-website) in one run. `discord/bot` is the Clyve bot that stays synced with the website through `/api/v1/bot/…`:
+website) in one run. The Clyve bot lives in its own repository, [clyve-bot](https://github.com/EinfachDevYT/clyve-bot), and stays synced with the website through `/api/v1/bot/…`:
 
 - new members accept the rules with a button before they see the community (role „Mitglied“)
 - customers link Discord with their account (`/verknuepfen` → confirm on the website) and get the role „Kunde“ automatically;

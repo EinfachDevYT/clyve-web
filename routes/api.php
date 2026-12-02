@@ -8,7 +8,7 @@ use App\Core\Router;
 $router = new Router();
 $router->get('/api/v1/license', [LicenseController::class, 'check']);
 
-// Discord bot (discord/bot) – see discord/README.md
+// Discord bot (github.com/EinfachDevYT/clyve-bot)
 $router->get('/api/v1/bot/ping', [BotController::class, 'ping']);
 $router->get('/api/v1/bot/events', [BotController::class, 'events']);
 $router->get('/api/v1/bot/members', [BotController::class, 'members']);

@@ -303,9 +303,9 @@ Wichtig: den Cronjob **nicht** als `root` laufen lassen.
 
 ## Discord-Bot
 
-Der Bot in `discord/bot` (Regeln akzeptieren, Kunden-Rolle, `/konto`, Tickets im Team-Kanal, Kundenabfrage) läuft als
+Der Bot ([clyve-bot](https://github.com/EinfachDevYT/clyve-bot), eigenes Repository; Regeln akzeptieren, Kunden-Rolle, `/konto`, Tickets im Team-Kanal, Kundenabfrage) läuft als
 eigener Dienst und spricht nur über `https://clyve.dev/api/v1/bot/…` mit der Website – er braucht keinen Zugriff auf
-Datenbank oder `storage/`. Einrichtung und systemd-Dienst: siehe **[discord/README.md](../discord/README.md)**.
+Datenbank oder `storage/`. Einrichtung, Docker und systemd: siehe README von clyve-bot. Bot-Token: Verwaltung → Integrationen.
 
 ## Backup
 

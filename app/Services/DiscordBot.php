@@ -6,7 +6,7 @@ namespace App\Services;
 use App\Core\Db;
 
 /**
- * Connection to the Clyve Discord bot (discord/bot): API token, linked Discord accounts
+ * Connection to the Clyve Discord bot (repository clyve-bot): API token, linked Discord accounts
  * and the event queue the bot polls to keep roles, ticket posts and DMs in sync with the website.
  */
 final class DiscordBot
