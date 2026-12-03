@@ -7,6 +7,7 @@ use App\Core\Auth;
 use App\Core\Validator;
 use App\Core\View;
 use App\Services\InvoiceService;
+use App\Services\Legal;
 use App\Services\Mailer;
 use App\Services\Settings;
 use App\Services\Tebex;
@@ -15,7 +16,8 @@ final class SettingsController
 {
     public const TABS = [
         'allgemein'     => ['/verwaltung', 'Allgemein'],
-        'betreiber'     => ['/verwaltung/betreiber', 'Betreiber & Rechtliches'],
+        'betreiber'     => ['/verwaltung/betreiber', 'Betreiber'],
+        'rechtstexte'   => ['/verwaltung/rechtstexte', 'AGB & Widerruf'],
         'email'         => ['/verwaltung/email', 'E-Mail'],
         'integrationen' => ['/verwaltung/integrationen', 'Integrationen'],
         'hosting'       => ['/verwaltung/hosting', 'Hosting & Lizenzen'],
@@ -86,10 +88,71 @@ final class SettingsController
 
     /* ---------- Betreiber & Rechtliches ---------- */
 
+    /* ---------- AGB & Widerruf ---------- */
+
+    public function legal(): void
+    {
+        Auth::requireAdmin();
+        $docs = [];
+        foreach (array_keys(Legal::KINDS) as $kind) {
+            $docs[$kind] = ['doc' => Legal::current($kind), 'versions' => Legal::versions($kind), 'custom' => trim(Legal::current($kind)['body']) !== Legal::defaultBody($kind)];
+        }
+        $this->render('legal', [
+            'settings' => Settings::all(),
+            'docs'     => $docs,
+            'mode'     => InvoiceService::mode(),
+            'missing'  => self::legalMissing(),
+            'siteUrl'  => rtrim((string)(config('site_origins')[0] ?? ''), '/'),
+        ], 'AGB & Widerruf');
+    }
+
+    public function updateLegal(): void
+    {
+        $staff = Auth::requireAdmin();
+        $back = '/verwaltung/rechtstexte';
+        $reset = (string)($_POST['reset'] ?? '');
+        if (isset(Legal::KINDS[$reset])) {
+            if (Legal::save($reset, Legal::defaultBody($reset), (int)$staff['id'])) {
+                audit('staff:' . $staff['id'], 'legal_reset', $reset);
+            }
+            flash('success', Legal::KINDS[$reset][0] . ' auf den mitgelieferten Text zurückgesetzt.');
+            redirect($back . '#' . $reset);
+        }
+
+        $v = new Validator($_POST);
+        $bodies = [];
+        foreach (array_keys(Legal::KINDS) as $kind) {
+            $bodies[$kind] = $v->text('body_' . $kind, 200, 60000, Legal::KINDS[$kind][0], true);
+        }
+        $enable = ($_POST['legal_enabled'] ?? '') === '1';
+        if ($enable && self::legalMissing()) {
+            $v->addError('legal_enabled', 'Bitte zuerst unter „Betreiber“ Name, Anschrift und E-Mail vollständig eintragen – sie stehen in AGB und Widerrufsbelehrung.');
+        }
+        if ($v->fails()) {
+            fail_back($v->errors(), $back);
+        }
+        $changed = [];
+        foreach ($bodies as $kind => $body) {
+            if (Legal::save($kind, $body, (int)$staff['id'])) {
+                $changed[] = Legal::KINDS[$kind][0];
+                audit('staff:' . $staff['id'], 'legal_saved', $kind);
+            }
+        }
+        $was = Legal::enabled();
+        Settings::set(['legal_enabled' => $enable ? '1' : '0']);
+        if ($was !== $enable) {
+            audit('staff:' . $staff['id'], $enable ? 'legal_on' : 'legal_off');
+        }
+        flash('success', $was !== $enable
+            ? ($enable ? 'AGB, Widerruf und Kündigungsbutton sind jetzt live.' : 'Rechtstexte sind wieder ausgeblendet.')
+            : ($changed ? 'Neue Version gespeichert: ' . implode(', ', $changed) . '. Gilt für alle ab jetzt angenommenen Angebote.' : 'Gespeichert.'));
+        redirect($back);
+    }
+
     public function business(): void
     {
         Auth::requireAdmin();
-        $this->render('business', ['b' => (array)config('business', []), 'missing' => self::legalMissing()], 'Betreiber & Rechtliches');
+        $this->render('business', ['b' => (array)config('business', []), 'missing' => self::legalMissing()], 'Betreiber');
     }
 
     public function updateBusiness(): void

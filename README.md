@@ -177,11 +177,32 @@ Page `/scripts` with framework filter and „Auf Tebex kaufen“. Products are m
 synced from your Tebex store with one click (`tebex.webstore_token`, `tebex.store_url`).
 Payment, licensing/escrow and receipts for buyers are handled by Tebex.
 
+## AGB, withdrawal & cancellation (consumer law)
+
+Switch on under Verwaltung → „AGB & Widerruf“ once the business is registered (until then everything stays hidden,
+the texts can be previewed at `/agb` and `/widerruf`). The repo ships ready-to-use German texts tailored to the
+workflow (fixed-price offers, source code only if agreed, bot hosting without automatic renewal) in `resources/legal/`;
+`{{placeholders}}` are filled from the operator details. Edits are stored as new versions, older versions are kept.
+
+When it is on:
+
+- Footer links to AGB, Widerrufsbelehrung, „Vertrag widerrufen“ and „Verträge hier kündigen“.
+- Accepting an offer requires ticking the AGB; the button reads „Zahlungspflichtig annehmen“ (§ 312j BGB). Customers can
+  optionally demand an early start before the 14-day withdrawal period ends (§ 356 Abs. 4 BGB); without it the staff view
+  warns until the period is over. What was agreed (AGB version, early start, deadline, hashed IP) is stored per offer.
+- The customer gets a contract confirmation by e-mail with AGB and Widerrufsbelehrung attached as text files (§ 312f BGB).
+- `/vertrag-widerrufen` (withdrawal function, § 356a BGB) and `/vertraege-kuendigen` (cancellation button, § 312k BGB):
+  two steps (details → confirm), no login needed, also reachable in maintenance mode. The customer instantly gets a receipt
+  with date and time; staff see everything under **Widerrufe & Kündigungen** and on the matching request or service.
+
+Prices shown to customers are always final prices: in the VAT mode offers and hosting are entered net and shown incl. VAT.
+The shipped texts are no legal advice – have them checked before going live.
+
 ## Maintenance mode
 
 Verwaltung → Allgemein → „Wartungsmodus“ or `php bin/maintenance.php on|off|status` puts the public site into
 maintenance (HTTP 503 page with your own title and text and an optional "back at" time). The staff area, imprint, privacy policy,
-license API and cron keep working; admins get a preview link to see the site anyway.
+AGB, withdrawal and cancellation pages, license API and cron keep working; admins get a preview link to see the site anyway.
 
 ## Backups & error alerts
 

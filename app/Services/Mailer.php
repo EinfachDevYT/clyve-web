@@ -24,7 +24,7 @@ final class Mailer
         }
         try {
             $message = is_array($body) ? $body : self::fromText($body);
-            self::deliver($to, $subject, $message['text'], self::html($subject, $message), $replyTo);
+            self::deliver($to, $subject, $message['text'], self::html($subject, $message), $replyTo, (array)($message['attachments'] ?? []));
             return true;
         } catch (\Throwable $e) {
             error_log('[mailer] ' . $e->getMessage());
@@ -114,7 +114,8 @@ final class Mailer
         return preg_match('/[^\x20-\x7E]/', $value) ? '=?UTF-8?B?' . base64_encode($value) . '?=' : $value;
     }
 
-    private static function deliver(string $to, string $subject, string $text, string $html, ?string $replyTo): void
+    /** @param list<array{0: string, 1: string}> $attachments plain-text files as [filename, content] */
+    private static function deliver(string $to, string $subject, string $text, string $html, ?string $replyTo, array $attachments = []): void
     {
         $host = (string)config('smtp.host');
         $port = (int)config('smtp.port', 587);
@@ -184,6 +185,8 @@ final class Mailer
             $cmd('DATA', [354]);
 
             $domain = substr(strrchr($from, '@') ?: '@localhost', 1);
+            $alt = 'alt-' . bin2hex(random_bytes(10));
+            $mixed = 'mix-' . bin2hex(random_bytes(10));
             $headers = [
                 'Date: ' . date('r'),
                 'From: ' . self::encode(self::header($fromName)) . ' <' . $from . '>',
@@ -191,7 +194,9 @@ final class Mailer
                 'Subject: ' . self::encode(self::header($subject)),
                 'Message-ID: <' . bin2hex(random_bytes(12)) . '@' . $domain . '>',
                 'MIME-Version: 1.0',
-                'Content-Type: multipart/alternative; boundary="' . ($alt = 'alt-' . bin2hex(random_bytes(10))) . '"',
+                $attachments
+                    ? 'Content-Type: multipart/mixed; boundary="' . $mixed . '"'
+                    : 'Content-Type: multipart/alternative; boundary="' . $alt . '"',
                 'Auto-Submitted: auto-generated',
             ];
             if ($replyTo && filter_var($replyTo, FILTER_VALIDATE_EMAIL)) {
@@ -208,7 +213,17 @@ final class Mailer
                 . "--{$rel}--",
                 "--{$alt}--",
             ];
-            $cmd(implode("\r\n", $headers) . "\r\n\r\n" . implode("\r\n", $parts) . "\r\n.", [250]);
+            $body = implode("\r\n", $parts);
+            if ($attachments) {
+                $body = "--{$mixed}\r\nContent-Type: multipart/alternative; boundary=\"{$alt}\"\r\n\r\n" . $body . "\r\n";
+                foreach ($attachments as [$name, $content]) {
+                    $name = preg_replace('/[^A-Za-z0-9._-]+/', '-', (string)$name);
+                    $body .= "--{$mixed}\r\nContent-Type: text/plain; charset=UTF-8; name=\"{$name}\"\r\nContent-Transfer-Encoding: base64\r\n"
+                        . "Content-Disposition: attachment; filename=\"{$name}\"\r\n\r\n" . $b64(str_replace("\n", "\r\n", str_replace(["\r\n", "\r"], "\n", (string)$content))) . "\r\n";
+                }
+                $body .= "--{$mixed}--";
+            }
+            $cmd(implode("\r\n", $headers) . "\r\n\r\n" . $body . "\r\n.", [250]);
             fwrite($fp, "QUIT\r\n");
         } finally {
             fclose($fp);

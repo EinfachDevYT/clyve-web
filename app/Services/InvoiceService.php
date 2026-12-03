@@ -33,6 +33,22 @@ final class InvoiceService
         return ($invoice['mode'] ?? self::mode()) === 'hobby' ? 'Quittung' : 'Rechnung';
     }
 
+    /** Offer and hosting prices are stored net; customers must see the final price (PAngV). */
+    public static function grossCents(int $netCents): int
+    {
+        return self::mode() === 'regular' ? $netCents + (int)round($netCents * (int)config('business.vat_rate', 19) / 100) : $netCents;
+    }
+
+    /** Short note shown next to a final price. */
+    public static function priceNote(): string
+    {
+        return match (self::mode()) {
+            'regular'          => 'Gesamtpreis inkl. ' . (int)config('business.vat_rate', 19) . ' % USt.',
+            'kleinunternehmer' => 'Endpreis – gemäß § 19 UStG wird keine Umsatzsteuer berechnet.',
+            default            => 'Endpreis',
+        };
+    }
+
     public static function canIssue(): bool
     {
         return true;

@@ -33,6 +33,7 @@ final class Settings
         'staff_require_2fa'       => '0',
         'security_mails'          => '1',
         'error_alerts'            => '1',
+        'legal_enabled'           => '0',
         'maintenance'             => '0',
         'maintenance_title'       => 'Wir sind gleich zurück 🌸',
         'maintenance_message'     => 'Wir bringen gerade ein paar Neuerungen auf die Seite. In Kürze ist alles wieder erreichbar – danke für deine Geduld!',

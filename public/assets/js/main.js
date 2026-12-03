@@ -274,7 +274,7 @@
         const mail = String(d.get('email') || '').trim(), dc = String(d.get('discord') || '').trim();
         if (mail && !form.email.checkValidity()) e.email = 'Die E-Mail-Adresse sieht nicht richtig aus.';
         if (!mail && !dc && !form.dataset.loggedIn) e.contact = 'Bitte gib Discord oder E-Mail an.';
-        if (!d.get('consent')) e.consent = 'Bitte stimme der Datenverarbeitung zu.';
+        if (!d.get('consent')) e.consent = 'Bitte bestätige, dass du die Datenschutzerklärung gelesen hast.';
       }
       return e;
     };

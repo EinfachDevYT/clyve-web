@@ -29,7 +29,7 @@
       <h1><?= e($title) ?></h1>
       <p class="maint-text"><?= nl2p($message) ?></p>
       <?php if ($until !== ''): ?><p class="maint-until mono"><?= e($until) ?></p><?php endif ?>
-      <p class="maint-links"><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></p>
+      <p class="maint-links"><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a><?php if (\App\Services\Legal::enabled()): ?> · <a href="/agb">AGB</a> · <a href="/vertrag-widerrufen">Vertrag widerrufen</a> · <a href="/vertraege-kuendigen">Verträge hier kündigen</a><?php endif ?></p>
     </div>
     <div class="maint-foot"><?php App\Core\View::partial('shared/signature') ?></div>
   </main>

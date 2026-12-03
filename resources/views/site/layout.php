@@ -96,6 +96,12 @@
         <a href="https://github.com/EinfachDevYT" target="_blank" rel="noopener">GitHub</a>
         <a href="/impressum">Impressum</a>
         <a href="/datenschutz">Datenschutz</a>
+        <?php if (\App\Services\Legal::enabled()): ?>
+          <a href="/agb">AGB</a>
+          <a href="/widerruf">Widerrufsbelehrung</a>
+          <a href="/vertrag-widerrufen">Vertrag widerrufen</a>
+          <a class="footer-strong" href="/vertraege-kuendigen">Verträge hier kündigen</a>
+        <?php endif ?>
       </nav>
     </div>
     <div class="footer-bar">

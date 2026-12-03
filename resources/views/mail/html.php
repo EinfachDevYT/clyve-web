@@ -104,7 +104,8 @@ $host = $siteUrl !== '' ? (string)parse_url($siteUrl, PHP_URL_HOST) : '';
               <?php if ($host !== ''): ?>
                 <a href="<?= e($siteUrl) ?>" style="color:#A78BDB;text-decoration:none;"><?= e($host) ?></a>
                 &nbsp;·&nbsp; <a href="<?= e($siteUrl) ?>/impressum" style="color:#A78BDB;text-decoration:none;">Impressum</a>
-                &nbsp;·&nbsp; <a href="<?= e($siteUrl) ?>/datenschutz" style="color:#A78BDB;text-decoration:none;">Datenschutz</a><br>
+                &nbsp;·&nbsp; <a href="<?= e($siteUrl) ?>/datenschutz" style="color:#A78BDB;text-decoration:none;">Datenschutz</a><?php if (\App\Services\Legal::enabled()): ?>
+                &nbsp;·&nbsp; <a href="<?= e($siteUrl) ?>/agb" style="color:#A78BDB;text-decoration:none;">AGB</a><?php endif ?><br>
               <?php endif ?>
               Diese E-Mail wurde automatisch versendet.
             </td>

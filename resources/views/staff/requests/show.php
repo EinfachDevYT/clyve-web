@@ -1,6 +1,7 @@
 <?php
 use App\Core\View;
 use App\Services\InvoiceService;
+use App\Services\Legal;
 use App\Services\Notifier;
 use App\Services\RequestService;
 $closed = in_array($request['status'], ['done', 'declined', 'cancelled'], true);
@@ -37,12 +38,12 @@ $quick = [
         <form class="stack mt" action="/anfragen/<?= (int)$request['id'] ?>/angebot" method="post">
           <?= csrf_field() ?>
           <div class="grid-2">
-            <label class="field<?= invalid('amount') ?>"><span>Preis (€)</span>
+            <label class="field<?= invalid('amount') ?>"><span><?= InvoiceService::mode() === 'regular' ? 'Preis netto (€) <small class="muted">– der Kunde sieht den Preis inkl. ' . (int)config('business.vat_rate', 19) . ' % USt.</small>' : 'Preis (€) <small class="muted">– Endpreis</small>' ?></span>
               <input type="text" name="amount" value="<?= e(old('amount')) ?>" inputmode="decimal" placeholder="z. B. 49,90"><?= error_for('amount') ?></label>
             <label class="field<?= invalid('delivery') ?>"><span>Lieferzeit</span>
               <input type="text" name="delivery" value="<?= e(old('delivery')) ?>" maxlength="80" placeholder="z. B. 5–7 Tage"></label>
           </div>
-          <label class="consent"><input type="checkbox" name="free" value="1"<?= old('free') === '1' ? ' checked' : '' ?>><span><b>Kostenlos</b> (Hobby / Freundschaftsdienst – kein Beleg nötig)</span></label>
+          <label class="consent"><input type="checkbox" name="free" value="1"<?= old('free') === '1' ? ' checked' : '' ?>><span><b>Kostenlos</b> (<?= InvoiceService::mode() === 'hobby' ? 'Hobby / Freundschaftsdienst' : 'Kulanz / Gefälligkeit' ?> – kein Beleg nötig)</span></label>
           <label class="field<?= invalid('description') ?>"><span>Leistungsbeschreibung</span>
             <textarea name="description" rows="5" maxlength="3000" required placeholder="Was ist enthalten? Was nicht? Wie viele Änderungsrunden?"><?= e(old('description')) ?></textarea><?= error_for('description') ?></label>
           <div class="row-end"><button class="pill" type="submit">Angebot senden</button></div>
@@ -98,6 +99,9 @@ $quick = [
 
     <section class="panel glass">
       <h2>Status</h2>
+      <?php if ($accepted && (int)$accepted['amount_cents'] > 0 && ($wc = Legal::consentFor((int)$accepted['id'])) && !$wc['early_start'] && Legal::withdrawalOpen($wc) && in_array($request['status'], ['accepted'], true)): ?>
+        <div class="notice notice-warn mt-sm">Widerrufsfrist läuft bis <b><?= date_de($wc['withdrawal_until']) ?></b>. Der Kunde hat keinen sofortigen Beginn verlangt – starte erst danach, sonst bekommst du bei einem Widerruf nichts für die Arbeit.</div>
+      <?php endif ?>
       <form class="stack mt-sm" action="/anfragen/<?= (int)$request['id'] ?>/status" method="post">
         <?= csrf_field() ?>
         <select name="status" aria-label="Status">
@@ -114,7 +118,10 @@ $quick = [
       <?php if (!$offers): ?><p class="empty">Noch kein Angebot.</p><?php else: ?>
         <ul class="list">
           <?php foreach ($offers as $o): ?>
-            <li><span><b><?= e(RequestService::priceLabel((int)$o['amount_cents'])) ?></b><small><?= date_de($o['created_at'], true) ?><?= $o['delivery'] ? ' · ' . e($o['delivery']) : '' ?></small></span><?= View::badge($o['status']) ?></li>
+            <li><span><b><?= e(RequestService::priceLabel((int)$o['amount_cents'])) ?></b><small><?= date_de($o['created_at'], true) ?><?= $o['delivery'] ? ' · ' . e($o['delivery']) : '' ?></small>
+              <?php if ($o['status'] === 'accepted' && ($c = Legal::consentFor((int)$o['id']))): ?>
+                <small>Angenommen <?= date_de($o['responded_at'], true) ?> · AGB v<?= (int)$c['terms_version'] ?><?= (int)$o['amount_cents'] > 0 ? ' · ' . ($c['early_start'] ? '<b>sofortiger Beginn verlangt</b>' : '<b>Start erst ab ' . date_de($c['withdrawal_until']) . '</b> (Widerrufsfrist)') : '' ?><?= $c['confirmation_sent'] ? ' · Bestätigung per Mail' : ' · <b>keine Bestätigungsmail</b> (Versand aus?) – bitte AGB + Widerrufsbelehrung selbst schicken' ?></small>
+              <?php endif ?></span><?= View::badge($o['status']) ?></li>
           <?php endforeach ?>
         </ul>
       <?php endif ?>

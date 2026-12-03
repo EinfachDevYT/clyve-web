@@ -6,6 +6,7 @@ use App\Controllers\Site\AuthController;
 use App\Controllers\Site\DevlogController;
 use App\Controllers\Site\HomeController;
 use App\Controllers\Site\InvoiceController;
+use App\Controllers\Site\LegalController;
 use App\Controllers\Site\RequestController;
 use App\Controllers\Site\ServiceController;
 use App\Controllers\Site\SettingsController;
@@ -23,6 +24,14 @@ $router->post('/anfrage/{token}/angebot', [RequestController::class, 'offerByTok
 $router->get('/scripts', [ShopController::class, 'index']);
 $router->get('/impressum', [HomeController::class, 'imprint']);
 $router->get('/datenschutz', [HomeController::class, 'privacy']);
+$router->get('/agb', [LegalController::class, 'terms']);
+$router->get('/widerruf', [LegalController::class, 'withdrawal']);
+$router->get('/vertrag-widerrufen', [LegalController::class, 'withdrawForm']);
+$router->post('/vertrag-widerrufen', [LegalController::class, 'withdrawReview']);
+$router->post('/vertrag-widerrufen/bestaetigen', [LegalController::class, 'withdrawSubmit']);
+$router->get('/vertraege-kuendigen', [LegalController::class, 'terminateForm']);
+$router->post('/vertraege-kuendigen', [LegalController::class, 'terminateReview']);
+$router->post('/vertraege-kuendigen/bestaetigen', [LegalController::class, 'terminateSubmit']);
 
 $router->get('/login', [AuthController::class, 'showLogin']);
 $router->post('/login', [AuthController::class, 'login']);

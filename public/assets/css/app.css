@@ -697,3 +697,18 @@ pre.code code { background: none; border: 0; padding: 0; color: inherit; font-si
   .mock-side { display: none; }
   .panel-mock { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* legal pages, withdrawal function, cancellation button */
+.notice-ok { border-color: rgba(74, 222, 128, .5); background: rgba(74, 222, 128, .07); }
+.legal h3 { font-size: 1.05rem; margin-top: 1.6em; color: var(--petal); }
+.legal ol, .legal ul { padding-left: 1.3em; }
+.legal li { margin: .35em 0; }
+.legal-stand { margin-top: 2.5em; font-size: .8rem; color: var(--muted); }
+.legal-actions { margin-top: 1.5em; }
+.declare .panel { margin-top: 18px; }
+.declare fieldset.field { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+.declare fieldset.field > span { font-weight: 600; color: var(--petal); font-size: .9rem; }
+.offer-legal { margin-top: 14px; display: grid; gap: 10px; }
+.offer-legal .consent span { font-size: .88rem; }
+.offer-note { font-size: .82rem; color: var(--muted); margin-top: 4px; }
+.footer-col a.footer-strong { color: var(--petal); font-weight: 600; }

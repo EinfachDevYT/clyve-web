@@ -34,7 +34,7 @@
     <label class="field<?= invalid('name') ?>"><span>Name</span><input type="text" name="name" maxlength="80" required value="<?= e(old('name', $pl['name'] ?? '')) ?>" placeholder="z. B. Bot-Hosting Basic"><?= error_for('name') ?></label>
     <label class="field<?= invalid('description') ?>"><span>Beschreibung</span><input type="text" name="description" maxlength="300" value="<?= e(old('description', $pl['description'] ?? '')) ?>" placeholder="z. B. 1 Bot, 512 MB RAM"><?= error_for('description') ?></label>
     <div class="grid-2">
-      <label class="field<?= invalid('price') ?>"><span>Preis (€)</span><input type="text" name="price" inputmode="decimal" value="<?= e(old('price', $pl ? number_format((int)$pl['price_cents'] / 100, 2, ',', '') : '')) ?>" placeholder="0 = kostenlos"><?= error_for('price') ?></label>
+      <label class="field<?= invalid('price') ?>"><span><?= \App\Services\InvoiceService::mode() === 'regular' ? 'Preis netto (€)' : 'Preis (€)' ?></span><input type="text" name="price" inputmode="decimal" value="<?= e(old('price', $pl ? number_format((int)$pl['price_cents'] / 100, 2, ',', '') : '')) ?>" placeholder="0 = kostenlos"><?= error_for('price') ?></label>
       <label class="field<?= invalid('term_months') ?>"><span>Laufzeit</span>
         <select name="term_months">
           <?php foreach (Hosting::TERMS as $m => $label): ?><option value="<?= $m ?>"<?= (int)old('term_months', (string)($pl['term_months'] ?? 1)) === $m ? ' selected' : '' ?>><?= e($label) ?></option><?php endforeach ?>

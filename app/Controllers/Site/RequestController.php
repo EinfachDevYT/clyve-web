@@ -8,6 +8,7 @@ use App\Core\Db;
 use App\Core\RateLimiter;
 use App\Core\Validator;
 use App\Core\View;
+use App\Services\Legal;
 use App\Services\Notifier;
 use App\Services\RequestService;
 use App\Services\Settings;
@@ -45,7 +46,7 @@ final class RequestController
         $budget = ($_POST['budget'] ?? '') === '' ? '' : $v->oneOf('budget', self::BUDGETS, 'Ungültiges Budget.');
         $deadline = $v->date('deadline', true);
         $message = $v->text('message', 20, 4000, 'Beschreibung', true);
-        $v->accepted('consent', 'Bitte stimme der Datenverarbeitung zu.');
+        $v->accepted('consent', 'Bitte bestätige, dass du die Datenschutzerklärung gelesen hast.');
         $details = $type !== '' ? $this->details($type, $v) : [];
 
         if ($customer && $email === '') {
@@ -193,12 +194,30 @@ final class RequestController
         if (!in_array($decision, ['accept', 'decline'], true)) {
             abort(404);
         }
+        $legal = null;
+        if ($decision === 'accept' && Legal::enabled()) {
+            $v = new Validator($_POST);
+            $v->accepted('terms', 'Bitte bestätige, dass du die AGB gelesen hast.');
+            if ($v->fails()) {
+                fail_back($v->errors(), $back, 'Bitte bestätige die AGB, um das Angebot anzunehmen.');
+            }
+            $legal = ['early_start' => ($_POST['early_start'] ?? '') === '1'];
+        }
         try {
-            RequestService::respondToOffer($request, $decision === 'accept');
+            $result = RequestService::respondToOffer($request, $decision === 'accept', $legal);
         } catch (RuntimeException) {
             fail_back([], $back, 'Dieses Angebot ist nicht mehr offen.');
         }
-        flash('success', $decision === 'accept' ? 'Angebot angenommen. Ich lege los!' : 'Angebot abgelehnt. Schreib mir gern, was ich anpassen soll.');
+        if ($decision === 'decline') {
+            flash('success', 'Angebot abgelehnt. Schreib uns gern, was wir anpassen sollen.');
+        } elseif ($result && (int)$result['offer']['amount_cents'] > 0) {
+            flash('success', 'Auftrag erteilt! ' . ($result['early_start']
+                ? 'Wir legen direkt los.'
+                : 'Wir beginnen nach Ablauf der Widerrufsfrist am ' . date_de($result['until']) . '.')
+                . ($result['mailed'] ? ' Die Vertragsbestätigung mit AGB und Widerrufsbelehrung ist per E-Mail unterwegs.' : ''));
+        } else {
+            flash('success', 'Angebot angenommen. Wir legen los!');
+        }
         redirect($back);
     }
 

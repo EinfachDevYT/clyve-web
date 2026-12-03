@@ -239,21 +239,42 @@ final class RequestService
         ], ['Preis' => self::priceLabel($amountCents)] + ($delivery !== '' ? ['Lieferung' => $delivery] : []), $description, 'Angebot ansehen');
     }
 
-    public static function respondToOffer(array $request, bool $accept): void
+    /**
+     * @param array{early_start: bool}|null $legal consent from the acceptance form when the legal module is on
+     * @return array{offer: array, early_start: bool, until: ?string, mailed: bool}|null details of an accepted offer
+     */
+    public static function respondToOffer(array $request, bool $accept, ?array $legal = null): ?array
     {
         $offer = self::pendingOffer((int)$request['id']) ?? throw new RuntimeException('No pending offer');
-        Db::transaction(static function () use ($request, $offer, $accept): void {
-            Db::exec("UPDATE request_offers SET status = ?, responded_at = datetime('now') WHERE id = ? AND status = 'pending'", [$accept ? 'accepted' : 'declined', $offer['id']]);
+        $paid = (int)$offer['amount_cents'] > 0;
+        $consent = null;
+        Db::transaction(static function () use ($request, $offer, $accept, $legal, $paid, &$consent): void {
+            $changed = Db::exec("UPDATE request_offers SET status = ?, responded_at = datetime('now') WHERE id = ? AND status = 'pending'", [$accept ? 'accepted' : 'declined', $offer['id']])->rowCount();
+            if ($changed !== 1) {
+                throw new RuntimeException('Offer is no longer pending');
+            }
             Db::exec('UPDATE requests SET status = ? WHERE id = ?', [$accept ? 'accepted' : 'in_review', $request['id']]);
-            self::system((int)$request['id'], $accept ? 'Angebot angenommen.' : 'Angebot abgelehnt.');
+            if ($accept && $legal !== null) {
+                $consent = Legal::recordConsent($request, $offer, $paid && $legal['early_start']);
+                self::system((int)$request['id'], 'Auftrag erteilt (zahlungspflichtig angenommen, AGB Version ' . (int)$consent['terms']['version'] . ').'
+                    . ($paid ? ($consent['early_start'] ? ' Sofortiger Beginn verlangt.' : ' Beginn nach Ablauf der Widerrufsfrist am ' . date_de($consent['until']) . '.') : ''));
+            } else {
+                self::system((int)$request['id'], $accept ? 'Angebot angenommen.' : 'Angebot abgelehnt.');
+            }
         });
         self::touch((int)$request['id'], 'staff');
         Notifier::event(
             ($accept ? 'Angebot angenommen: ' : 'Angebot abgelehnt: ') . $request['public_id'],
             (string)($request['title'] ?: Notifier::TYPES[$request['type']]),
-            ['Kunde' => $request['name'], 'Betrag' => self::priceLabel((int)$offer['amount_cents'])],
+            ['Kunde' => $request['name'], 'Betrag' => self::priceLabel((int)$offer['amount_cents'])]
+                + ($consent && $paid ? ['Start' => $consent['early_start'] ? 'sofort (verlangt)' : 'ab ' . date_de($consent['until'])] : []),
             'Anfragen'
         );
+        if (!$accept) {
+            return null;
+        }
+        $mailed = $consent ? Legal::sendConfirmation($request, $offer, $consent) : false;
+        return ['offer' => $offer, 'early_start' => $consent ? $consent['early_start'] : true, 'until' => $consent['until'] ?? null, 'mailed' => $mailed];
     }
 
     public static function setStatus(array $request, string $status, ?int $progress): bool
@@ -284,9 +305,10 @@ final class RequestService
         return self::notifyCustomer($request, self::STATUSES[$status] . ': ' . $request['public_id'], [$lines[$status]]);
     }
 
+    /** Final price the customer pays (stored amounts are net in the VAT-registered mode). */
     public static function priceLabel(int $cents): string
     {
-        return $cents === 0 ? 'Kostenlos' : money($cents);
+        return $cents === 0 ? 'Kostenlos' : money(InvoiceService::grossCents($cents));
     }
 
     /** Sends a mail with a link to the request: the account page for customers, a fresh private link for guests. */

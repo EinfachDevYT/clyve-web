@@ -349,6 +349,16 @@ sudo systemctl reload php8.4-fpm
 
 Den Dateinamen durch das gewünschte Backup ersetzen. Passt etwas nicht, liegt der alte Stand in `storage/app.sqlite.vorher`.
 
+## Nach der Gewerbeanmeldung
+
+1. Staff → Verwaltung → **Betreiber**: Belegmodus auf „Kleinunternehmer“ oder „Regelbesteuert“ stellen, Steuernummer bzw.
+   USt-IdNr. eintragen.
+2. Verwaltung → **AGB & Widerruf**: Texte prüfen (Vorschau unter `/agb` und `/widerruf`), Schalter einschalten, speichern.
+3. Ab dann: Footer-Links zu AGB, Widerruf und „Verträge hier kündigen“, Annahme nur mit AGB-Häkchen und Button
+   „Zahlungspflichtig annehmen“, Vertragsbestätigung per E-Mail. Dafür muss der E-Mail-Versand eingerichtet sein.
+
+Eingegangene Widerrufe und Kündigungen stehen im Staff-Bereich unter **Widerrufe & Kündigungen**.
+
 ## Wartungsmodus
 
 Im Staff-Bereich unter Verwaltung → Allgemein → „Wartungsmodus“ – oder auf dem Server, z. B. während eines Updates:

@@ -354,7 +354,7 @@ $check = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><pa
 
       <label class="consent">
         <input type="checkbox" name="consent" value="1" required>
-        <span>Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. Details in der <a href="/datenschutz">Datenschutzerklärung</a>. <i>*</i></span>
+        <span>Ich habe die <a href="/datenschutz">Datenschutzerklärung</a> gelesen. Meine Angaben werden zur Bearbeitung der Anfrage gespeichert (Art. 6 Abs. 1 lit. b DSGVO). <i>*</i></span>
       </label>
     </fieldset>
 

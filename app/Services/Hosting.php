@@ -108,7 +108,7 @@ final class Hosting
             return 'Kostenlos';
         }
         $months = (int)$s['term_months'];
-        return money((int)$s['price_cents']) . ($months > 0 ? ' / ' . ($months === 1 ? 'Monat' : $months . ' Monate') : ' einmalig');
+        return money(InvoiceService::grossCents((int)$s['price_cents'])) . ($months > 0 ? ' / ' . ($months === 1 ? 'Monat' : $months . ' Monate') : ' einmalig');
     }
 
     public static function termLabel(int $months): string

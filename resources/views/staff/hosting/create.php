@@ -28,7 +28,7 @@
     <small class="muted"><?= $plans ? 'Mit Tarif kannst du Preis und Laufzeit leer lassen.' : 'Noch keine Tarife angelegt.' ?></small></label>
 
   <div class="grid-3">
-    <label class="field<?= invalid('price') ?>"><span>Preis (€)</span>
+    <label class="field<?= invalid('price') ?>"><span><?= \App\Services\InvoiceService::mode() === 'regular' ? 'Preis netto (€)' : 'Preis (€)' ?></span>
       <input type="text" name="price" inputmode="decimal" value="<?= e(old('price')) ?>" placeholder="0 = kostenlos"><?= error_for('price') ?></label>
     <label class="field<?= invalid('term_months') ?>"><span>Laufzeit</span>
       <select name="term_months">

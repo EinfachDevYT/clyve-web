@@ -12,7 +12,9 @@ use DateTimeImmutable;
  */
 final class Maintenance
 {
-    private const OPEN_PATHS = ['/impressum', '/datenschutz'];
+    /** Legal pages and the withdrawal/cancellation functions must stay reachable (§ 312k, § 356a BGB). */
+    private const OPEN_PATHS = ['/impressum', '/datenschutz', '/agb', '/widerruf', '/vertrag-widerrufen', '/vertrag-widerrufen/bestaetigen',
+        '/vertraege-kuendigen', '/vertraege-kuendigen/bestaetigen'];
     private const LINK_TTL = 900;
     private const PREVIEW_TTL = 28800;
 

@@ -29,6 +29,9 @@
         <a href="/hosting"<?= View::active('/hosting') ?>>Hosting</a>
         <a href="/scripts"<?= View::active('/scripts') ?>>Scripts</a>
         <a href="/devlog"<?= View::active('/devlog') ?>>Devlog</a>
+        <?php if (\App\Services\Legal::enabled() || ($openDecl = \App\Services\Legal::openDeclarations()) > 0): $openDecl ??= \App\Services\Legal::openDeclarations(); ?>
+          <a href="/erklaerungen"<?= View::active('/erklaerungen') ?>>Widerrufe &amp; Kündigungen<?= $openDecl ? ' <span class="badge badge-warn">' . $openDecl . '</span>' : '' ?></a>
+        <?php endif ?>
         <?php if ($user['role'] === 'admin'): ?>
           <span class="nav-label mono">Verwaltung</span>
           <a href="/verwaltung"<?= View::active('/verwaltung') ?>>Website &amp; System</a>

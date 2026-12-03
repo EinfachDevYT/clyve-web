@@ -2,6 +2,8 @@
 use App\Core\View;
 use App\Services\RequestService;
 use App\Services\Notifier;
+use App\Services\InvoiceService;
+use App\Services\Legal;
 $closed = in_array($request['status'], ['done', 'declined', 'cancelled'], true);
 ?>
 <header class="page-head">
@@ -20,14 +22,26 @@ $closed = in_array($request['status'], ['done', 'declined', 'cancelled'], true);
     <?php if ($offer): ?>
       <section class="offer-card">
         <p class="kicker mono">Dein Angebot</p>
+        <?php $paid = (int)$offer['amount_cents'] > 0; $legal = Legal::enabled(); ?>
         <div class="offer-price"><?= e(RequestService::priceLabel((int)$offer['amount_cents'])) ?></div>
-        <?php if ($offer['delivery'] !== ''): ?><div class="offer-meta">Lieferung: <?= e($offer['delivery']) ?></div><?php endif ?>
+        <?php if ($paid): ?><div class="offer-note"><?= e(InvoiceService::priceNote()) ?></div><?php endif ?>
+        <?php if ($offer['delivery'] !== ''): ?><div class="offer-meta">Lieferzeit: <?= e($offer['delivery']) ?></div><?php endif ?>
         <div class="offer-text"><?= nl2p($offer['description']) ?></div>
-        <div class="actions">
-          <form action="<?= e($base) ?>/angebot" method="post" data-confirm="Angebot verbindlich annehmen?">
-            <?= csrf_field() ?><input type="hidden" name="decision" value="accept">
-            <button class="pill" type="submit">Angebot annehmen</button>
-          </form>
+        <form id="offerAccept" action="<?= e($base) ?>/angebot" method="post" data-confirm="<?= $paid ? 'Angebot jetzt zahlungspflichtig annehmen?' : 'Angebot verbindlich annehmen?' ?>">
+          <?= csrf_field() ?><input type="hidden" name="decision" value="accept">
+          <?php if ($legal): ?>
+            <div class="offer-legal">
+              <label class="consent<?= invalid('terms') ?>"><input type="checkbox" name="terms" value="1" required>
+                <span>Ich habe die <a href="/agb" target="_blank" rel="noopener">AGB</a> gelesen und akzeptiere sie. Die <a href="/widerruf" target="_blank" rel="noopener">Widerrufsbelehrung</a> habe ich zur Kenntnis genommen. <i>*</i></span></label>
+              <?php if ($paid): ?>
+                <label class="consent"><input type="checkbox" name="early_start" value="1">
+                  <span><b>Sofort loslegen (freiwillig):</b> Ich verlange ausdrücklich, dass ihr schon vor Ablauf der 14-tägigen Widerrufsfrist mit der Arbeit beginnt. Mir ist bekannt, dass ich bei einem Widerruf Wertersatz für bereits erbrachte Leistungen schulde und mein Widerrufsrecht bei vollständiger Vertragserfüllung verliere. Ohne Häkchen beginnen wir nach Ablauf der Widerrufsfrist.</span></label>
+              <?php endif ?>
+            </div>
+          <?php endif ?>
+        </form>
+        <div class="actions mt-sm">
+          <button class="pill" type="submit" form="offerAccept"><?= $paid ? ($legal ? 'Zahlungspflichtig annehmen' : 'Angebot verbindlich annehmen') : 'Kostenlos annehmen' ?></button>
           <form action="<?= e($base) ?>/angebot" method="post" data-confirm="Angebot ablehnen? Du kannst danach weiter schreiben.">
             <?= csrf_field() ?><input type="hidden" name="decision" value="decline">
             <button class="pill pill-ghost" type="submit">Ablehnen</button>
@@ -72,9 +86,19 @@ $closed = in_array($request['status'], ['done', 'declined', 'cancelled'], true);
       <section class="panel glass">
         <h2>Vereinbart</h2>
         <dl class="kv mt-sm">
-          <dt>Preis</dt><dd><b><?= e(RequestService::priceLabel((int)$accepted['amount_cents'])) ?></b></dd>
-          <?php if ($accepted['delivery'] !== ''): ?><dt>Lieferung</dt><dd><?= e($accepted['delivery']) ?></dd><?php endif ?>
+          <dt>Preis</dt><dd><b><?= e(RequestService::priceLabel((int)$accepted['amount_cents'])) ?></b><?php if ((int)$accepted['amount_cents'] > 0): ?><br><small class="muted"><?= e(InvoiceService::priceNote()) ?></small><?php endif ?></dd>
+          <?php if ($accepted['delivery'] !== ''): ?><dt>Lieferzeit</dt><dd><?= e($accepted['delivery']) ?></dd><?php endif ?>
+          <?php if ($accepted['responded_at']): ?><dt>Angenommen</dt><dd><?= date_de($accepted['responded_at'], true) ?></dd><?php endif ?>
+          <?php if ($consent = Legal::consentFor((int)$accepted['id'])): ?>
+            <dt>AGB</dt><dd>Version <?= (int)$consent['terms_version'] ?></dd>
+            <?php if ((int)$accepted['amount_cents'] > 0): ?>
+              <dt>Widerrufsfrist</dt><dd>bis <?= date_de($consent['withdrawal_until']) ?><br><small class="muted"><?= $consent['early_start'] ? 'Du hast den sofortigen Beginn verlangt.' : 'Wir starten nach Ablauf der Frist.' ?></small></dd>
+            <?php endif ?>
+          <?php endif ?>
         </dl>
+        <?php if (!empty($consent) && (int)$accepted['amount_cents'] > 0 && Legal::enabled() && Legal::withdrawalOpen($consent)): ?>
+          <p class="mt-sm small"><a href="/vertrag-widerrufen?vertrag=<?= e(urlencode('Anfrage ' . $request['public_id'])) ?>">Vertrag widerrufen</a></p>
+        <?php endif ?>
       </section>
     <?php endif ?>
 
