@@ -80,6 +80,8 @@ $router->post('/konto/tickets/{id}/schliessen', [TicketController::class, 'close
 
 $router->get('/konto/dienste', [ServiceController::class, 'index']);
 $router->get('/konto/dienste/{id}', [ServiceController::class, 'show']);
+$router->post('/konto/dienste/{id}/verlaengern', [ServiceController::class, 'renew']);
+$router->get('/konto/guthaben', [ServiceController::class, 'balance']);
 
 $router->get('/konto/devlog', [DevlogController::class, 'index']);
 $router->get('/devlog', [DevlogController::class, 'legacy']);

@@ -279,7 +279,7 @@ final class Hosting
                 self::suspend($s, 'Laufzeit abgelaufen', 'auto', 'system');
                 self::mail($s, 'ist pausiert', [
                     'die Laufzeit von „' . $s['name'] . '“ ist am ' . date_de($s['expires_on']) . ' abgelaufen, deshalb ist der Dienst jetzt pausiert.',
-                    'Sobald du verlängerst, läuft er automatisch wieder an.',
+                    'Lade bei Bedarf Guthaben auf und verlängere im Kundenpanel – dann läuft er sofort wieder an.',
                 ]);
                 if (Settings::on('hosting_notify_discord')) {
                     Notifier::event('Dienst automatisch gesperrt', $s['name'], ['Kunde' => $s['customer_name'], 'Abgelaufen' => date_de($s['expires_on'])], 'Hosting');
@@ -303,9 +303,10 @@ final class Hosting
             Db::exec('UPDATE services SET reminded = ? WHERE id = ?', [$marker, $s['id']]);
             $sent = self::mail($s, $left === 0 ? 'läuft heute ab' : 'läuft in ' . $left . ($left === 1 ? ' Tag' : ' Tagen') . ' ab', [
                 'kurze Erinnerung: „' . $s['name'] . '“ läuft am ' . date_de($s['expires_on']) . ' ab.',
-                self::graceDays() > 0
-                    ? 'Danach läuft er noch ' . self::graceDays() . ' Tage weiter, bevor er pausiert wird. Melde dich gern, wenn du verlängern möchtest.'
-                    : 'Danach wird er pausiert. Melde dich gern, wenn du verlängern möchtest.',
+                (self::graceDays() > 0
+                    ? 'Danach läuft er noch ' . self::graceDays() . ' Tage weiter, bevor er pausiert wird.'
+                    : 'Danach wird er pausiert.')
+                . ' Verlängern kannst du selbst im Kundenpanel mit deinem Guthaben (aktuell ' . money(Balance::of((int)$s['customer_id'])) . ', Verlängerung ' . money(Balance::renewalPrice($s)) . ').',
             ]);
             self::log((int)$s['id'], 'reminder', 'Erinnerung: läuft in ' . $left . ' Tagen ab' . ($sent ? ' (E-Mail gesendet).' : ' (kein E-Mail-Versand eingerichtet).'), 'system', false);
             $result['reminded']++;

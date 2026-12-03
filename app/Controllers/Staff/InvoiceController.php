@@ -131,7 +131,8 @@ final class InvoiceController
             redirect($this->url($invoice));
         }
         audit('staff:' . $staff['id'], 'invoice_issued', $number);
-        flash('success', InvoiceService::docLabel() . " {$number} ausgestellt.");
+        $mailed = InvoiceService::notifyIssued((int)$invoice['id']);
+        flash('success', InvoiceService::docLabel() . " {$number} ausgestellt." . ($mailed ? ' Der Kunde hat sie mit den Zahlungsdaten per E-Mail bekommen.' : ''));
         redirect($this->url($invoice));
     }
 
@@ -141,7 +142,10 @@ final class InvoiceController
         $invoice = $this->find($p);
         InvoiceService::markPaid((int)$invoice['id']);
         audit('staff:' . $staff['id'], 'invoice_paid', (string)$invoice['number']);
-        flash('success', 'Als bezahlt markiert.');
+        $mailed = InvoiceService::notifyPaid((int)$invoice['id']);
+        $start = InvoiceService::workStart(InvoiceService::find((int)$invoice['id']) ?? []);
+        flash('success', 'Als bezahlt markiert.' . ($mailed ? ' Der Kunde hat eine Zahlungsbestätigung bekommen.' : '')
+            . ($start ? ' Achtung: Start erst ab ' . date_de($start) . ' (Widerrufsfrist).' : ' Du kannst loslegen.'));
         redirect($this->url($invoice));
     }
 

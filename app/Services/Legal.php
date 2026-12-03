@@ -209,8 +209,8 @@ final class Legal
             ? RequestService::siteUrl('/konto/anfragen/' . $request['id'])
             : RequestService::trackingUrl(RequestService::tokenFor($request) ?? RequestService::rotateToken((int)$request['id']));
         $start = $consent['early_start']
-            ? 'Du hast verlangt, dass wir schon vor Ende der Widerrufsfrist mit der Arbeit beginnen. Widerrufst du danach, schuldest du Wertersatz für bereits erbrachte Leistungen; bei vollständiger Erbringung erlischt dein Widerrufsrecht.'
-            : 'Wir beginnen mit der Arbeit nach Ablauf der Widerrufsfrist am ' . date_de($consent['until']) . '. Möchtest du, dass es früher losgeht, schreib uns einfach.';
+            ? 'Wir arbeiten gegen Vorkasse: Du bekommst gleich die ' . InvoiceService::docLabel() . ', und sobald deine Zahlung eingegangen ist, legen wir los. Du hast verlangt, dass wir schon vor Ende der Widerrufsfrist beginnen. Widerrufst du danach, schuldest du Wertersatz für bereits erbrachte Leistungen; bei vollständiger Erbringung erlischt dein Widerrufsrecht.'
+            : 'Wir arbeiten gegen Vorkasse: Du bekommst gleich die ' . InvoiceService::docLabel() . '. Mit der Arbeit beginnen wir, sobald deine Zahlung eingegangen und die Widerrufsfrist am ' . date_de($consent['until']) . ' abgelaufen ist. Möchtest du, dass es früher losgeht, schreib uns einfach.';
         $facts = [
             'Vertrag'   => $request['public_id'] . ' – ' . ($request['title'] ?: Notifier::TYPES[$request['type']]),
             'Preis'     => RequestService::priceLabel((int)$offer['amount_cents']) . ((int)$offer['amount_cents'] > 0 ? ' (' . InvoiceService::priceNote() . ')' : ''),

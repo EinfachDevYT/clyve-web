@@ -94,11 +94,11 @@ final class InvoiceService
         return (int)round((float)$item['quantity'] * (int)$item['unit_price_cents']);
     }
 
-    public static function createDraft(int $customerId, string $title, int $staffId, ?int $requestId = null): int
+    public static function createDraft(int $customerId, string $title, ?int $staffId, ?int $requestId = null): int
     {
         return Db::insert(
             'INSERT INTO invoices (customer_id, title, created_by, request_id) VALUES (?, ?, ?, ?)',
-            [$customerId, $title, $staffId, $requestId]
+            [$customerId, $title, $staffId ?: null, $requestId]
         );
     }
 
@@ -196,6 +196,58 @@ final class InvoiceService
             );
             return $number;
         });
+    }
+
+    /** Prepayment: tells the customer the invoice is ready, with bank details and due date. */
+    public static function notifyIssued(int $invoiceId): bool
+    {
+        $i = self::find($invoiceId);
+        if (!$i || $i['status'] !== 'issued' || !Mailer::enabled()) {
+            return false;
+        }
+        $s = $i['sender'] ?? [];
+        $facts = [
+            self::docLabel($i) => (string)$i['number'],
+            'Betrag'          => money((int)$i['total_cents']),
+            'Fällig bis'      => date_de($i['due_date']),
+        ];
+        if (!empty($s['iban'])) {
+            $facts += ['Empfänger' => (string)($s['owner'] ?: $s['name']), 'IBAN' => (string)$s['iban']]
+                + (!empty($s['bic']) ? ['BIC' => (string)$s['bic']] : []) + ['Verwendungszweck' => (string)$i['number']];
+        }
+        $lines = $i['request_id']
+            ? ['deine ' . self::docLabel($i) . ' ist da. Wir arbeiten gegen Vorkasse – sobald deine Zahlung eingegangen ist, legen wir mit deinem Projekt los und geben dir Bescheid.']
+            : ['deine ' . self::docLabel($i) . ' ist da. Bitte überweise den Betrag bis zum Fälligkeitsdatum.'];
+        $lines[] = 'Bitte gib als Verwendungszweck die Nummer ' . $i['number'] . ' an, damit wir die Zahlung zuordnen können.';
+        return Mailer::send((string)$i['customer_email'], 'Deine ' . self::docLabel($i) . ' ' . $i['number'],
+            Mailer::compose((string)$i['customer_name'], $lines, self::docLabel($i) . ' ansehen', RequestService::siteUrl('/konto/rechnungen/' . $i['id']), $facts));
+    }
+
+    /** Payment received: confirms it and says when work starts (after the withdrawal period unless an early start was demanded). */
+    public static function notifyPaid(int $invoiceId): bool
+    {
+        $i = self::find($invoiceId);
+        if (!$i || $i['status'] !== 'paid' || !Mailer::enabled()) {
+            return false;
+        }
+        $start = self::workStart($i);
+        $lines = ['deine Zahlung für ' . self::docLabel($i) . ' ' . $i['number'] . ' über ' . money((int)$i['total_cents']) . ' ist eingegangen – danke!'];
+        if ($i['request_id']) {
+            $lines[] = $start ? 'Wie vereinbart beginnen wir nach Ablauf der Widerrufsfrist am ' . date_de($start) . ' mit deinem Projekt.' : 'Wir legen jetzt mit deinem Projekt los. Den Fortschritt siehst du jederzeit in deinem Kundenpanel.';
+        }
+        $url = $i['request_id'] ? RequestService::siteUrl('/konto/anfragen/' . $i['request_id']) : RequestService::siteUrl('/konto/rechnungen/' . $i['id']);
+        return Mailer::send((string)$i['customer_email'], 'Zahlung eingegangen: ' . $i['number'], Mailer::compose((string)$i['customer_name'], $lines, 'Zum Kundenpanel', $url));
+    }
+
+    /** Date work may start because the withdrawal period is still running, or null if it can start now. */
+    public static function workStart(array $invoice): ?string
+    {
+        if (empty($invoice['request_id'])) {
+            return null;
+        }
+        $offer = RequestService::acceptedOffer((int)$invoice['request_id']);
+        $consent = $offer ? Legal::consentFor((int)$offer['id']) : null;
+        return $consent && !$consent['early_start'] && $consent['withdrawal_until'] > date('Y-m-d') ? (string)$consent['withdrawal_until'] : null;
     }
 
     public static function markPaid(int $invoiceId): void

@@ -13,7 +13,7 @@ $progress = Hosting::termProgress($s);
     <p class="meta"><?= Hosting::badge($s) ?><?php if ($s['plan_name']): ?> <span><?= e($s['plan_name']) ?></span><?php endif ?></p>
   </div>
   <?php if (Settings::on('tickets_enabled') && $s['status'] !== 'cancelled'): ?>
-    <a class="pill pill-sm" href="/konto/tickets/neu">Verlängerung oder Hilfe anfragen</a>
+    <a class="pill pill-sm pill-ghost" href="/konto/tickets/neu">Hilfe anfragen</a>
   <?php endif ?>
 </header>
 
@@ -48,6 +48,29 @@ $progress = Hosting::termProgress($s);
     <p class="muted small">Den vollständigen Schlüssel hast du bei der Einrichtung erhalten. Brauchst du einen neuen, melde dich über den Support.</p>
   </section>
 </div>
+
+<?php if ($s['status'] !== 'cancelled' && (int)$s['term_months'] > 0 && (int)$s['price_cents'] > 0): ?>
+  <section class="panel glass stack mt" id="verlaengern">
+    <div class="row-between"><h2>Verlängern</h2><span class="badge badge-muted">Guthaben: <?= money($balance) ?></span></div>
+    <p class="muted small">Dein Dienst läuft nur, solange er bezahlt ist: Verlängern kannst du jederzeit selbst mit deinem Guthaben – ohne Guthaben keine Verlängerung, der Dienst läuft dann einfach aus. Es gibt keine automatische Verlängerung.</p>
+    <dl class="kv">
+      <dt>Verlängerung</dt><dd><b><?= money($price) ?></b> für <?= e(Hosting::termLabel((int)$s['term_months'])) ?><br><small class="muted"><?= e(\App\Services\InvoiceService::priceNote()) ?></small></dd>
+      <dt>Neues Ende</dt><dd><?= date_de(Hosting::addMonths(new DateTimeImmutable($s['expires_on'] && $s['expires_on'] >= date('Y-m-d') ? $s['expires_on'] : 'today'), (int)$s['term_months'])->format('Y-m-d')) ?></dd>
+    </dl>
+    <?php if ($blocker): ?>
+      <div class="notice notice-warn"><?= e($blocker) ?><?php if (str_contains($blocker, 'Guthaben')): ?> <a href="/konto/guthaben">Guthaben aufladen</a><?php endif ?></div>
+    <?php else: ?>
+      <form class="stack" action="/konto/dienste/<?= (int)$s['id'] ?>/verlaengern" method="post" data-confirm="<?= e(money($price)) ?> vom Guthaben abbuchen und verlängern?">
+        <?= csrf_field() ?>
+        <?php if (\App\Services\Legal::enabled()): ?>
+          <label class="consent<?= invalid('terms') ?>"><input type="checkbox" name="terms" value="1" required><span>Ich habe die <a href="/agb" target="_blank" rel="noopener">AGB</a> gelesen und akzeptiere sie. Die <a href="/widerruf" target="_blank" rel="noopener">Widerrufsbelehrung</a> habe ich zur Kenntnis genommen. <i>*</i></span></label>
+          <label class="consent<?= invalid('early_start') ?>"><input type="checkbox" name="early_start" value="1" required><span>Ich verlange ausdrücklich, dass die Verlängerung sofort gilt und der Dienst ohne Unterbrechung weiterläuft. Mir ist bekannt, dass ich bei einem Widerruf Wertersatz für die bis dahin genutzte Zeit schulde. <i>*</i></span></label>
+        <?php endif ?>
+        <div class="row-end"><button class="pill" type="submit">Zahlungspflichtig verlängern (<?= e(money($price)) ?> vom Guthaben)</button></div>
+      </form>
+    <?php endif ?>
+  </section>
+<?php endif ?>
 
 <?php if (\App\Services\Legal::enabled() && $s['status'] !== 'cancelled'): ?>
   <p class="muted small mt">Du möchtest den Dienst beenden? <a href="/vertraege-kuendigen?vertrag=<?= e(urlencode('Dienst #' . (int)$s['id'] . ' ' . $s['name'])) ?>">Vertrag hier kündigen</a></p>

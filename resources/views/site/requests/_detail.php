@@ -24,7 +24,7 @@ $closed = in_array($request['status'], ['done', 'declined', 'cancelled'], true);
         <p class="kicker mono">Dein Angebot</p>
         <?php $paid = (int)$offer['amount_cents'] > 0; $legal = Legal::enabled(); ?>
         <div class="offer-price"><?= e(RequestService::priceLabel((int)$offer['amount_cents'])) ?></div>
-        <?php if ($paid): ?><div class="offer-note"><?= e(InvoiceService::priceNote()) ?></div><?php endif ?>
+        <?php if ($paid): ?><div class="offer-note"><?= e(InvoiceService::priceNote()) ?> · Zahlung per Vorkasse (Überweisung) nach Annahme – wir starten nach Zahlungseingang.</div><?php endif ?>
         <?php if ($offer['delivery'] !== ''): ?><div class="offer-meta">Lieferzeit: <?= e($offer['delivery']) ?></div><?php endif ?>
         <div class="offer-text"><?= nl2p($offer['description']) ?></div>
         <form id="offerAccept" action="<?= e($base) ?>/angebot" method="post" data-confirm="<?= $paid ? 'Angebot jetzt zahlungspflichtig annehmen?' : 'Angebot verbindlich annehmen?' ?>">
@@ -89,6 +89,11 @@ $closed = in_array($request['status'], ['done', 'declined', 'cancelled'], true);
           <dt>Preis</dt><dd><b><?= e(RequestService::priceLabel((int)$accepted['amount_cents'])) ?></b><?php if ((int)$accepted['amount_cents'] > 0): ?><br><small class="muted"><?= e(InvoiceService::priceNote()) ?></small><?php endif ?></dd>
           <?php if ($accepted['delivery'] !== ''): ?><dt>Lieferzeit</dt><dd><?= e($accepted['delivery']) ?></dd><?php endif ?>
           <?php if ($accepted['responded_at']): ?><dt>Angenommen</dt><dd><?= date_de($accepted['responded_at'], true) ?></dd><?php endif ?>
+          <?php if ((int)$accepted['amount_cents'] > 0):
+            $live = array_values(array_filter($invoices, static fn($i) => $i['status'] !== 'cancelled'));
+            $doc = $live[0] ?? null; ?>
+            <dt>Zahlung</dt><dd><?php if ($doc && $doc['status'] === 'paid'): ?>eingegangen ✓<?php elseif ($doc): ?><b>offen</b> – <a href="/konto/rechnungen/<?= (int)$doc['id'] ?>"><?= e(InvoiceService::docLabel()) ?> <?= e($doc['number']) ?> ansehen</a><br><small class="muted">Vorkasse: Wir starten nach Zahlungseingang.</small><?php else: ?>Vorkasse – die <?= e(InvoiceService::docLabel()) ?> folgt in Kürze<?= $request['customer_id'] ? '' : '<br><small class="muted">Erstelle dafür ein Kundenkonto mit derselben E-Mail.</small>' ?><?php endif ?></dd>
+          <?php endif ?>
           <?php if ($consent = Legal::consentFor((int)$accepted['id'])): ?>
             <dt>AGB</dt><dd>Version <?= (int)$consent['terms_version'] ?></dd>
             <?php if ((int)$accepted['amount_cents'] > 0): ?>

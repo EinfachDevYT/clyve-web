@@ -211,9 +211,9 @@ final class RequestController
         if ($decision === 'decline') {
             flash('success', 'Angebot abgelehnt. Schreib uns gern, was wir anpassen sollen.');
         } elseif ($result && (int)$result['offer']['amount_cents'] > 0) {
-            flash('success', 'Auftrag erteilt! ' . ($result['early_start']
-                ? 'Wir legen direkt los.'
-                : 'Wir beginnen nach Ablauf der Widerrufsfrist am ' . date_de($result['until']) . '.')
+            flash('success', 'Auftrag erteilt! Du bekommst gleich die ' . \App\Services\InvoiceService::docLabel() . ' (Vorkasse). ' . ($result['early_start']
+                ? 'Sobald deine Zahlung da ist, legen wir los.'
+                : 'Wir beginnen nach Zahlungseingang und Ablauf der Widerrufsfrist am ' . date_de($result['until']) . '.')
                 . ($result['mailed'] ? ' Die Vertragsbestätigung mit AGB und Widerrufsbelehrung ist per E-Mail unterwegs.' : ''));
         } else {
             flash('success', 'Angebot angenommen. Wir legen los!');

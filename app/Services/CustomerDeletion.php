@@ -25,6 +25,9 @@ final class CustomerDeletion
         if ($services) {
             $out[] = $services === 1 ? 'Ein Hosting-Dienst läuft noch.' : "{$services} Hosting-Dienste laufen noch.";
         }
+        if (($balance = Balance::of($id)) > 0) {
+            $out[] = 'Du hast noch ' . money($balance) . ' Guthaben. Schreib uns über den Support, dann zahlen wir es dir aus.';
+        }
         return $out;
     }
 
@@ -32,15 +35,20 @@ final class CustomerDeletion
     public static function adminBlockers(array $customer): array
     {
         $n = (int)Db::value("SELECT COUNT(*) FROM services WHERE customer_id = ? AND status <> 'cancelled'", [$customer['id']]);
-        return $n ? ['Erst die laufenden Hosting-Dienste kündigen (' . $n . ').'] : [];
+        $out = $n ? ['Erst die laufenden Hosting-Dienste kündigen (' . $n . ').'] : [];
+        if (($balance = Balance::of((int)$customer['id'])) > 0) {
+            $out[] = 'Erst das Restguthaben von ' . money($balance) . ' auszahlen und als „Auszahlung“ buchen.';
+        }
+        return $out;
     }
 
     public static function mustKeep(array $customer): bool
     {
         return (bool)Db::value(
             "SELECT 1 WHERE EXISTS (SELECT 1 FROM invoices WHERE customer_id = ? AND status <> 'draft')
-                         OR EXISTS (SELECT 1 FROM services WHERE customer_id = ?)",
-            [$customer['id'], $customer['id']]
+                         OR EXISTS (SELECT 1 FROM services WHERE customer_id = ?)
+                         OR EXISTS (SELECT 1 FROM balance_entries WHERE customer_id = ?)",
+            [$customer['id'], $customer['id'], $customer['id']]
         );
     }
 

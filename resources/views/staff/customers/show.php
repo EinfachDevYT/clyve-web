@@ -41,6 +41,26 @@
         <?php endforeach ?></ul>
       <?php endif ?>
     </section>
+    <section class="panel glass" id="guthaben">
+      <header class="panel-head"><h2>Guthaben</h2><b><?= money($balance) ?></b></header>
+      <p class="muted small">Verwendungszweck für Aufladungen: <span class="mono"><?= e(\App\Services\Balance::reference((int)$customer['id'])) ?></span></p>
+      <?php if (($user['role'] ?? '') === 'admin'): ?>
+        <form class="grid-3 mt-sm" action="/kunden/<?= (int)$customer['id'] ?>/guthaben" method="post">
+          <?= csrf_field() ?>
+          <label class="field"><span>Art</span><select name="kind">
+            <?php foreach (['topup' => 'Aufladung (Überweisung erhalten)', 'payout' => 'Auszahlung (Restguthaben zurück)', 'correction' => 'Korrektur (+/−)'] as $k => $l): ?><option value="<?= $k ?>"<?= old('kind') === $k ? ' selected' : '' ?>><?= e($l) ?></option><?php endforeach ?>
+          </select></label>
+          <label class="field<?= invalid('amount') ?>"><span>Betrag (€)</span><input type="text" name="amount" inputmode="decimal" placeholder="z. B. 20,00" value="<?= e(old('amount')) ?>"><?= error_for('amount') ?></label>
+          <label class="field"><span>Notiz</span><input type="text" name="note" maxlength="200" placeholder="z. B. Überweisung vom 03.12." value="<?= e(old('note')) ?>"></label>
+          <div class="row-end" style="grid-column:1/-1"><button class="pill pill-sm" type="submit">Buchen</button></div>
+        </form>
+      <?php endif ?>
+      <?php if ($balanceEntries): ?>
+        <ul class="list mt-sm small"><?php foreach ($balanceEntries as $b): ?>
+          <li><span><b><?= e(\App\Services\Balance::KINDS[$b['kind']] ?? $b['kind']) ?></b><small><?= date_de($b['created_at'], true) ?><?= $b['service_name'] ? ' · ' . e($b['service_name']) : '' ?><?= $b['note'] !== '' ? ' · ' . e($b['note']) : '' ?></small></span><span class="mono"><?= ((int)$b['amount_cents'] > 0 ? '+' : '−') . money(abs((int)$b['amount_cents'])) ?></span></li>
+        <?php endforeach ?></ul>
+      <?php endif ?>
+    </section>
     <section class="panel glass">
       <header class="panel-head"><h2>Anfragen</h2></header>
       <?php if (!$requests): ?><p class="empty">Keine Anfragen.</p><?php else: ?>

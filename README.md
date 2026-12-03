@@ -171,6 +171,20 @@ e-mails go out before that (days configurable). Every service has a license key 
 the bot checks via `GET /api/v1/license` with `Authorization: Bearer …`. Customers see their services under
 „Konto → Dienste“. Cron job: `bin/cron.php` every 5 minutes (see `deploy/DEPLOY.md`).
 
+## Prepayment & balance
+
+Everything is prepaid. Projects: after the offer is accepted, create the receipt/invoice from the offer and issue it –
+the customer gets it by e-mail with bank details and the number as payment reference. Mark it as paid when the money
+arrives; the customer gets a confirmation and the request shows whether work may start (withdrawal period).
+Nothing is delivered before payment.
+
+Bot hosting runs on a balance: customers top up by bank transfer with their personal reference (`GUTHABEN K00042`,
+shown under „Konto → Guthaben“). Staff book the transfer on the customer page (Kunden → Guthaben → „Aufladung“), the
+customer gets an e-mail. Customers renew their services themselves under „Konto → Dienste“; the price is taken from the
+balance, a receipt marked as paid is issued and the service is extended. No balance, no renewal – the service simply
+runs out (plus the grace days) and is paused. Payouts of the remaining balance are booked as „Auszahlung“; accounts with
+a balance can't be closed until it is paid out.
+
 ## Script shop (Tebex)
 
 Page `/scripts` with framework filter and „Auf Tebex kaufen“. Products are managed under Staff → Scripts, optionally

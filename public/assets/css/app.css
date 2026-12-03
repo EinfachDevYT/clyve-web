@@ -712,3 +712,6 @@ pre.code code { background: none; border: 0; padding: 0; color: inherit; font-si
 .offer-legal .consent span { font-size: .88rem; }
 .offer-note { font-size: .82rem; color: var(--muted); margin-top: 4px; }
 .footer-col a.footer-strong { color: var(--petal); font-weight: 600; }
+.balance-amount { font-size: 2.4rem; font-weight: 800; margin: 0; color: var(--petal); letter-spacing: -.02em; }
+.table td.pos { color: #86EFAC; }
+.table td.neg { color: var(--lilac); }

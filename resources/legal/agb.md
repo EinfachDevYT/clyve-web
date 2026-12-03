@@ -26,23 +26,24 @@ Wir dürfen zur Erfüllung des Vertrags fremde Werkzeuge, Bibliotheken und Diens
 4. Unmittelbar nach der Annahme erhältst du eine Vertragsbestätigung per E-Mail mit dem Inhalt des Vertrags, diesen AGB und der Widerrufsbelehrung. Den Vertragstext speichern wir; du kannst ihn jederzeit in deinem Kundenpanel bzw. über deinen Link einsehen.
 5. Vertragssprache ist Deutsch.
 
-## § 4 Preise und Zahlung
+## § 4 Preise und Zahlung (Vorkasse)
 
 1. Es gilt der im angenommenen Angebot genannte Festpreis. Alle Preise sind Endpreise. Ob Umsatzsteuer ausgewiesen wird, ergibt sich aus dem Angebot und der Rechnung (zum Beispiel keine Umsatzsteuer nach § 19 UStG als Kleinunternehmer).
-2. Nach Vertragsschluss erhältst du eine Rechnung. Sie ist innerhalb von {{zahlungsziel}} Tagen ab Zugang ohne Abzug per Überweisung auf das in der Rechnung genannte Konto fällig, sofern im Angebot nichts anderes vereinbart ist. Ist im Angebot eine Anzahlung vorgesehen, beginnen wir mit der Arbeit nach deren Eingang.
-3. Bei größeren Projekten können im Angebot Teilzahlungen nach Projektfortschritt vereinbart werden.
-4. Kommst du in Zahlungsverzug, gelten die gesetzlichen Regeln. Bis zur vollständigen Zahlung dürfen wir die Übergabe weiterer Lieferungen oder Zugänge zurückhalten.
+2. Wir arbeiten gegen Vorkasse. Nach Vertragsschluss erhältst du eine Rechnung über den vollen Preis. Sie ist sofort fällig und innerhalb von {{zahlungsziel}} Tagen ab Zugang ohne Abzug per Überweisung auf das in der Rechnung genannte Konto zu zahlen. Die Rechnung findest du auch in deinem Kundenpanel.
+3. Mit der Arbeit beginnen wir erst, wenn die Zahlung bei uns eingegangen ist. Bist du Verbraucher und hast keinen sofortigen Beginn verlangt, beginnen wir außerdem erst nach Ablauf der Widerrufsfrist (§ 6). Vereinbarte Liefertermine beginnen mit dem Arbeitsbeginn.
+4. Ohne vollständige Zahlung gibt es keine Lieferung: Dateien, Zugänge und Installationen erhältst du erst, wenn der Preis bezahlt ist. Mit Annahme des Angebots bist du zur Zahlung verpflichtet. Geht die Zahlung nicht fristgerecht ein, erinnern wir dich und setzen dir eine Nachfrist von mindestens 7 Tagen. Verstreicht auch diese, kommst du in Verzug; wir können dann nach unserer Wahl weiter die Zahlung verlangen (zuzüglich der gesetzlichen Verzugszinsen und angemessener Mahnkosten) oder vom Vertrag zurücktreten. Dein gesetzliches Widerrufsrecht als Verbraucher bleibt unberührt.
+5. Wird der Vertrag wirksam widerrufen oder aus einem anderen Grund rückabgewickelt, erstatten wir bereits gezahlte Beträge nach den gesetzlichen Regeln bzw. der Widerrufsbelehrung.
 
 ## § 5 Ablauf, Mitwirkung und Änderungen
 
 1. Den Fortschritt deines Projekts siehst du jederzeit in deinem Kundenpanel bzw. über deinen privaten Link.
 2. Du stellst uns rechtzeitig alle Informationen, Inhalte (zum Beispiel Texte, Logos, Bilder) und Zugänge zur Verfügung, die wir für das Projekt brauchen, und beantwortest Rückfragen in angemessener Zeit. Verzögert sich das Projekt, weil eine Mitwirkung fehlt, verschieben sich vereinbarte Termine entsprechend.
 3. Die im Angebot genannte Anzahl an Korrekturrunden ist im Preis enthalten. Wünsche, die über den vereinbarten Umfang hinausgehen, setzen wir nach vorheriger Absprache gegen eine gesonderte Vergütung um, die wir dir vorher nennen.
-4. Liefertermine sind nur verbindlich, wenn sie im Angebot ausdrücklich als verbindlich bezeichnet sind. Andernfalls handelt es sich um voraussichtliche Termine.
+4. Liefertermine und Lieferzeiten sind nur verbindlich, wenn sie im Angebot ausdrücklich als verbindlich bezeichnet sind. Andernfalls handelt es sich um voraussichtliche Termine. Lieferzeiten rechnen ab dem Arbeitsbeginn (§ 4 Abs. 3).
 
 ## § 6 Beginn der Arbeit vor Ablauf der Widerrufsfrist
 
-Als Verbraucher hast du ein gesetzliches Widerrufsrecht von 14 Tagen (siehe Widerrufsbelehrung). Mit der Arbeit beginnen wir innerhalb dieser Frist nur, wenn du das bei der Annahme des Angebots ausdrücklich verlangst. Widerrufst du danach, schuldest du uns Wertersatz für die bis dahin erbrachten Leistungen. Ist die Leistung vollständig erbracht, erlischt dein Widerrufsrecht. Verlangst du keinen vorzeitigen Beginn, beginnen wir nach Ablauf der Widerrufsfrist.
+Als Verbraucher hast du ein gesetzliches Widerrufsrecht von 14 Tagen (siehe Widerrufsbelehrung). Mit der Arbeit beginnen wir innerhalb dieser Frist nur, wenn du das bei der Annahme des Angebots ausdrücklich verlangst und deine Zahlung eingegangen ist. Widerrufst du danach, schuldest du uns Wertersatz für die bis dahin erbrachten Leistungen. Ist die Leistung vollständig erbracht, erlischt dein Widerrufsrecht. Verlangst du keinen vorzeitigen Beginn, beginnen wir nach Ablauf der Widerrufsfrist.
 
 ## § 7 Lieferung und Abnahme
 
@@ -68,15 +69,16 @@ Unsere Leistungen laufen häufig auf Plattformen Dritter, zum Beispiel FiveM bzw
 
 ## § 11 Bot-Hosting
 
-1. Beim Bot-Hosting betreiben wir einen Discord-Bot für die gebuchte Laufzeit auf unserer Infrastruktur. Paket, Preis und Laufzeit ergeben sich aus dem Angebot bzw. deinem Dienst im Kundenpanel. Das Entgelt für eine Laufzeit ist im Voraus fällig.
-2. Befristete Dienste enden automatisch mit Ablauf der gebuchten Laufzeit; es gibt keine automatische Verlängerung. Rechtzeitig vor dem Ende erinnern wir dich per E-Mail. Eine Verlängerung erfolgt nur, wenn du sie beauftragst und bezahlst. Nach Ablauf läuft der Bot noch {{karenz}} Tage weiter, damit du in Ruhe verlängern kannst; danach wird er pausiert.
-3. Unbefristete Dienste können beide Seiten mit einer Frist von einem Monat zum Monatsende kündigen. Bei befristeten Diensten ist eine ordentliche Kündigung vor Ablauf der Laufzeit ausgeschlossen. Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt für beide Seiten unberührt.
-4. Kündigen kannst du jederzeit über den Button „Verträge hier kündigen“ auf unserer Website, über dein Kundenpanel oder per E-Mail.
-5. Wir bemühen uns um einen möglichst unterbrechungsfreien Betrieb, schulden aber keine bestimmte Verfügbarkeit, sofern sie nicht im Angebot ausdrücklich zugesagt ist. Kurze Unterbrechungen für Wartung und Updates sind möglich; größere Arbeiten kündigen wir nach Möglichkeit vorher an. Ausfälle von Discord oder anderen Plattformen Dritter liegen außerhalb unseres Einflusses.
-6. Wir dürfen einen Bot vorübergehend sperren, wenn er für rechtswidrige Zwecke, zur Belästigung anderer, für Spam oder unter Verstoß gegen die Bedingungen von Discord genutzt wird, wenn die Sicherheit unserer Systeme gefährdet ist oder wenn du mit der Zahlung in Verzug bist. Wir informieren dich über die Sperre und ihren Grund. Ist der Grund entfallen, heben wir die Sperre auf.
-7. Den Lizenzschlüssel deines Dienstes hältst du geheim. Verdacht auf Missbrauch meldest du uns bitte sofort, wir stellen dir dann einen neuen Schlüssel aus.
-8. Verarbeitet dein Bot personenbezogene Daten (zum Beispiel von Mitgliedern deines Discord-Servers), bist du dafür Verantwortlicher im Sinne der DSGVO und wir verarbeiten diese Daten nur in deinem Auftrag. Einen Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO stellen wir dir auf Anfrage zur Verfügung.
-9. Nach dem Ende eines Dienstes löschen wir die zugehörigen Bot-Daten innerhalb von 30 Tagen, sofern keine gesetzliche Pflicht zur Aufbewahrung besteht. Brauchst du einen Export, melde dich vorher bei uns.
+1. Beim Bot-Hosting betreiben wir einen Discord-Bot für die gebuchte Laufzeit auf unserer Infrastruktur. Paket, Preis und Laufzeit ergeben sich aus dem Angebot bzw. deinem Dienst im Kundenpanel. Das Hosting ist Prepaid: Die erste Laufzeit bezahlst du per Vorkasse, jede weitere Laufzeit vorab aus deinem Guthaben (Abs. 2).
+2. Guthaben: Du kannst dein Kundenkonto per Überweisung mit dem im Kundenpanel angegebenen Verwendungszweck aufladen. Wir schreiben den Betrag nach Zahlungseingang gut und bestätigen das per E-Mail. Das Guthaben wird nicht verzinst, verfällt nicht und kann nur für unsere Leistungen verwendet werden. Nicht verbrauchtes Guthaben zahlen wir dir auf Anfrage jederzeit aus, spätestens wenn du dein Kundenkonto schließt.
+3. Verlängerung: Befristete Dienste enden automatisch mit Ablauf der gebuchten Laufzeit; es gibt keine automatische Verlängerung. Verlängern kannst du selbst im Kundenpanel, solange dein Guthaben den Preis der Verlängerung deckt; der Betrag wird dann sofort von deinem Guthaben abgebucht und du erhältst einen Beleg. Ohne ausreichendes Guthaben ist keine Verlängerung möglich. Rechtzeitig vor dem Ende erinnern wir dich per E-Mail. Nach Ablauf läuft der Bot noch {{karenz}} Tage weiter, damit du in Ruhe verlängern kannst; danach wird er pausiert.
+4. Unbefristete Dienste können beide Seiten mit einer Frist von einem Monat zum Monatsende kündigen. Bei befristeten Diensten ist eine ordentliche Kündigung vor Ablauf der Laufzeit ausgeschlossen. Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt für beide Seiten unberührt.
+5. Kündigen kannst du jederzeit über den Button „Verträge hier kündigen“ auf unserer Website, über dein Kundenpanel oder per E-Mail.
+6. Wir bemühen uns um einen möglichst unterbrechungsfreien Betrieb, schulden aber keine bestimmte Verfügbarkeit, sofern sie nicht im Angebot ausdrücklich zugesagt ist. Kurze Unterbrechungen für Wartung und Updates sind möglich; größere Arbeiten kündigen wir nach Möglichkeit vorher an. Ausfälle von Discord oder anderen Plattformen Dritter liegen außerhalb unseres Einflusses.
+7. Wir dürfen einen Bot vorübergehend sperren, wenn er für rechtswidrige Zwecke, zur Belästigung anderer, für Spam oder unter Verstoß gegen die Bedingungen von Discord genutzt wird, wenn die Sicherheit unserer Systeme gefährdet ist oder wenn du mit der Zahlung in Verzug bist. Wir informieren dich über die Sperre und ihren Grund. Ist der Grund entfallen, heben wir die Sperre auf.
+8. Den Lizenzschlüssel deines Dienstes hältst du geheim. Verdacht auf Missbrauch meldest du uns bitte sofort, wir stellen dir dann einen neuen Schlüssel aus.
+9. Verarbeitet dein Bot personenbezogene Daten (zum Beispiel von Mitgliedern deines Discord-Servers), bist du dafür Verantwortlicher im Sinne der DSGVO und wir verarbeiten diese Daten nur in deinem Auftrag. Einen Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO stellen wir dir auf Anfrage zur Verfügung.
+10. Nach dem Ende eines Dienstes löschen wir die zugehörigen Bot-Daten innerhalb von 30 Tagen, sofern keine gesetzliche Pflicht zur Aufbewahrung besteht. Brauchst du einen Export, melde dich vorher bei uns.
 
 ## § 12 Gewährleistung
 

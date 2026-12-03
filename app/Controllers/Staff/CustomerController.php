@@ -43,7 +43,37 @@ final class CustomerController
             'deleteBlockers' => CustomerDeletion::adminBlockers($customer),
             'mustKeep'  => CustomerDeletion::mustKeep($customer),
             'unpaid'    => (int)Db::value("SELECT COUNT(*) FROM invoices WHERE customer_id = ? AND status = 'issued'", [$id]),
+            'balance'   => \App\Services\Balance::of($id),
+            'balanceEntries' => \App\Services\Balance::entries($id, 15),
         ], $customer['name']);
+    }
+
+    /** Books a top-up (transfer arrived), a payout of the remaining balance or a correction. */
+    public function bookBalance(array $p): void
+    {
+        $staff = Auth::requireAdmin();
+        $customer = Db::one('SELECT * FROM customers WHERE id = ?', [id_param($p)]) ?? abort(404);
+        $back = '/kunden/' . $customer['id'] . '#guthaben';
+        $v = new \App\Core\Validator($_POST);
+        $kind = $v->oneOf('kind', ['topup', 'payout', 'correction'], 'Bitte wähle die Art der Buchung.');
+        $note = $v->text('note', 0, 200, 'Notiz');
+        $raw = trim((string)($_POST['amount'] ?? ''));
+        $negative = str_starts_with($raw, '-');
+        $cents = parse_money(ltrim($raw, '-+ '));
+        if ($cents === null || $cents <= 0) {
+            $v->addError('amount', 'Bitte einen Betrag größer 0 eingeben.');
+        }
+        if ($v->fails()) {
+            fail_back($v->errors(), $back);
+        }
+        try {
+            \App\Services\Balance::book((int)$customer['id'], $negative ? -$cents : $cents, $kind, $note, (int)$staff['id']);
+        } catch (\RuntimeException) {
+            fail_back([], $back, 'Das Guthaben darf nicht negativ werden.');
+        }
+        audit('staff:' . $staff['id'], 'balance_' . $kind, '#' . $customer['id'] . ' ' . ($negative ? '-' : '') . $cents);
+        flash('success', \App\Services\Balance::KINDS[$kind] . ' gebucht. Neues Guthaben: ' . money(\App\Services\Balance::of((int)$customer['id'])) . '.');
+        redirect($back);
     }
 
     private function takeLink(int $id): ?array
