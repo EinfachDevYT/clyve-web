@@ -36,6 +36,7 @@
           <span class="nav-label mono">Verwaltung</span>
           <a href="/verwaltung"<?= View::active('/verwaltung') ?>>Website &amp; System</a>
           <a href="/mitarbeiter"<?= View::active('/mitarbeiter') ?>>Mitarbeiter</a>
+          <a href="/kundenansicht" target="_blank" rel="noopener noreferrer" title="Kundenpanel als fiktiver Vorschau-Kunde öffnen – nur lesen">👁 Kundenansicht</a>
         <?php endif ?>
         <span class="nav-label mono">Persönlich</span>
         <a href="/einstellungen"<?= View::active('/einstellungen') ?>>Einstellungen</a>

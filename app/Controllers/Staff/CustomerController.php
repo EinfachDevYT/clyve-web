@@ -17,9 +17,9 @@ final class CustomerController
         $q = mb_substr($q, 0, 80);
 
         $customers = $q === ''
-            ? Db::all('SELECT * FROM customers ORDER BY deleted_at IS NOT NULL, id DESC LIMIT 200')
+            ? Db::all('SELECT * FROM customers WHERE is_preview = 0 ORDER BY deleted_at IS NOT NULL, id DESC LIMIT 200')
             : Db::all(
-                "SELECT * FROM customers WHERE name LIKE ? ESCAPE '\\' OR email LIKE ? ESCAPE '\\' OR discord LIKE ? ESCAPE '\\' ORDER BY name LIMIT 200",
+                "SELECT * FROM customers WHERE is_preview = 0 AND (name LIKE ? ESCAPE '\\' OR email LIKE ? ESCAPE '\\' OR discord LIKE ? ESCAPE '\\') ORDER BY name LIMIT 200",
                 array_fill(0, 3, '%' . addcslashes($q, '%_\\') . '%')
             );
 
@@ -46,6 +46,15 @@ final class CustomerController
             'balance'   => \App\Services\Balance::of($id),
             'balanceEntries' => \App\Services\Balance::entries($id, 15),
         ], $customer['name']);
+    }
+
+    /** Staff menu „Kundenansicht“: opens the fictional preview customer. */
+    public function viewPreview(): void
+    {
+        $staff = Auth::requireAdmin();
+        header('Location: ' . \App\Services\Impersonation::link(\App\Services\Impersonation::previewCustomerId(), (int)$staff['id']), true, 303);
+        header('Referrer-Policy: no-referrer');
+        exit;
     }
 
     /** "Als Kunde ansehen": read-only view of the customer area, opened in a new tab. */

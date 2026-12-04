@@ -157,6 +157,9 @@ sees it, without their password and without a test account. It is read-only – 
 is marked as read – shows a yellow bar with an „Ansicht beenden“ button and ends after 30 minutes. The one-time link is
 valid for 60 seconds; start and end are written to the audit log.
 
+Without picking a real customer: **„👁 Kundenansicht“** in the staff menu opens the same read-only view for a fictional
+preview customer („Max Vorschau“). It is created on first use and hidden from all customer lists, selects and counts.
+
 ## Closing accounts
 
 Customers can close their account themselves under „Einstellungen → Anmeldung & Sicherheit → Konto schließen“

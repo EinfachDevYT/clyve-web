@@ -118,7 +118,7 @@ final class BotController
         } else {
             $like = '%' . addcslashes($q, '%_\\') . '%';
             $rows = Db::all(
-                "SELECT * FROM customers WHERE deleted_at IS NULL AND (name LIKE ? ESCAPE '\\' OR email LIKE ? ESCAPE '\\' OR discord LIKE ? ESCAPE '\\' OR company LIKE ? ESCAPE '\\')
+                "SELECT * FROM customers WHERE deleted_at IS NULL AND is_preview = 0 AND (name LIKE ? ESCAPE '\\' OR email LIKE ? ESCAPE '\\' OR discord LIKE ? ESCAPE '\\' OR company LIKE ? ESCAPE '\\')
                  ORDER BY name LIMIT 10",
                 array_fill(0, 4, $like)
             );

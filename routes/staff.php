@@ -129,6 +129,7 @@ $router->post('/kunden/{id}/bestaetigen', [CustomerController::class, 'verifyEma
 $router->post('/kunden/{id}/passwort-link', [CustomerController::class, 'sendResetLink']);
 $router->post('/kunden/{id}/loeschen', [CustomerController::class, 'destroy']);
 $router->post('/kunden/{id}/guthaben', [CustomerController::class, 'bookBalance']);
+$router->get('/kundenansicht', [CustomerController::class, 'viewPreview']);
 $router->get('/kunden/{id}/ansehen', [CustomerController::class, 'viewAs']);
 $router->post('/kunden/{id}/discord-trennen', [CustomerController::class, 'unlinkDiscord']);
 

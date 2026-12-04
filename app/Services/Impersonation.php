@@ -17,6 +17,20 @@ final class Impersonation
     /** The only POST requests allowed while viewing. */
     private const ALLOWED_POST = ['/konto/ansicht/beenden', '/logout'];
 
+    /** The fictional customer admins open from the staff menu. Created on first use, never shown in lists. */
+    public static function previewCustomerId(): int
+    {
+        $id = (int)Db::value('SELECT id FROM customers WHERE is_preview = 1 LIMIT 1');
+        if ($id) {
+            return $id;
+        }
+        return Db::insert(
+            "INSERT INTO customers (email, name, password_hash, email_verified_at, salutation, first_name, last_name, street, house_number, zip, city, country, is_preview)
+             VALUES (?, 'Max Vorschau', ?, datetime('now'), 'Herr', 'Max', 'Vorschau', 'Musterstraße', '1', '12345', 'Musterstadt', 'Deutschland', 1)",
+            ['vorschau@clyve.invalid', password_hash(bin2hex(random_bytes(32)), PASSWORD_DEFAULT)]
+        );
+    }
+
     /** One-time link from the staff area to the site (separate domains, separate sessions). */
     public static function link(int $customerId, int $staffId): string
     {
@@ -41,7 +55,7 @@ final class Impersonation
             return false;
         }
         $staff = Db::one("SELECT id, name, role FROM staff WHERE id = ? AND active = 1 AND role = 'admin'", [(int)$staffId]);
-        $customer = Db::one('SELECT id, name, session_version FROM customers WHERE id = ? AND deleted_at IS NULL', [(int)$customerId]);
+        $customer = Db::one('SELECT id, name, session_version, is_preview FROM customers WHERE id = ? AND deleted_at IS NULL', [(int)$customerId]);
         if (!$staff || !$customer) {
             return false;
         }
@@ -51,7 +65,7 @@ final class Impersonation
         $_SESSION['_fp'] = hash('sha256', (string)($_SERVER['HTTP_USER_AGENT'] ?? ''));
         $_SESSION['_sv'] = (int)$customer['session_version'];
         $_SESSION['_imp'] = ['staff' => (int)$staff['id'], 'staff_name' => (string)$staff['name'], 'customer' => (int)$customer['id'],
-                             'customer_name' => (string)$customer['name'], 'until' => time() + self::VIEW_TTL];
+                             'customer_name' => (string)$customer['name'], 'preview' => (int)$customer['is_preview'] === 1, 'until' => time() + self::VIEW_TTL];
         Security::rotateCsrf();
         audit('staff:' . $staff['id'], 'customer_view_started', '#' . $customer['id']);
         return true;
