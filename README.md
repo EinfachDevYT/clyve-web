@@ -180,9 +180,10 @@ Nothing is delivered before payment.
 
 Bot hosting runs on a balance: customers top up by bank transfer with their personal reference (`GUTHABEN K00042`,
 shown under „Konto → Guthaben“). Staff book the transfer on the customer page (Kunden → Guthaben → „Aufladung“), the
-customer gets an e-mail. Customers renew their services themselves under „Konto → Dienste“; the price is taken from the
-balance, a receipt marked as paid is issued and the service is extended. No balance, no renewal – the service simply
-runs out (plus the grace days) and is paused. Payouts of the remaining balance are booked as „Auszahlung“; accounts with
+customer gets an e-mail. Creating a paid service takes the first term from the balance right away (with a receipt marked
+as paid); without enough balance the service is not created. Customers renew themselves under „Konto → Dienste“; the
+price is taken from the balance, a receipt is issued and the service is extended. No balance, nothing runs: there are no
+free grace days by default, the service is paused the day after its term ends. Payouts of the remaining balance are booked as „Auszahlung“; accounts with
 a balance can't be closed until it is paid out.
 
 ## Script shop (Tebex)

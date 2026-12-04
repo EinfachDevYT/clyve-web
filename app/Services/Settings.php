@@ -23,7 +23,7 @@ final class Settings
         'response_time'           => '< 24h',
         'announcement'            => '',
         'hosting_auto_suspend'    => '1',
-        'hosting_grace_days'      => '3',
+        'hosting_grace_days'      => '0',
         'hosting_reminder_days'   => '14,3',
         'hosting_api_enabled'     => '1',
         'hosting_check_interval'  => '300',

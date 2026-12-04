@@ -27,6 +27,9 @@
     </select><?= error_for('plan_id') ?>
     <small class="muted"><?= $plans ? 'Mit Tarif kannst du Preis und Laufzeit leer lassen.' : 'Noch keine Tarife angelegt.' ?></small></label>
 
+  <label class="consent<?= invalid('charge_balance') ?>"><input type="checkbox" name="charge_balance" value="1"<?= old('charge_balance', $_SESSION['_old'] ?? null ? '' : '1') === '1' ? ' checked' : '' ?>>
+    <span><b>Erste Laufzeit sofort vom Guthaben des Kunden abbuchen</b> (Prepaid – ohne Guthaben wird der Dienst nicht angelegt). Nur abwählen, wenn die erste Laufzeit anders bezahlt wurde, z. B. über das Projekt-Angebot.</span></label>
+  <?= error_for('charge_balance') ?>
   <div class="grid-3">
     <label class="field<?= invalid('price') ?>"><span><?= \App\Services\InvoiceService::mode() === 'regular' ? 'Preis netto (€)' : 'Preis (€)' ?></span>
       <input type="text" name="price" inputmode="decimal" value="<?= e(old('price')) ?>" placeholder="0 = kostenlos"><?= error_for('price') ?></label>

@@ -15,7 +15,7 @@ final class Balance
 {
     public const KINDS = [
         'topup'      => 'Aufladung',
-        'renewal'    => 'Verlängerung',
+        'renewal'    => 'Hosting-Laufzeit',
         'payout'     => 'Auszahlung',
         'correction' => 'Korrektur',
     ];
@@ -84,6 +84,53 @@ final class Balance
         return $id;
     }
 
+    /** Receipt for a term paid from the balance (issued and marked as paid). */
+    private static function receipt(array $s, array $customer, int $entryId, string $what, string $until, int $months): ?string
+    {
+        try {
+            $title = $s['name'] . ' – ' . $what;
+            $invoiceId = InvoiceService::createDraft((int)$customer['id'], $title, null, $s['request_id'] ? (int)$s['request_id'] : null);
+            InvoiceService::addItem($invoiceId, mb_substr($s['name'] . ' – Hosting bis ' . date_de($until), 0, 300), 1, Hosting::termLabel($months), (int)$s['price_cents']);
+            InvoiceService::updateDraft($invoiceId, $title, '', 'Bezahlt aus Guthaben.');
+            $number = InvoiceService::issue($invoiceId);
+            InvoiceService::markPaid($invoiceId);
+            Db::exec('UPDATE balance_entries SET invoice_id = ? WHERE id = ?', [$invoiceId, $entryId]);
+            return $number;
+        } catch (\Throwable $e) {
+            error_log('[balance] receipt for entry #' . $entryId . ' failed: ' . $e->getMessage());
+            Notifier::event('Beleg für Hosting-Laufzeit fehlt', $s['name'], ['Kunde' => $customer['name'], 'Fehler' => $e->getMessage()], 'Hosting');
+            return null;
+        }
+    }
+
+    /** Why the first term of a new paid service can't be taken from the balance, or null if it can. */
+    public static function firstTermBlocker(int $priceNet, array $customer): ?string
+    {
+        if (InvoiceService::mode() !== 'hobby' && !CustomerProfile::complete($customer)) {
+            return 'Die Rechnungsadresse des Kunden ist unvollständig.';
+        }
+        $price = InvoiceService::grossCents($priceNet);
+        $have = self::of((int)$customer['id']);
+        return $have < $price ? 'Guthaben reicht nicht: ' . money($have) . ' vorhanden, ' . money($price) . ' nötig. Der Kunde muss erst aufladen.' : null;
+    }
+
+    /** First term of a new service, paid from the balance right when it is set up. */
+    public static function chargeFirstTerm(array $s, array $customer): ?string
+    {
+        $price = self::renewalPrice($s);
+        $entryId = Db::transaction(static function () use ($s, $customer, $price): int {
+            if (self::of((int)$customer['id']) < $price) {
+                throw new RuntimeException('Guthaben reicht nicht.');
+            }
+            return Db::insert(
+                "INSERT INTO balance_entries (customer_id, amount_cents, kind, service_id, note) VALUES (?, ?, 'renewal', ?, ?)",
+                [$customer['id'], -$price, $s['id'], 'Erste Laufzeit (' . Hosting::termLabel((int)$s['term_months']) . ')']
+            );
+        });
+        Hosting::log((int)$s['id'], 'charged', money($price) . ' vom Guthaben abgebucht (erste Laufzeit).', 'system');
+        return self::receipt($s, $customer, $entryId, 'Einrichtung', (string)$s['expires_on'], (int)$s['term_months']);
+    }
+
     /** Price of one renewal term as the customer pays it. */
     public static function renewalPrice(array $s): int
     {
@@ -147,19 +194,7 @@ final class Balance
             return [$entryId, $until];
         });
 
-        // Receipt for the renewed term, paid from the balance.
-        $number = null;
-        try {
-            $invoiceId = InvoiceService::createDraft((int)$customer['id'], $s['name'] . ' – Verlängerung', null, $s['request_id'] ? (int)$s['request_id'] : null);
-            InvoiceService::addItem($invoiceId, mb_substr($s['name'] . ' – Hosting bis ' . date_de($until), 0, 300), 1, Hosting::termLabel($months), (int)$s['price_cents']);
-            InvoiceService::updateDraft($invoiceId, $s['name'] . ' – Verlängerung', '', 'Bezahlt aus Guthaben.');
-            $number = InvoiceService::issue($invoiceId);
-            InvoiceService::markPaid($invoiceId);
-            Db::exec('UPDATE balance_entries SET invoice_id = ? WHERE id = ?', [$invoiceId, $entryId]);
-        } catch (\Throwable $e) {
-            error_log('[balance] receipt for renewal #' . $entryId . ' failed: ' . $e->getMessage());
-            Notifier::event('Beleg für Verlängerung fehlt', $s['name'], ['Kunde' => $customer['name'], 'Fehler' => $e->getMessage()], 'Hosting');
-        }
+        $number = self::receipt($s, $customer, $entryId, 'Verlängerung', $until, $months);
 
         $balance = self::of((int)$customer['id']);
         Mailer::send((string)$customer['email'], $s['name'] . ' verlängert bis ' . date_de($until), Mailer::compose((string)$customer['name'], [

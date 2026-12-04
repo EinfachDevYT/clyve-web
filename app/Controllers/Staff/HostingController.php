@@ -7,6 +7,7 @@ use App\Core\Auth;
 use App\Core\Db;
 use App\Core\Validator;
 use App\Core\View;
+use App\Services\Balance;
 use App\Services\Hosting;
 use App\Services\InvoiceService;
 use App\Services\Settings;
@@ -84,6 +85,11 @@ final class HostingController
             $v->addError('request_id', 'Die Anfrage gehört nicht zu diesem Kunden.');
         }
         $notes = $v->text('notes', 0, 2000, 'Notiz', true);
+        $charge = ($_POST['charge_balance'] ?? '') === '1' && $price > 0 && $term > 0;
+        $customer = $customerId ? Db::one('SELECT * FROM customers WHERE id = ?', [$customerId]) : null;
+        if ($charge && $customer && !$v->fails() && ($why = Balance::firstTermBlocker($price, $customer))) {
+            $v->addError('charge_balance', $why);
+        }
         if ($v->fails()) {
             fail_back($v->errors(), $back);
         }
@@ -94,8 +100,18 @@ final class HostingController
             'price_cents' => $price, 'term_months' => $term, 'starts_on' => $start, 'expires_on' => $expires, 'notes' => $notes,
         ], 'staff:' . $staff['name']);
         audit('staff:' . $staff['id'], 'service_created', '#' . $r['id']);
+        $charged = '';
+        if ($charge) {
+            try {
+                $number = Balance::chargeFirstTerm(Hosting::find((int)$r['id']), $customer);
+                $charged = ' Erste Laufzeit vom Guthaben abgebucht' . ($number ? ' (Beleg ' . $number . ')' : '') . '.';
+            } catch (\RuntimeException) {
+                Hosting::suspend(Hosting::find((int)$r['id']), 'Erste Laufzeit nicht bezahlt', 'staff', 'system');
+                $charged = ' ACHTUNG: Abbuchung fehlgeschlagen, der Dienst ist pausiert.';
+            }
+        }
         $_SESSION['_license_once'] = ['id' => $r['id'], 'key' => $r['key']];
-        flash('success', 'Dienst angelegt. Kopiere jetzt den Lizenzschlüssel – er wird nur einmal angezeigt.');
+        flash('success', 'Dienst angelegt.' . $charged . ' Kopiere jetzt den Lizenzschlüssel – er wird nur einmal angezeigt.');
         redirect('/hosting/' . $r['id']);
     }
 
