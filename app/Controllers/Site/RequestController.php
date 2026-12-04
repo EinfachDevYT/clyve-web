@@ -205,15 +205,17 @@ final class RequestController
         }
         try {
             $result = RequestService::respondToOffer($request, $decision === 'accept', $legal);
+        } catch (\DomainException $e) {
+            fail_back([], $back, $e->getMessage());
         } catch (RuntimeException) {
             fail_back([], $back, 'Dieses Angebot ist nicht mehr offen.');
         }
         if ($decision === 'decline') {
             flash('success', 'Angebot abgelehnt. Schreib uns gern, was wir anpassen sollen.');
         } elseif ($result && (int)$result['offer']['amount_cents'] > 0) {
-            flash('success', 'Auftrag erteilt! Du bekommst gleich die ' . \App\Services\InvoiceService::docLabel() . ' (Vorkasse). ' . ($result['early_start']
-                ? 'Sobald deine Zahlung da ist, legen wir los.'
-                : 'Wir beginnen nach Zahlungseingang und Ablauf der Widerrufsfrist am ' . date_de($result['until']) . '.')
+            flash('success', 'Auftrag erteilt! ' . money($result['charged']) . ' wurden von deinem Guthaben abgebucht. ' . ($result['early_start']
+                ? 'Wir legen los.'
+                : 'Wir beginnen nach Ablauf der Widerrufsfrist am ' . date_de($result['until']) . '.')
                 . ($result['mailed'] ? ' Die Vertragsbestätigung mit AGB und Widerrufsbelehrung ist per E-Mail unterwegs.' : ''));
         } else {
             flash('success', 'Angebot angenommen. Wir legen los!');

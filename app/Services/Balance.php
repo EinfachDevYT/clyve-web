@@ -15,7 +15,7 @@ final class Balance
 {
     public const KINDS = [
         'topup'      => 'Aufladung',
-        'renewal'    => 'Hosting-Laufzeit',
+        'renewal'    => 'Abbuchung',
         'payout'     => 'Auszahlung',
         'correction' => 'Korrektur',
     ];
@@ -28,8 +28,8 @@ final class Balance
     public static function entries(int $customerId, int $limit = 50): array
     {
         return Db::all(
-            'SELECT b.*, s.name AS service_name, i.number AS invoice_number FROM balance_entries b
-             LEFT JOIN services s ON s.id = b.service_id LEFT JOIN invoices i ON i.id = b.invoice_id
+            'SELECT b.*, COALESCE(s.name, CASE WHEN r.id IS NOT NULL THEN \'Projekt \' || r.public_id END) AS service_name, i.number AS invoice_number FROM balance_entries b
+             LEFT JOIN services s ON s.id = b.service_id LEFT JOIN requests r ON r.id = b.request_id LEFT JOIN invoices i ON i.id = b.invoice_id
              WHERE b.customer_id = ? ORDER BY b.id DESC LIMIT ' . max(1, $limit),
             [$customerId]
         );
@@ -77,7 +77,7 @@ final class Balance
             if ($c) {
                 Mailer::send((string)$c['email'], 'Guthaben aufgeladen: +' . money($cents), Mailer::compose((string)$c['name'], [
                     'deine Überweisung ist da – wir haben dir ' . money($cents) . ' gutgeschrieben.',
-                    'Dein Guthaben beträgt jetzt ' . money(self::of($customerId)) . '. Damit kannst du deine Dienste im Kundenpanel verlängern.',
+                    'Dein Guthaben beträgt jetzt ' . money(self::of($customerId)) . '. Damit kannst du im Kundenpanel Angebote annehmen und deine Dienste verlängern.',
                 ], 'Zum Guthaben', RequestService::siteUrl('/konto/guthaben')));
             }
         }
@@ -99,6 +99,59 @@ final class Balance
         } catch (\Throwable $e) {
             error_log('[balance] receipt for entry #' . $entryId . ' failed: ' . $e->getMessage());
             Notifier::event('Beleg für Hosting-Laufzeit fehlt', $s['name'], ['Kunde' => $customer['name'], 'Fehler' => $e->getMessage()], 'Hosting');
+            return null;
+        }
+    }
+
+    /* ---------- projects ---------- */
+
+    /** Why an offer can't be accepted (paid from the balance) right now, or null if it can. */
+    public static function projectBlocker(array $request, array $offer): ?string
+    {
+        if ((int)$offer['amount_cents'] <= 0) {
+            return null;
+        }
+        if (!$request['customer_id']) {
+            return 'Bezahlt wird mit Guthaben aus deinem Kundenkonto. Erstelle ein Konto mit derselben E-Mail-Adresse (oder melde dich an), lade Guthaben auf und nimm das Angebot dann dort an.';
+        }
+        $customer = Db::one('SELECT * FROM customers WHERE id = ?', [$request['customer_id']]);
+        if (!$customer) {
+            return 'Kundenkonto nicht gefunden.';
+        }
+        if (InvoiceService::mode() !== 'hobby' && !CustomerProfile::complete($customer)) {
+            return 'Bitte vervollständige zuerst deine Rechnungsadresse unter Einstellungen → Profil.';
+        }
+        $missing = InvoiceService::grossCents((int)$offer['amount_cents']) - self::of((int)$customer['id']);
+        return $missing > 0 ? 'Dein Guthaben reicht nicht. Lade mindestens ' . money($missing) . ' auf, dann kannst du das Angebot annehmen.' : null;
+    }
+
+    /** Books the project price from the balance. Call inside the acceptance transaction. */
+    public static function debitProject(array $request, array $offer): int
+    {
+        $price = InvoiceService::grossCents((int)$offer['amount_cents']);
+        if (self::of((int)$request['customer_id']) < $price) {
+            throw new \DomainException('Dein Guthaben reicht nicht.');
+        }
+        return Db::insert(
+            "INSERT INTO balance_entries (customer_id, amount_cents, kind, request_id, note) VALUES (?, ?, 'renewal', ?, ?)",
+            [$request['customer_id'], -$price, $request['id'], 'Angebot angenommen']
+        );
+    }
+
+    /** Receipt for an accepted project, issued and marked as paid from the balance. */
+    public static function projectReceipt(array $request, array $offer, int $entryId): ?string
+    {
+        try {
+            $id = InvoiceService::draftFromOffer($request, $offer, null);
+            $inv = InvoiceService::find($id);
+            InvoiceService::updateDraft($id, (string)$inv['title'], '', 'Bezahlt aus Guthaben.');
+            $number = InvoiceService::issue($id);
+            InvoiceService::markPaid($id);
+            Db::exec('UPDATE balance_entries SET invoice_id = ? WHERE id = ?', [$id, $entryId]);
+            return $number;
+        } catch (\Throwable $e) {
+            error_log('[balance] receipt for project entry #' . $entryId . ' failed: ' . $e->getMessage());
+            Notifier::event('Beleg für Projekt fehlt', (string)$request['public_id'], ['Fehler' => $e->getMessage()], 'Anfragen');
             return null;
         }
     }

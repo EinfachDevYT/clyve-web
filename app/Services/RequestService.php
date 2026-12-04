@@ -247,13 +247,20 @@ final class RequestService
     {
         $offer = self::pendingOffer((int)$request['id']) ?? throw new RuntimeException('No pending offer');
         $paid = (int)$offer['amount_cents'] > 0;
+        if ($accept && ($why = Balance::projectBlocker($request, $offer))) {
+            throw new \DomainException($why);
+        }
         $consent = null;
-        Db::transaction(static function () use ($request, $offer, $accept, $legal, $paid, &$consent): void {
+        $entryId = null;
+        Db::transaction(static function () use ($request, $offer, $accept, $legal, $paid, &$consent, &$entryId): void {
             $changed = Db::exec("UPDATE request_offers SET status = ?, responded_at = datetime('now') WHERE id = ? AND status = 'pending'", [$accept ? 'accepted' : 'declined', $offer['id']])->rowCount();
             if ($changed !== 1) {
                 throw new RuntimeException('Offer is no longer pending');
             }
             Db::exec('UPDATE requests SET status = ? WHERE id = ?', [$accept ? 'accepted' : 'in_review', $request['id']]);
+            if ($accept && $paid) {
+                $entryId = Balance::debitProject($request, $offer);
+            }
             if ($accept && $legal !== null) {
                 $consent = Legal::recordConsent($request, $offer, $paid && $legal['early_start']);
                 self::system((int)$request['id'], 'Auftrag erteilt (zahlungspflichtig angenommen, AGB Version ' . (int)$consent['terms']['version'] . ').'
@@ -273,8 +280,10 @@ final class RequestService
         if (!$accept) {
             return null;
         }
-        $mailed = $consent ? Legal::sendConfirmation($request, $offer, $consent) : false;
-        return ['offer' => $offer, 'early_start' => $consent ? $consent['early_start'] : true, 'until' => $consent['until'] ?? null, 'mailed' => $mailed];
+        $number = $entryId ? Balance::projectReceipt($request, $offer, $entryId) : null;
+        $mailed = $consent ? Legal::sendConfirmation($request, $offer, $consent, $number) : false;
+        return ['offer' => $offer, 'early_start' => $consent ? $consent['early_start'] : true, 'until' => $consent['until'] ?? null, 'mailed' => $mailed,
+                'charged' => $entryId ? InvoiceService::grossCents((int)$offer['amount_cents']) : 0, 'number' => $number];
     }
 
     public static function setStatus(array $request, string $status, ?int $progress): bool

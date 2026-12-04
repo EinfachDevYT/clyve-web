@@ -171,20 +171,21 @@ e-mails go out before that (days configurable). Every service has a license key 
 the bot checks via `GET /api/v1/license` with `Authorization: Bearer …`. Customers see their services under
 „Konto → Dienste“. Cron job: `bin/cron.php` every 5 minutes (see `deploy/DEPLOY.md`).
 
-## Prepayment & balance
+## Prepaid balance
 
-Everything is prepaid. Projects: after the offer is accepted, create the receipt/invoice from the offer and issue it –
-the customer gets it by e-mail with bank details and the number as payment reference. Mark it as paid when the money
-arrives; the customer gets a confirmation and the request shows whether work may start (withdrawal period).
-Nothing is delivered before payment.
+Everything is prepaid through the customer's balance. Customers top up by bank transfer with their personal reference
+(`GUTHABEN K00042`, shown under „Konto → Guthaben“); staff book the transfer on the customer page (Kunden → Guthaben →
+„Aufladung“) and the customer gets an e-mail.
 
-Bot hosting runs on a balance: customers top up by bank transfer with their personal reference (`GUTHABEN K00042`,
-shown under „Konto → Guthaben“). Staff book the transfer on the customer page (Kunden → Guthaben → „Aufladung“), the
-customer gets an e-mail. Creating a paid service takes the first term from the balance right away (with a receipt marked
-as paid); without enough balance the service is not created. Customers renew themselves under „Konto → Dienste“; the
-price is taken from the balance, a receipt is issued and the service is extended. No balance, nothing runs: there are no
-free grace days by default, the service is paused the day after its term ends. Payouts of the remaining balance are booked as „Auszahlung“; accounts with
-a balance can't be closed until it is paid out.
+- **Projects:** a paid offer can only be accepted when the balance covers it. Accepting takes the price from the balance
+  and issues a receipt marked as paid; otherwise the customer tops up or declines. Guests need an account for paid offers.
+- **Bot hosting:** creating a paid service takes the first term from the balance (not created without it). Customers
+  renew themselves under „Konto → Dienste“. No balance, nothing runs: no free grace days by default, the service is
+  paused the day after its term ends.
+- Refunds (e.g. after a withdrawal) are booked as „Korrektur“, payouts of the remaining balance as „Auszahlung“.
+  Accounts with a balance can't be closed until it is paid out.
+
+Manual invoices still work: issuing one e-mails it with bank details, marking it paid sends a confirmation.
 
 ## Script shop (Tebex)
 

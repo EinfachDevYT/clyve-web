@@ -11,7 +11,7 @@ $type = Legal::TERMINATION_TYPES[$values['termination_type'] ?? ''] ?? '';
   <?php if ($step === 'form'): ?>
     <p><?= $isW
       ? 'Hier widerrufst du als Verbraucher einen Vertrag, den du in den letzten 14 Tagen mit uns geschlossen hast. Ein Grund ist nicht nötig. Nach dem Absenden bekommst du sofort eine Eingangsbestätigung per E-Mail.'
-      : 'Hier kündigst du einen laufenden Vertrag bei uns, zum Beispiel dein Bot-Hosting. Du brauchst dafür kein Konto. Nach dem Absenden bekommst du sofort eine Eingangsbestätigung per E-Mail.' ?></p>
+      : 'Hier beendest du einen laufenden Prepaid-Dienst bei uns, zum Beispiel dein Bot-Hosting. Rechtlich ist auch eine Prepaid-Buchung ein Vertrag – deshalb heißt der Button so. Ohne Verlängerung endet ein Dienst sowieso automatisch; kündigen musst du nur, wenn du ihn vorher beenden willst (z. B. aus wichtigem Grund). Nicht verbrauchtes Guthaben zahlen wir dir auf Wunsch aus. Du brauchst dafür kein Konto und bekommst sofort eine Eingangsbestätigung per E-Mail.' ?></p>
     <form class="panel glass stack" action="<?= e($action) ?>" method="post" novalidate>
       <?= csrf_field() ?>
       <div class="grid-2">

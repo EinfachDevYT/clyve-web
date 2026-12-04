@@ -65,13 +65,15 @@ final class ServiceController
 
     public function balance(): void
     {
-        $user = $this->guard();
+        $user = Auth::require();
         View::render('site/account/balance', [
             'balance'   => Balance::of((int)$user['id']),
             'entries'   => Balance::entries((int)$user['id']),
             'reference' => Balance::reference((int)$user['id']),
             'bank'      => Balance::bank(),
-            'services'  => Db::all("SELECT * FROM services WHERE customer_id = ? AND status <> 'cancelled' AND price_cents > 0 AND term_months > 0 ORDER BY expires_on", [$user['id']]),
+            'services'  => Settings::on('hosting_customer_view') ? Db::all("SELECT * FROM services WHERE customer_id = ? AND status <> 'cancelled' AND price_cents > 0 AND term_months > 0 ORDER BY expires_on", [$user['id']]) : [],
+            'offers'    => Db::all("SELECT o.amount_cents, r.id AS request_id, r.public_id, r.title FROM request_offers o JOIN requests r ON r.id = o.request_id
+                                    WHERE r.customer_id = ? AND o.status = 'pending' AND o.amount_cents > 0 ORDER BY o.id DESC", [$user['id']]),
         ], 'Guthaben', 'portal');
     }
 

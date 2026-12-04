@@ -103,7 +103,7 @@ final class InvoiceService
     }
 
     /** Draft with the accepted offer as single position. */
-    public static function draftFromOffer(array $request, array $offer, int $staffId): int
+    public static function draftFromOffer(array $request, array $offer, ?int $staffId): int
     {
         $title = $request['title'] !== '' ? $request['title'] : Notifier::TYPES[$request['type']];
         $id = self::createDraft((int)$request['customer_id'], $title, $staffId, (int)$request['id']);
@@ -216,7 +216,7 @@ final class InvoiceService
                 + (!empty($s['bic']) ? ['BIC' => (string)$s['bic']] : []) + ['Verwendungszweck' => (string)$i['number']];
         }
         $lines = $i['request_id']
-            ? ['deine ' . self::docLabel($i) . ' ist da. Wir arbeiten gegen Vorkasse – sobald deine Zahlung eingegangen ist, legen wir mit deinem Projekt los und geben dir Bescheid.']
+            ? ['deine ' . self::docLabel($i) . ' ist da. Bitte überweise den Betrag bis zum Fälligkeitsdatum.']
             : ['deine ' . self::docLabel($i) . ' ist da. Bitte überweise den Betrag bis zum Fälligkeitsdatum.'];
         $lines[] = 'Bitte gib als Verwendungszweck die Nummer ' . $i['number'] . ' an, damit wir die Zahlung zuordnen können.';
         return Mailer::send((string)$i['customer_email'], 'Deine ' . self::docLabel($i) . ' ' . $i['number'],

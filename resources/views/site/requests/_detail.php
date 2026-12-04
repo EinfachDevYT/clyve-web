@@ -24,9 +24,12 @@ $closed = in_array($request['status'], ['done', 'declined', 'cancelled'], true);
         <p class="kicker mono">Dein Angebot</p>
         <?php $paid = (int)$offer['amount_cents'] > 0; $legal = Legal::enabled(); ?>
         <div class="offer-price"><?= e(RequestService::priceLabel((int)$offer['amount_cents'])) ?></div>
-        <?php if ($paid): ?><div class="offer-note"><?= e(InvoiceService::priceNote()) ?> · Zahlung per Vorkasse (Überweisung) nach Annahme – wir starten nach Zahlungseingang.</div><?php endif ?>
+        <?php if ($paid): $block = \App\Services\Balance::projectBlocker($request, $offer); ?>
+          <div class="offer-note"><?= e(InvoiceService::priceNote()) ?> · Bezahlt wird mit deinem Guthaben: Beim Annehmen wird der Preis sofort abgebucht.<?php if ($request['customer_id']): ?> Dein Guthaben: <b><?= money(\App\Services\Balance::of((int)$request['customer_id'])) ?></b><?php endif ?></div>
+        <?php else: $block = null; endif ?>
         <?php if ($offer['delivery'] !== ''): ?><div class="offer-meta">Lieferzeit: <?= e($offer['delivery']) ?></div><?php endif ?>
         <div class="offer-text"><?= nl2p($offer['description']) ?></div>
+        <?php if ($block): ?><div class="notice notice-warn mt-sm"><?= e($block) ?></div><?php endif ?>
         <form id="offerAccept" action="<?= e($base) ?>/angebot" method="post" data-confirm="<?= $paid ? 'Angebot jetzt zahlungspflichtig annehmen?' : 'Angebot verbindlich annehmen?' ?>">
           <?= csrf_field() ?><input type="hidden" name="decision" value="accept">
           <?php if ($legal): ?>
@@ -41,7 +44,11 @@ $closed = in_array($request['status'], ['done', 'declined', 'cancelled'], true);
           <?php endif ?>
         </form>
         <div class="actions mt-sm">
-          <button class="pill" type="submit" form="offerAccept"><?= $paid ? ($legal ? 'Zahlungspflichtig annehmen' : 'Angebot verbindlich annehmen') : 'Kostenlos annehmen' ?></button>
+          <?php if ($block): ?>
+            <?php if ($request['customer_id']): ?><a class="pill" href="/konto/guthaben">Guthaben aufladen</a><?php else: ?><a class="pill" href="/registrieren">Konto erstellen</a><a class="pill pill-ghost" href="/login">Anmelden</a><?php endif ?>
+          <?php else: ?>
+            <button class="pill" type="submit" form="offerAccept"><?= $paid ? 'Zahlungspflichtig annehmen (' . e(RequestService::priceLabel((int)$offer['amount_cents'])) . ' vom Guthaben)' : 'Kostenlos annehmen' ?></button>
+          <?php endif ?>
           <form action="<?= e($base) ?>/angebot" method="post" data-confirm="Angebot ablehnen? Du kannst danach weiter schreiben.">
             <?= csrf_field() ?><input type="hidden" name="decision" value="decline">
             <button class="pill pill-ghost" type="submit">Ablehnen</button>
@@ -92,7 +99,7 @@ $closed = in_array($request['status'], ['done', 'declined', 'cancelled'], true);
           <?php if ((int)$accepted['amount_cents'] > 0):
             $live = array_values(array_filter($invoices, static fn($i) => $i['status'] !== 'cancelled'));
             $doc = $live[0] ?? null; ?>
-            <dt>Zahlung</dt><dd><?php if ($doc && $doc['status'] === 'paid'): ?>eingegangen ✓<?php elseif ($doc): ?><b>offen</b> – <a href="/konto/rechnungen/<?= (int)$doc['id'] ?>"><?= e(InvoiceService::docLabel()) ?> <?= e($doc['number']) ?> ansehen</a><br><small class="muted">Vorkasse: Wir starten nach Zahlungseingang.</small><?php else: ?>Vorkasse – die <?= e(InvoiceService::docLabel()) ?> folgt in Kürze<?= $request['customer_id'] ? '' : '<br><small class="muted">Erstelle dafür ein Kundenkonto mit derselben E-Mail.</small>' ?><?php endif ?></dd>
+            <dt>Zahlung</dt><dd><?php if ($doc && $doc['status'] === 'paid'): ?>bezahlt ✓ – <a href="/konto/rechnungen/<?= (int)$doc['id'] ?>"><?= e(InvoiceService::docLabel()) ?> <?= e($doc['number']) ?></a><?php elseif ($doc): ?><b>offen</b> – <a href="/konto/rechnungen/<?= (int)$doc['id'] ?>"><?= e(InvoiceService::docLabel()) ?> <?= e($doc['number']) ?> ansehen</a><?php else: ?>vom Guthaben abgebucht<?php endif ?></dd>
           <?php endif ?>
           <?php if ($consent = Legal::consentFor((int)$accepted['id'])): ?>
             <dt>AGB</dt><dd>Version <?= (int)$consent['terms_version'] ?></dd>

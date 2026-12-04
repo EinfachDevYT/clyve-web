@@ -99,7 +99,7 @@ $check = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><pa
     <article class="benefit reveal">
       <span class="benefit-icon" aria-hidden="true">💶</span>
       <h3>Festpreis statt Überraschungen</h3>
-      <p>Du bekommst vor dem Start ein klares Angebot zum Festpreis. Bezahlt wird per Vorkasse – sobald das Geld da ist, legen wir los.</p>
+      <p>Du bekommst vor dem Start ein klares Angebot zum Festpreis. Bezahlt wird prepaid mit deinem Guthaben – keine Rechnung, die hinterherläuft.</p>
     </article>
     <article class="benefit reveal">
       <span class="benefit-icon" aria-hidden="true">📈</span>
@@ -392,7 +392,7 @@ $check = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><pa
     </details>
     <details class="glass reveal">
       <summary>Wie wird bezahlt?</summary>
-      <p>Per Vorkasse: Nach der Annahme des Angebots bekommst du die Rechnung per E-Mail und im Kundenpanel und überweist den Festpreis. Sobald die Zahlung da ist, starten wir – den Fortschritt siehst du live. Keine versteckten Kosten – Extras gibt es nur nach Absprache.</p>
+      <p>Prepaid über dein Guthaben: Du lädst dein Kundenkonto per Überweisung auf. Nimmst du ein Angebot an, wird der Festpreis direkt abgebucht und du bekommst den Beleg – passt es dir nicht, lehnst du einfach ab. Bot-Hosting verlängerst du genauso. Keine versteckten Kosten – Extras gibt es nur nach Absprache.</p>
     </details>
     <details class="glass reveal">
       <summary>Wie verfolge ich den Stand meines Projekts?</summary>

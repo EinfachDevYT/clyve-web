@@ -4,13 +4,21 @@ use App\Services\Hosting;
 ?>
 <header class="page-head">
   <div><p class="kicker mono">Kundenbereich</p><h1>Guthaben</h1>
-    <p class="meta"><span>Mit deinem Guthaben verlängerst du deine Bots selbst – ohne Guthaben keine Verlängerung.</span></p></div>
+    <p class="meta"><span>Alles bei uns ist prepaid: Mit deinem Guthaben nimmst du Angebote an und verlängerst deine Bots – ohne Guthaben läuft nichts.</span></p></div>
 </header>
 
 <div class="grid-2 gap-lg align-start">
   <section class="panel glass stack">
     <h2>Aktuelles Guthaben</h2>
     <p class="balance-amount"><?= money($balance) ?></p>
+    <?php if ($offers): ?>
+      <ul class="list small">
+        <?php foreach ($offers as $o): $need = \App\Services\InvoiceService::grossCents((int)$o['amount_cents']); ?>
+          <li><span><a href="/konto/anfragen/<?= (int)$o['request_id'] ?>">Angebot <?= e($o['title'] ?: $o['public_id']) ?></a><small>offen · <?= money($need) ?></small></span>
+            <?= $balance >= $need ? '<span class="badge badge-ok">reicht</span>' : '<span class="badge badge-warn">fehlt ' . e(money($need - $balance)) . '</span>' ?></li>
+        <?php endforeach ?>
+      </ul>
+    <?php endif ?>
     <?php if ($services): ?>
       <ul class="list small">
         <?php foreach ($services as $s): $need = Balance::renewalPrice($s); ?>

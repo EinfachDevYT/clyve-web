@@ -34,7 +34,8 @@ $hasServices = $user && \App\Services\Settings::on('hosting_customer_view') && D
         <a href="/konto"<?= View::active('/konto', true) ?>>Übersicht</a>
         <a href="/konto/anfragen"<?= View::active('/konto/anfragen') ?>>Anfragen</a>
         <a href="/konto/tickets"<?= View::active('/konto/tickets') ?>>Support</a>
-        <?php if ($hasServices): ?><a href="/konto/dienste"<?= View::active('/konto/dienste') ?>>Dienste</a><a href="/konto/guthaben"<?= View::active('/konto/guthaben') ?>>Guthaben</a><?php endif ?>
+        <?php if ($hasServices): ?><a href="/konto/dienste"<?= View::active('/konto/dienste') ?>>Dienste</a><?php endif ?>
+        <a href="/konto/guthaben"<?= View::active('/konto/guthaben') ?>>Guthaben</a>
         <a href="/konto/rechnungen"<?= View::active('/konto/rechnungen') ?>>Rechnungen</a>
         <?php if ($devlogNew !== null): ?><a href="/konto/devlog"<?= View::active('/konto/devlog') ?: View::active('/devlog') ?>>Devlog<?php if ($devlogNew): ?> <span class="nav-count"><?= $devlogNew ?></span><?php endif ?></a><?php endif ?>
         <span class="nav-label mono">Persönlich</span>

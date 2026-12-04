@@ -99,9 +99,6 @@ $quick = [
 
     <section class="panel glass">
       <h2>Status</h2>
-      <?php if ($accepted && (int)$accepted['amount_cents'] > 0 && in_array($request['status'], ['accepted'], true) && !array_filter($invoices, static fn($i) => $i['status'] === 'paid')): ?>
-        <div class="notice notice-warn mt-sm"><b>Vorkasse:</b> Es ist noch keine Zahlung eingegangen. <?= array_filter($invoices, static fn($i) => $i['status'] === 'issued') ? 'Sobald das Geld da ist, markiere den Beleg als bezahlt – der Kunde bekommt dann automatisch eine Bestätigung.' : 'Erstelle unten den Beleg aus dem Angebot und stell ihn aus – der Kunde bekommt ihn mit den Zahlungsdaten per E-Mail.' ?></div>
-      <?php endif ?>
       <?php if ($accepted && (int)$accepted['amount_cents'] > 0 && ($wc = Legal::consentFor((int)$accepted['id'])) && !$wc['early_start'] && Legal::withdrawalOpen($wc) && in_array($request['status'], ['accepted'], true)): ?>
         <div class="notice notice-warn mt-sm">Widerrufsfrist läuft bis <b><?= date_de($wc['withdrawal_until']) ?></b>. Der Kunde hat keinen sofortigen Beginn verlangt – starte erst danach, sonst bekommst du bei einem Widerruf nichts für die Arbeit.</div>
       <?php endif ?>
