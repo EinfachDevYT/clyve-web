@@ -48,6 +48,19 @@ final class CustomerController
         ], $customer['name']);
     }
 
+    /** "Als Kunde ansehen": read-only view of the customer area, opened in a new tab. */
+    public function viewAs(array $p): void
+    {
+        $staff = Auth::requireAdmin();
+        $customer = Db::one('SELECT id, deleted_at FROM customers WHERE id = ?', [id_param($p)]) ?? abort(404);
+        if ($customer['deleted_at']) {
+            fail_back([], '/kunden/' . $customer['id'], 'Gelöschte Konten können nicht angesehen werden.');
+        }
+        header('Location: ' . \App\Services\Impersonation::link((int)$customer['id'], (int)$staff['id']), true, 303);
+        header('Referrer-Policy: no-referrer');
+        exit;
+    }
+
     /** Books a top-up (transfer arrived), a payout of the remaining balance or a correction. */
     public function bookBalance(array $p): void
     {

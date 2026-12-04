@@ -150,6 +150,13 @@ a notification e-mail. Admins can view their own recovery codes again after pass
 that, every view is logged); for all other accounts they are only stored hashed. 2FA secrets are stored encrypted,
 codes and links only hashed.
 
+## Customer view for admins
+
+On a customer page admins can click **„Als Kunde ansehen“**: a new tab opens the customer area exactly as that customer
+sees it, without their password and without a test account. It is read-only – every form submission is blocked, nothing
+is marked as read – shows a yellow bar with an „Ansicht beenden“ button and ends after 30 minutes. The one-time link is
+valid for 60 seconds; start and end are written to the audit log.
+
 ## Closing accounts
 
 Customers can close their account themselves under „Einstellungen → Anmeldung & Sicherheit → Konto schließen“

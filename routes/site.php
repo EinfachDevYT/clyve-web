@@ -50,6 +50,8 @@ $router->get('/bestaetigen/{token}', [AuthController::class, 'verify']);
 $router->get('/email-bestaetigen/{token}', [AuthController::class, 'confirmEmail']);
 
 $router->get('/konto', [AccountController::class, 'dashboard']);
+$router->get('/konto/ansicht/{view}', [AccountController::class, 'startView']);
+$router->post('/konto/ansicht/beenden', [AccountController::class, 'endView']);
 $router->get('/konto/anfragen', [AccountController::class, 'requests']);
 $router->get('/konto/anfragen/{id}', [RequestController::class, 'showForCustomer']);
 $router->post('/konto/anfragen/{id}/antwort', [RequestController::class, 'replyForCustomer']);

@@ -6,6 +6,7 @@
   </div>
   <?php if (!$customer['deleted_at']): ?>
   <div class="actions">
+    <?php if (($user['role'] ?? '') === 'admin'): ?><a class="pill pill-sm pill-ghost" href="/kunden/<?= (int)$customer['id'] ?>/ansehen" target="_blank" rel="noopener noreferrer" title="Kundenpanel so sehen, wie der Kunde es sieht – nur lesen">👁 Als Kunde ansehen</a><?php endif ?>
     <a class="pill pill-sm pill-ghost" href="/hosting/neu?kunde=<?= (int)$customer['id'] ?>">Dienst anlegen</a>
     <a class="pill pill-sm" href="/rechnungen/neu?customer=<?= (int)$customer['id'] ?>">Rechnung erstellen</a>
   </div>

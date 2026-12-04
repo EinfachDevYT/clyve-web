@@ -9,6 +9,22 @@ use App\Core\View;
 
 final class AccountController
 {
+    /** Entry from the staff area: "Als Kunde ansehen". */
+    public function startView(array $p): void
+    {
+        if (!\App\Services\Impersonation::start((string)($p['view'] ?? ''))) {
+            flash('error', 'Der Link ist abgelaufen oder ungültig. Öffne die Kundenansicht bitte erneut im Staff-Bereich.');
+            redirect('/');
+        }
+        redirect('/konto');
+    }
+
+    public function endView(): void
+    {
+        \App\Services\Impersonation::stop();
+        redirect('/');
+    }
+
     public function dashboard(): void
     {
         $user = Auth::require();

@@ -127,7 +127,9 @@ final class RequestController
     {
         header('Referrer-Policy: no-referrer');
         header('X-Robots-Tag: noindex, nofollow');
-        RequestService::markRead((int)$request['id'], 'customer');
+        if (!\App\Services\Impersonation::active()) {
+            RequestService::markRead((int)$request['id'], 'customer');
+        }
 
         $data = [
             'request'  => $request,

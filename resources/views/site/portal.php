@@ -52,6 +52,12 @@ $hasServices = $user && \App\Services\Settings::on('hosting_customer_view') && D
       </div>
     </aside>
     <main id="app" class="staff-main" data-swap="main">
+      <?php if ($imp = \App\Services\Impersonation::active()): ?>
+        <div class="imp-bar" role="status">
+          <span>👁 <b>Kundenansicht</b> als <?= e($imp['customer_name']) ?> · nur lesen · geöffnet von <?= e($imp['staff_name']) ?> · endet <?= date('H:i', (int)$imp['until']) ?> Uhr</span>
+          <form action="/konto/ansicht/beenden" method="post"><?= csrf_field() ?><button class="pill pill-sm" type="submit">Ansicht beenden</button></form>
+        </div>
+      <?php endif ?>
       <?php if (($announcement = \App\Services\Settings::get('announcement')) !== ''): ?>
         <div class="announcement" role="note"><?= e($announcement) ?></div>
       <?php endif ?>

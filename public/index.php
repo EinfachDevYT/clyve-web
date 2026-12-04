@@ -7,6 +7,7 @@ require dirname(__DIR__) . '/app/bootstrap.php';
 
 if (APP_CONTEXT === 'site') {
     App\Services\Maintenance::guard();
+    App\Services\Impersonation::guard();
 }
 
 (require dirname(__DIR__) . '/routes/' . (APP_CONTEXT === 'api' ? 'api' : 'site') . '.php')->dispatch();

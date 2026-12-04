@@ -15,7 +15,9 @@ final class DevlogController
         $user = Auth::require();
         $posts = Devlog::published();
         $seen = (string)($user['devlog_seen_at'] ?? '');
-        Db::exec("UPDATE customers SET devlog_seen_at = datetime('now') WHERE id = ?", [$user['id']]);
+        if (!\App\Services\Impersonation::active()) {
+            Db::exec("UPDATE customers SET devlog_seen_at = datetime('now') WHERE id = ?", [$user['id']]);
+        }
         View::render('site/devlog/index', ['posts' => $posts, 'seen' => $seen], 'Devlog', 'portal');
     }
 

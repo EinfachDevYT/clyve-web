@@ -196,7 +196,7 @@ final class Auth
     {
         $user = self::user();
         if ($user) {
-            if (APP_CONTEXT === 'site' && \App\Services\Account::needsVerification($user)) {
+            if (APP_CONTEXT === 'site' && !isset($_SESSION['_imp']) && \App\Services\Account::needsVerification($user)) {
                 self::logout();
                 $_SESSION['_verify'] = ['id' => (int)$user['id'], 'at' => time()];
                 flash('info', 'Bitte bestätige zuerst deine E-Mail-Adresse.');
