@@ -1,116 +1,78 @@
-## § 1 Geltungsbereich und Anbieter
+## § 1 Allgemeines
 
-Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Verträge, die du mit uns über die Website {{website}} schließt – egal ob du als Verbraucher oder als Unternehmer bestellst.
-
-Anbieter und dein Vertragspartner ist:
+1. Diese Geschäftsbedingungen gelten für alle rechtlichen Beziehungen zwischen dem nachfolgend genannten Anbieter und seinen Kunden über die Website {{website}}. Sie sind Bestandteil aller Aufträge über die Entwicklung von Software (insbesondere FiveM-Scripts, Discord-Bots und Websites) und über das Hosting von Discord-Bots auf Prepaid-Basis.
 
 {{anbieter}}
 
-Verbraucher ist jede natürliche Person, die einen Vertrag zu Zwecken abschließt, die überwiegend weder ihrer gewerblichen noch ihrer selbständigen beruflichen Tätigkeit zugerechnet werden können (§ 13 BGB). Unternehmer ist jede natürliche oder juristische Person, die bei Abschluss des Vertrags in Ausübung ihrer gewerblichen oder selbständigen beruflichen Tätigkeit handelt (§ 14 BGB).
+2. Abweichende Bedingungen des Kunden gelten nicht, es sei denn, der Anbieter hat ihnen ausdrücklich in Textform zugestimmt. Individuelle Abreden zwischen Anbieter und Kunde, insbesondere der Inhalt eines angenommenen Angebots, haben Vorrang.
+3. Es gilt deutsches Recht unter Ausschluss des UN-Kaufrechts. Verbrauchern wird der durch zwingende Rechtsvorschriften ihres Aufenthaltsstaates gewährte Schutz nicht entzogen.
+4. Ist der Kunde Kaufmann, eine juristische Person des öffentlichen Rechts oder ein öffentlich-rechtliches Sondervermögen, ist Gerichtsstand der Sitz des Anbieters.
+5. Für die Verarbeitung personenbezogener Daten gilt die Datenschutz-Grundverordnung (DSGVO); Einzelheiten stehen in der Datenschutzerklärung unter {{website}}/datenschutz. Verarbeitet ein vom Anbieter gehosteter Bot personenbezogene Daten im Auftrag des Kunden, wird ergänzend ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO abgeschlossen.
 
-Abweichende Bedingungen von Unternehmern gelten nur, wenn wir ihnen ausdrücklich in Textform zustimmen.
+## § 2 Leistungsbeschreibung
 
-## § 2 Leistungen
+1. Der Anbieter entwickelt individuelle Software nach den Vorgaben des Kunden (Projekte), insbesondere Scripts für FiveM-Server, Discord-Bots und Websites.
+2. Der Anbieter betreibt auf Wunsch Discord-Bots auf seiner Infrastruktur (Bot-Hosting) auf Prepaid-Basis für die jeweils bezahlte Laufzeit.
+3. Der genaue Leistungsumfang eines Projekts – Funktionen, Lieferform, Lieferzeit, Anzahl der inklusiven Korrekturrunden und Preis – ergibt sich ausschließlich aus dem Angebot, das der Kunde annimmt. Paket, Preis und Laufzeit beim Bot-Hosting ergeben sich aus dem Angebot bzw. aus dem Dienst im Kundenpanel. Beschreibungen auf der Website oder in sozialen Medien sind Beispiele und keine Zusicherung bestimmter Eigenschaften.
+4. Support zu bestehenden Projekten und Diensten erfolgt über das Ticketsystem im Kundenpanel. Anpassungen, Erweiterungen und Arbeiten außerhalb des vereinbarten Umfangs sind nicht enthalten und werden auf Wunsch gesondert angeboten.
 
-Wir entwickeln individuelle Software nach deinen Vorgaben, insbesondere Scripts für FiveM-Server, Discord-Bots und Websites, und betreiben auf Wunsch Discord-Bots auf unserer Infrastruktur (Bot-Hosting, siehe § 11).
+## § 3 Vertragsabschluss und Zahlung
 
-Welche Leistung genau geschuldet ist – Funktionsumfang, Lieferform, Liefertermin, Anzahl der inklusiven Korrekturrunden und Preis – ergibt sich ausschließlich aus dem Angebot, das du annimmst. Beschreibungen auf der Website, in Videos oder auf Social Media sind allgemeine Beispiele und keine Zusicherung bestimmter Eigenschaften.
+1. Eine Anfrage über das Formular auf der Website ist unverbindlich. Der Anbieter erstellt dem Kunden daraufhin ein Angebot, das im Kundenpanel abrufbar ist und an das der Anbieter 14 Tage gebunden ist, sofern darin nichts anderes steht.
+2. Der Vertrag kommt zustande, wenn der Kunde das Angebot über den Button „Zahlungspflichtig annehmen“ annimmt. Bot-Hosting kommt mit der Einrichtung des Dienstes bzw. mit der Verlängerung durch den Kunden zustande. Der Kunde erhält unmittelbar eine Auftragsbestätigung per E-Mail.
+3. Alle Leistungen erfolgen ausschließlich gegen Vorkasse über das Guthaben im Kundenkonto. Der Kunde lädt sein Guthaben per Überweisung mit dem im Kundenpanel angegebenen Verwendungszweck auf; der Anbieter schreibt den Betrag nach Zahlungseingang gut. Das Guthaben ist im Kundenkonto hinterlegt, wird nicht verzinst, verfällt nicht und kann für alle zukünftigen Aufträge genutzt werden.
+4. Ein Angebot kann nur angenommen und ein Dienst nur eingerichtet oder verlängert werden, wenn das Guthaben den Preis deckt. Der Preis wird dann sofort vom Guthaben abgebucht und der Kunde erhält einen Beleg. Ohne ausreichendes Guthaben wird keine Leistung erbracht.
+5. Es gelten die im Angebot bzw. im Kundenpanel angegebenen Preise. Alle Preise sind Endpreise; ob Umsatzsteuer ausgewiesen wird, ergibt sich aus Angebot und Beleg (zum Beispiel keine Umsatzsteuer nach § 19 UStG als Kleinunternehmer).
 
-Wir dürfen zur Erfüllung des Vertrags fremde Werkzeuge, Bibliotheken und Dienste einsetzen, soweit das deine berechtigten Interessen nicht beeinträchtigt.
+## § 4 Verfügbarkeit und Wartung
 
-## § 3 Vertragsschluss
+1. Der Anbieter strebt beim Bot-Hosting eine Verfügbarkeit von 99 % im Jahresmittel an. Ausgenommen sind Zeiten für Wartungsarbeiten sowie Störungen, die der Anbieter nicht zu vertreten hat. Eine 100-prozentige Verfügbarkeit ist technisch nicht möglich.
+2. Notwendige Wartungsarbeiten werden dem Kunden rechtzeitig angekündigt, soweit dies möglich ist.
+3. Für Unterbrechungen außerhalb seines Einflussbereichs, insbesondere Ausfälle oder Änderungen von Discord, Cfx.re/FiveM oder anderen Plattformen Dritter, haftet der Anbieter nicht.
 
-1. Deine Anfrage über das Formular auf der Website ist unverbindlich und noch kein Angebot. Wir prüfen sie und stimmen offene Punkte mit dir ab.
-2. Passt alles, erstellen wir dir ein verbindliches Angebot. Du findest es in deinem Kundenpanel bzw. über deinen privaten Link zur Anfrage und wirst per E-Mail darüber informiert. An das Angebot sind wir 14 Tage gebunden, sofern darin nichts anderes steht.
-3. Der Vertrag kommt zustande, wenn du das Angebot über den Button „Zahlungspflichtig annehmen“ annimmst. Vor dem Klick siehst du noch einmal alle wesentlichen Angaben (Leistung, Gesamtpreis, Lieferzeit) und kannst sie prüfen. Bis dahin kannst du jederzeit abbrechen oder uns Änderungswünsche schreiben.
-4. Unmittelbar nach der Annahme erhältst du eine Auftragsbestätigung per E-Mail mit dem Inhalt deines Auftrags, diesen AGB und der Widerrufsbelehrung. Den Vertragstext speichern wir; du kannst ihn jederzeit in deinem Kundenpanel bzw. über deinen Link einsehen.
-5. Vertragssprache ist Deutsch.
+## § 5 Pflichten des Kunden
 
-## § 4 Preise und Zahlung (Prepaid-Guthaben)
+1. Der Kunde bewahrt seine Zugangsdaten und Lizenzschlüssel sicher auf, gibt sie nur an Personen weiter, die in seinem Auftrag handeln, und teilt dem Anbieter Änderungen seiner Kontaktdaten unverzüglich mit. Bei Verdacht auf Missbrauch eines Lizenzschlüssels informiert er den Anbieter sofort.
+2. Der Kunde stellt dem Anbieter rechtzeitig alle Informationen, Inhalte (zum Beispiel Texte, Logos, Bilder) und Zugänge zur Verfügung, die für ein Projekt nötig sind. Verzögert sich ein Projekt wegen fehlender Mitwirkung, verschieben sich Liefertermine entsprechend.
+3. Jeglicher Missbrauch der Leistungen ist untersagt, insbesondere die Nutzung für rechtswidrige Inhalte, Spam, die Belästigung Dritter oder unter Verstoß gegen die Bedingungen von Discord oder Cfx.re/FiveM.
+4. Der Kunde ist für die Inhalte und Daten verantwortlich, die er bereitstellt oder über einen gehosteten Bot verarbeitet, und stellt sicher, dass er die nötigen Rechte daran hat und den Datenschutz einhält. Wird der Anbieter deswegen von Dritten in Anspruch genommen, stellt der Kunde ihn davon frei, einschließlich angemessener Kosten der Rechtsverteidigung, es sei denn, der Kunde hat die Rechtsverletzung nicht zu vertreten.
+5. Bei einem drohenden oder eingetretenen Verstoß gegen diese Pflichten darf der Anbieter den betroffenen Bot unter Berücksichtigung der berechtigten Interessen des Kunden vorübergehend sperren. Der Anbieter informiert den Kunden unverzüglich über die Maßnahme und hebt sie auf, sobald der Grund entfallen ist.
+6. Der Kunde ist für regelmäßige Backups seiner Server und Daten selbst verantwortlich, insbesondere vor der Installation neuer Software.
 
-1. Es gilt der im angenommenen Angebot genannte Festpreis. Alle Preise sind Endpreise. Ob Umsatzsteuer ausgewiesen wird, ergibt sich aus dem Angebot und dem Beleg (zum Beispiel keine Umsatzsteuer nach § 19 UStG als Kleinunternehmer).
-2. Alle Leistungen sind prepaid und werden über das Guthaben deines Kundenkontos bezahlt. Aufladen, Verwendung und Auszahlung des Guthabens regelt § 11 Abs. 2; die Regeln gelten für Projekte genauso.
-3. Ein Angebot kannst du nur annehmen, wenn dein Guthaben den Preis deckt. Mit der Annahme wird der Preis sofort von deinem Guthaben abgebucht und du erhältst einen Beleg. Reicht das Guthaben nicht, lädst du es auf oder lehnst das Angebot ab – ohne Bezahlung gibt es kein Projekt. Mit der Arbeit beginnen wir nach der Annahme; bist du Verbraucher und hast keinen sofortigen Beginn verlangt, erst nach Ablauf der Widerrufsfrist (§ 6). Lieferzeiten rechnen ab dem Arbeitsbeginn.
-4. Leistungen, die du in Anspruch genommen hast, sind immer zu bezahlen. Wird ein Vertrag wirksam widerrufen oder aus einem anderen Grund rückabgewickelt, erstatten wir den bezahlten Betrag abzüglich eines geschuldeten Wertersatzes für bereits erbrachte Leistungen – auf dein Konto per Überweisung oder, wenn du zustimmst, als Guthaben.
-5. Zusatzleistungen außerhalb des Angebots (§ 5 Abs. 3) bekommst du als neues Angebot, das du ebenfalls mit deinem Guthaben annimmst.
+## § 6 Laufzeit und Kündigung
 
-## § 5 Ablauf, Mitwirkung und Änderungen
+1. Das Bot-Hosting erfolgt auf Prepaid-Basis ohne Mindestvertragslaufzeit. Der Vertrag endet automatisch mit Ablauf der bezahlten Laufzeit, wenn der Kunde den Dienst nicht aus seinem Guthaben verlängert. Der Bot wird dann pausiert; eine automatische Verlängerung gibt es nicht.
+2. Der Kunde kann den Vertrag jederzeit durch Verzicht auf weitere Verlängerungen beenden. Bereits bezahlte Laufzeiten werden nicht anteilig erstattet. Nicht verbrauchtes Guthaben zahlt der Anbieter dem Kunden auf Anfrage aus, spätestens wenn der Kunde sein Kundenkonto schließt.
+3. Der Anbieter behält sich vor, bei Verstößen gegen diese AGB oder gesetzliche Vorgaben das Vertragsverhältnis fristlos zu kündigen.
+4. Nach dem Ende eines Dienstes löscht der Anbieter die zugehörigen Bot-Daten innerhalb von 30 Tagen, sofern keine gesetzliche Pflicht zur Aufbewahrung besteht.
 
-1. Den Fortschritt deines Projekts siehst du jederzeit in deinem Kundenpanel bzw. über deinen privaten Link.
-2. Du stellst uns rechtzeitig alle Informationen, Inhalte (zum Beispiel Texte, Logos, Bilder) und Zugänge zur Verfügung, die wir für das Projekt brauchen, und beantwortest Rückfragen in angemessener Zeit. Verzögert sich das Projekt, weil eine Mitwirkung fehlt, verschieben sich vereinbarte Termine entsprechend.
-3. Die im Angebot genannte Anzahl an Korrekturrunden ist im Preis enthalten. Wünsche, die über den vereinbarten Umfang hinausgehen, setzen wir nach vorheriger Absprache gegen eine gesonderte Vergütung um; dafür bekommst du ein eigenes Angebot.
-4. Liefertermine und Lieferzeiten sind nur verbindlich, wenn sie im Angebot ausdrücklich als verbindlich bezeichnet sind. Andernfalls handelt es sich um voraussichtliche Termine. Lieferzeiten rechnen ab dem Arbeitsbeginn (§ 4 Abs. 3).
+## § 7 Projekte: Lieferung, Abnahme und Nutzungsrechte
 
-## § 6 Beginn der Arbeit vor Ablauf der Widerrufsfrist
+1. Mit der Arbeit beginnt der Anbieter nach Annahme des Angebots (bei Verbrauchern ohne verlangten sofortigen Beginn nach Ablauf der Widerrufsfrist, siehe § 10). Lieferzeiten rechnen ab dem Arbeitsbeginn und sind nur verbindlich, wenn sie im Angebot ausdrücklich so bezeichnet sind.
+2. Die im Angebot genannte Anzahl an Korrekturrunden ist im Preis enthalten. Wünsche darüber hinaus setzt der Anbieter nach Absprache um; dafür erhält der Kunde ein eigenes Angebot.
+3. Der Anbieter liefert digital, zum Beispiel als Dateien, über ein Repository oder durch Installation bzw. Veröffentlichung. Der Kunde prüft die Lieferung und erklärt die Abnahme, wenn sie im Wesentlichen vertragsgemäß ist. Die Leistung gilt als abgenommen, wenn der Anbieter dem Kunden eine angemessene Frist von mindestens 14 Tagen gesetzt hat und der Kunde die Abnahme nicht innerhalb dieser Frist unter Angabe mindestens eines Mangels verweigert; bei Verbrauchern gilt das nur, wenn der Anbieter zusammen mit der Aufforderung in Textform auf diese Folge hingewiesen hat.
+4. Der Kunde erhält an der für ihn erstellten Software ein einfaches, zeitlich und räumlich unbeschränktes Recht zur Nutzung für seine eigenen Projekte. Weiterverkauf, Vermietung, Veröffentlichung oder Weitergabe an Dritte sind ohne Zustimmung des Anbieters in Textform nicht erlaubt; die Übertragung des gesamten Projekts (zum Beispiel beim Verkauf eines Servers) ist erlaubt, wenn der Kunde die Software danach nicht mehr selbst nutzt.
+5. Die Herausgabe des offenen Quellcodes, ein ausschließliches Nutzungsrecht oder eine Veröffentlichung als Open Source schuldet der Anbieter nur, wenn dies im Angebot ausdrücklich vereinbart ist; dafür kann ein Aufpreis anfallen. Allgemeine Bausteine und Know-how darf der Anbieter weiterverwenden. Enthaltene Fremdkomponenten unterliegen ihren eigenen Lizenzen.
+6. Der Anbieter nennt Projekte des Kunden als Referenz nur mit dessen Zustimmung.
 
-Als Verbraucher hast du ein gesetzliches Widerrufsrecht von 14 Tagen (siehe Widerrufsbelehrung). Mit der Arbeit beginnen wir innerhalb dieser Frist nur, wenn du das bei der Annahme des Angebots ausdrücklich verlangst. Widerrufst du danach, schuldest du uns Wertersatz für die bis dahin erbrachten Leistungen. Ist die Leistung vollständig erbracht, erlischt dein Widerrufsrecht. Verlangst du keinen vorzeitigen Beginn, beginnen wir nach Ablauf der Widerrufsfrist.
+## § 8 Gewährleistung und Haftung
 
-## § 7 Lieferung und Abnahme
+1. Es gelten die gesetzlichen Gewährleistungsrechte. Ist der Kunde Unternehmer, verjähren Mängelansprüche in einem Jahr ab Abnahme bzw. Lieferung; das gilt nicht für Schadensersatzansprüche nach Abs. 2 und nicht bei Arglist.
+2. Der Anbieter haftet unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit, nach dem Produkthaftungsgesetz sowie im Umfang einer übernommenen Garantie. Bei leicht fahrlässiger Verletzung einer wesentlichen Vertragspflicht – einer Pflicht, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags überhaupt erst ermöglicht und auf deren Einhaltung der Kunde regelmäßig vertrauen darf – ist die Haftung auf den vertragstypischen, vorhersehbaren Schaden begrenzt. Im Übrigen ist die Haftung für leichte Fahrlässigkeit ausgeschlossen.
+3. Für Datenverlust haftet der Anbieter nur in dem Umfang, der auch bei regelmäßiger, dem Risiko angemessener Datensicherung durch den Kunden entstanden wäre.
+4. Anpassungen, die durch Änderungen von Plattformen Dritter nach der Abnahme nötig werden, sind nicht Teil der Gewährleistung.
 
-1. Wir liefern digital, zum Beispiel als Dateien zum Download, über ein Repository, durch Installation auf deinem Server oder durch Veröffentlichung deiner Website. Die Lieferform ergibt sich aus dem Angebot.
-2. Bei Werkleistungen (zum Beispiel einem Script, einem Bot oder einer Website) prüfst du die Lieferung und erklärst die Abnahme, wenn sie im Wesentlichen vertragsgemäß ist. Unwesentliche Mängel berechtigen nicht zur Verweigerung der Abnahme; sie beheben wir im Rahmen der Gewährleistung.
-3. Die Leistung gilt als abgenommen, wenn wir dir nach der Lieferung eine angemessene Frist von mindestens 14 Tagen zur Abnahme gesetzt haben und du die Abnahme nicht innerhalb dieser Frist unter Angabe mindestens eines Mangels verweigerst. Bist du Verbraucher, gilt das nur, wenn wir dich zusammen mit der Aufforderung zur Abnahme in Textform auf diese Folge hingewiesen haben.
-4. Nutzt du die Leistung im Live-Betrieb (zum Beispiel auf deinem öffentlichen Server oder als veröffentlichte Website), ohne Mängel zu melden, spricht das für eine Abnahme.
+## § 9 Änderung der AGB
 
-## § 8 Nutzungsrechte und Quellcode
+1. Der Anbieter kann diese AGB für die Zukunft anpassen. Für bereits geschlossene Verträge gilt die Fassung, die der Kunde bei Vertragsschluss angenommen hat; jede neue Annahme oder Verlängerung erfolgt zu der dann gültigen Fassung.
+2. Über Änderungen informiert der Anbieter den Kunden rechtzeitig per E-Mail.
 
-1. Mit Bezahlung erhältst du an der für dich erstellten Software ein einfaches, zeitlich und räumlich unbeschränktes Recht, sie für deine eigenen Projekte zu nutzen – zum Beispiel ein Script auf deinem eigenen FiveM-Server, einen Bot auf deinem Discord-Server oder eine Website für dein Projekt oder Unternehmen. Bis zur vollständigen Bezahlung ist die Nutzung nur widerruflich zu Testzwecken erlaubt.
-2. Ohne unsere vorherige Zustimmung in Textform darfst du die Software nicht weiterverkaufen, vermieten, veröffentlichen, als Open Source freigeben oder Dritten zur Nutzung außerhalb deines Projekts überlassen. Die Übertragung deines Projekts als Ganzes (zum Beispiel beim Verkauf deines Servers) ist erlaubt, wenn du die Software danach nicht mehr selbst nutzt.
-3. In welcher Form du die Software erhältst (zum Beispiel lauffähig, geschützt bzw. verschlüsselt oder als offener Quellcode), ergibt sich aus dem Angebot. Die Herausgabe des offenen Quellcodes, ein ausschließliches Nutzungsrecht oder die Freigabe als Open Source schulden wir nur, wenn das im Angebot ausdrücklich vereinbart ist; dafür kann ein Aufpreis anfallen.
-4. Allgemeine Bausteine, Werkzeuge und unser Know-how, die nicht speziell für dich entwickelt wurden, dürfen wir weiterhin in anderen Projekten verwenden. Enthaltene Fremdkomponenten (zum Beispiel Open-Source-Bibliotheken oder Frameworks) unterliegen ihren eigenen Lizenzen, die vorgehen.
+## § 10 Widerrufsrecht für Verbraucher
 
-## § 9 Deine Inhalte
+1. Verbrauchern im Sinne des § 13 BGB steht ein gesetzliches Widerrufsrecht von 14 Tagen zu. Die Einzelheiten, das Muster-Widerrufsformular und die Widerrufsfunktion stehen in der Widerrufsbelehrung unter {{website}}/widerruf.
+2. Verlangt der Kunde, dass der Anbieter vor Ablauf der Widerrufsfrist mit der Leistung beginnt, schuldet er bei einem Widerruf Wertersatz für die bis dahin erbrachten Leistungen bzw. die genutzte Laufzeit. Bei vollständiger Erbringung der Leistung erlischt das Widerrufsrecht.
 
-Für Inhalte, die du uns zur Verfügung stellst (zum Beispiel Logos, Bilder, Texte, Server-Namen), stellst du sicher, dass du die nötigen Rechte daran hast und dass sie nicht gegen Gesetze verstoßen. Werden wir wegen solcher Inhalte von Dritten in Anspruch genommen, stellst du uns davon frei, soweit du die Rechtsverletzung zu vertreten hast; das umfasst auch angemessene Kosten der Rechtsverteidigung.
+## § 11 Schlussbestimmungen
 
-## § 10 Plattformen Dritter
-
-Unsere Leistungen laufen häufig auf Plattformen Dritter, zum Beispiel FiveM bzw. Cfx.re, Discord, Hosting-Anbietern oder Frameworks wie ESX, QBCore oder QBox. Für deren Nutzung gelten deren eigene Bedingungen, die du einhalten musst. Auf Änderungen dieser Plattformen (zum Beispiel neue Schnittstellen, Updates oder Richtlinien) haben wir keinen Einfluss. Anpassungen, die erst durch solche Änderungen nach der Abnahme nötig werden, sind nicht Teil der Gewährleistung; wir bieten sie dir gern gesondert an.
-
-## § 11 Bot-Hosting
-
-1. Beim Bot-Hosting betreiben wir einen Discord-Bot für die gebuchte Laufzeit auf unserer Infrastruktur. Paket, Preis und Laufzeit ergeben sich aus dem Angebot bzw. deinem Dienst im Kundenpanel. Das Hosting ist Prepaid: Die erste Laufzeit und jede Verlängerung werden vorab von deinem Guthaben abgebucht (Abs. 2). Ohne ausreichendes Guthaben wird kein Dienst eingerichtet oder verlängert.
-2. Guthaben (gilt für alle Leistungen): Du kannst dein Kundenkonto per Überweisung mit dem im Kundenpanel angegebenen Verwendungszweck aufladen. Wir schreiben den Betrag nach Zahlungseingang gut und bestätigen das per E-Mail. Das Guthaben wird nicht verzinst, verfällt nicht und kann nur für unsere Leistungen verwendet werden. Nicht verbrauchtes Guthaben zahlen wir dir auf Anfrage jederzeit aus, spätestens wenn du dein Kundenkonto schließt.
-3. Verlängerung: Befristete Dienste enden automatisch mit Ablauf der gebuchten Laufzeit; es gibt keine automatische Verlängerung. Verlängern kannst du selbst im Kundenpanel, solange dein Guthaben den Preis der Verlängerung deckt; der Betrag wird dann sofort von deinem Guthaben abgebucht und du erhältst einen Beleg. Ohne ausreichendes Guthaben ist keine Verlängerung möglich. Rechtzeitig vor dem Ende erinnern wir dich per E-Mail. Ist die Laufzeit abgelaufen und nicht verlängert, wird der Bot pausiert; er läuft wieder, sobald du verlängerst. Eine Kündigung ist nicht nötig: Möchtest du den Dienst nicht weiter nutzen, verlängerst du ihn einfach nicht.
-4. Genutzte Leistung wird immer bezahlt: Für jede Laufzeit, die dein Bot läuft, ist der volle Preis geschuldet. Widerrufst du als Verbraucher eine Buchung, nachdem du den sofortigen Beginn verlangt hast, schuldest du Wertersatz für die bis zum Widerruf genutzte Zeit; nur der Rest wird deinem Guthaben bzw. dir erstattet.
-5. Wir bemühen uns um einen möglichst unterbrechungsfreien Betrieb, schulden aber keine bestimmte Verfügbarkeit, sofern sie nicht im Angebot ausdrücklich zugesagt ist. Kurze Unterbrechungen für Wartung und Updates sind möglich; größere Arbeiten kündigen wir nach Möglichkeit vorher an. Ausfälle von Discord oder anderen Plattformen Dritter liegen außerhalb unseres Einflusses.
-6. Wir dürfen einen Bot vorübergehend sperren, wenn er für rechtswidrige Zwecke, zur Belästigung anderer, für Spam oder unter Verstoß gegen die Bedingungen von Discord genutzt wird, wenn die Sicherheit unserer Systeme gefährdet ist oder wenn du mit der Zahlung in Verzug bist. Wir informieren dich über die Sperre und ihren Grund. Ist der Grund entfallen, heben wir die Sperre auf.
-7. Den Lizenzschlüssel deines Dienstes hältst du geheim. Verdacht auf Missbrauch meldest du uns bitte sofort, wir stellen dir dann einen neuen Schlüssel aus.
-8. Verarbeitet dein Bot personenbezogene Daten (zum Beispiel von Mitgliedern deines Discord-Servers), bist du dafür Verantwortlicher im Sinne der DSGVO und wir verarbeiten diese Daten nur in deinem Auftrag. Einen Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO stellen wir dir auf Anfrage zur Verfügung.
-9. Nach dem Ende eines Dienstes löschen wir die zugehörigen Bot-Daten innerhalb von 30 Tagen, sofern keine gesetzliche Pflicht zur Aufbewahrung besteht. Brauchst du einen Export, melde dich vorher bei uns.
-
-## § 12 Gewährleistung
-
-1. Es gelten die gesetzlichen Gewährleistungsrechte. Mängel meldest du uns bitte mit einer möglichst genauen Beschreibung, am einfachsten über ein Ticket im Kundenpanel.
-2. Bist du Unternehmer, verjähren Mängelansprüche in einem Jahr ab Abnahme bzw. Lieferung. Das gilt nicht für Schadensersatzansprüche nach § 13 und nicht bei Arglist.
-
-## § 13 Haftung
-
-1. Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit, nach dem Produkthaftungsgesetz sowie im Umfang einer übernommenen Garantie.
-2. Bei leicht fahrlässiger Verletzung einer wesentlichen Vertragspflicht – also einer Pflicht, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags überhaupt erst ermöglicht und auf deren Einhaltung du regelmäßig vertrauen darfst – ist unsere Haftung auf den vertragstypischen, vorhersehbaren Schaden begrenzt.
-3. Im Übrigen ist eine Haftung für leichte Fahrlässigkeit ausgeschlossen.
-4. Für den Verlust von Daten haften wir nur in dem Umfang, der auch bei regelmäßiger, dem Risiko angemessener Datensicherung durch dich entstanden wäre. Bitte sichere deine Server und Daten vor der Installation neuer Software.
-5. Diese Beschränkungen gelten auch zugunsten unserer Erfüllungsgehilfen.
-
-## § 14 Referenzen
-
-Wir nennen dein Projekt oder zeigen Ausschnitte davon (zum Beispiel in unserem Portfolio oder auf Social Media) nur, wenn du vorher zugestimmt hast. Deine Zustimmung kannst du jederzeit für die Zukunft widerrufen.
-
-## § 15 Datenschutz
-
-Wie wir deine Daten verarbeiten, erklären wir in unserer Datenschutzerklärung: {{website}}/datenschutz
-
-## § 16 Widerrufsrecht
-
-Als Verbraucher hast du ein gesetzliches Widerrufsrecht. Die Einzelheiten findest du in der Widerrufsbelehrung: {{website}}/widerruf
-
-## § 17 Streitbeilegung
-
-Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen. Bei Problemen schreib uns einfach – wir finden fast immer eine Lösung.
-
-## § 18 Schlussbestimmungen
-
-1. Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts. Bist du Verbraucher, gilt diese Rechtswahl nur, soweit dir dadurch nicht der Schutz zwingender Vorschriften des Staates entzogen wird, in dem du deinen gewöhnlichen Aufenthalt hast.
-2. Bist du Kaufmann, eine juristische Person des öffentlichen Rechts oder ein öffentlich-rechtliches Sondervermögen, ist Gerichtsstand für alle Streitigkeiten aus dem Vertrag unser Sitz.
-3. Änderungen dieser AGB gelten nur für Verträge, die nach der Änderung geschlossen werden. Für einen bestehenden Vertrag gilt die Fassung, die du bei Vertragsschluss angenommen hast.
-4. Sollte eine Bestimmung dieser AGB unwirksam sein, bleibt der Vertrag im Übrigen wirksam. An die Stelle der unwirksamen Bestimmung treten die gesetzlichen Vorschriften.
+1. Der Anbieter ist nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+2. Sollte eine Bestimmung dieser AGB unwirksam sein, bleibt der Vertrag im Übrigen wirksam. An die Stelle der unwirksamen Bestimmung treten die gesetzlichen Vorschriften.

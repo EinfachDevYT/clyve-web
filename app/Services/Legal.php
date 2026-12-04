@@ -41,6 +41,11 @@ final class Legal
             throw new RuntimeException('Unknown legal document');
         }
         $doc = Db::one('SELECT * FROM legal_documents WHERE kind = ? ORDER BY version DESC LIMIT 1', [$kind]);
+        // Shipped text that was never edited follows updates of the shipped text (as a new version, old ones stay).
+        if ($doc && $doc['created_by'] === null && trim($doc['body']) !== self::defaultBody($kind)) {
+            Db::exec('INSERT OR IGNORE INTO legal_documents (kind, version, body) VALUES (?, ?, ?)', [$kind, (int)$doc['version'] + 1, self::defaultBody($kind)]);
+            $doc = Db::one('SELECT * FROM legal_documents WHERE kind = ? ORDER BY version DESC LIMIT 1', [$kind]);
+        }
         if ($doc) {
             return $doc;
         }
@@ -108,7 +113,7 @@ final class Legal
         $inline = static function (string $s): string {
             $s = e($s);
             $s = (string)preg_replace('/\*\*(.+?)\*\*/', '<b>$1</b>', $s);
-            return (string)preg_replace_callback('#https?://[^\s<]+#', static fn(array $m): string => '<a href="' . $m[0] . '">' . $m[0] . '</a>', $s);
+            return (string)preg_replace_callback('#https?://[^\s<]+?(?=[.,;:!?)]*(?:\s|<|$))#', static fn(array $m): string => '<a href="' . $m[0] . '">' . $m[0] . '</a>', $s);
         };
         $flushPara = static function () use (&$para, &$out, $inline): void {
             if ($para) {
@@ -118,7 +123,8 @@ final class Legal
         };
         $flushList = static function () use (&$list, &$out): void {
             if ($list) {
-                $out[] = "<{$list[0]}>" . implode('', $list[1]) . "</{$list[0]}>";
+                $start = $list[0] === 'ol' && ($list[2] ?? 1) > 1 ? ' start="' . (int)$list[2] . '"' : '';
+                $out[] = "<{$list[0]}{$start}>" . implode('', $list[1]) . "</{$list[0]}>";
                 $list = null;
             }
         };
@@ -142,7 +148,7 @@ final class Legal
                 if ($list && $list[0] !== $type) {
                     $flushList();
                 }
-                $list ??= [$type, []];
+                $list ??= [$type, [], $type === 'ol' ? (int)$m[1] : 1];
                 $list[1][] = '<li>' . $inline($m[2]) . '</li>';
                 continue;
             }
