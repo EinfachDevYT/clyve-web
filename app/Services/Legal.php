@@ -215,14 +215,14 @@ final class Legal
             ? $paidLine . 'Du hast verlangt, dass wir sofort loslegen. Widerrufst du danach, schuldest du Wertersatz für bereits erbrachte Leistungen; bei vollständiger Erbringung erlischt dein Widerrufsrecht.'
             : $paidLine . 'Mit der Arbeit beginnen wir nach Ablauf der Widerrufsfrist am ' . date_de($consent['until']) . '. Möchtest du, dass es früher losgeht, schreib uns einfach.';
         $facts = [
-            'Vertrag'   => $request['public_id'] . ' – ' . ($request['title'] ?: Notifier::TYPES[$request['type']]),
+            'Auftrag'   => $request['public_id'] . ' – ' . ($request['title'] ?: Notifier::TYPES[$request['type']]),
             'Preis'     => RequestService::priceLabel((int)$offer['amount_cents']) . ((int)$offer['amount_cents'] > 0 ? ' (' . InvoiceService::priceNote() . ')' : ''),
         ] + ($offer['delivery'] !== '' ? ['Lieferzeit' => $offer['delivery']] : []) + [
             'Geschlossen am' => date_de(gmdate('Y-m-d H:i:s'), true) . ' Uhr',
             'AGB'            => 'Version ' . (int)$consent['terms']['version'],
         ];
         $message = Mailer::compose($request['name'], [
-            'danke für deinen Auftrag! Hiermit bestätigen wir den Vertrag, den du gerade mit uns geschlossen hast. Den Leistungsumfang findest du unten, die AGB und die Widerrufsbelehrung mit dem Muster-Widerrufsformular hängen als Datei an.',
+            'danke für deinen Auftrag! Hiermit bestätigen wir ihn. Den Leistungsumfang findest du unten, die AGB und die Widerrufsbelehrung mit dem Muster-Widerrufsformular hängen als Datei an.',
             $start,
             'Widerrufen kannst du als Verbraucher bis zum ' . date_de($consent['until']) . ' – zum Beispiel über ' . RequestService::siteUrl('/vertrag-widerrufen') . '.',
         ], 'Auftrag ansehen', $url, $facts, (string)$offer['description']);
@@ -230,7 +230,7 @@ final class Legal
             ['AGB-' . self::slug() . '.txt', self::text($consent['terms'])],
             ['Widerrufsbelehrung-' . self::slug() . '.txt', self::text($consent['withdrawal'])],
         ];
-        $sent = Mailer::send($to, 'Vertragsbestätigung: ' . $request['public_id'], $message);
+        $sent = Mailer::send($to, 'Auftragsbestätigung: ' . $request['public_id'], $message);
         if ($sent) {
             Db::exec('UPDATE offer_consents SET confirmation_sent = 1 WHERE offer_id = ?', [$offer['id']]);
         }

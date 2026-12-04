@@ -212,14 +212,16 @@ workflow (fixed-price offers, source code only if agreed, bot hosting without au
 
 When it is on:
 
-- Footer links to AGB, Widerrufsbelehrung, „Vertrag widerrufen“ and „Verträge hier kündigen“.
+- The footer shows only Impressum, AGB and Datenschutzerklärung.
 - Accepting an offer requires ticking the AGB; the button reads „Zahlungspflichtig annehmen“ (§ 312j BGB). Customers can
   optionally demand an early start before the 14-day withdrawal period ends (§ 356 Abs. 4 BGB); without it the staff view
   warns until the period is over. What was agreed (AGB version, early start, deadline, hashed IP) is stored per offer.
-- The customer gets a contract confirmation by e-mail with AGB and Widerrufsbelehrung attached as text files (§ 312f BGB).
-- `/vertrag-widerrufen` (withdrawal function, § 356a BGB) and `/vertraege-kuendigen` (cancellation button, § 312k BGB):
-  two steps (details → confirm), no login needed, also reachable in maintenance mode. The customer instantly gets a receipt
-  with date and time; staff see everything under **Widerrufe & Kündigungen** and on the matching request or service.
+- The customer gets an order confirmation (Auftragsbestätigung) by e-mail with AGB and Widerrufsbelehrung attached as text files (§ 312f BGB).
+- `/vertrag-widerrufen` (withdrawal function, § 356a BGB): two steps (details → confirm), no login needed, also reachable
+  in maintenance mode; linked from the Widerrufsbelehrung and on the request while the period runs. A cancellation button
+  (`/vertraege-kuendigen`, § 312k BGB) exists but is off by default because all services are prepaid and simply run out;
+  it can be switched on under „AGB & Widerruf“. The customer instantly gets a receipt
+  with date and time; staff see everything under **Widerrufe** and on the matching request or service.
 
 Prices shown to customers are always final prices: in the VAT mode offers and hosting are entered net and shown incl. VAT.
 The shipped texts are no legal advice – have them checked before going live.

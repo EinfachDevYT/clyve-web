@@ -727,3 +727,6 @@ pre.code code { background: none; border: 0; padding: 0; color: inherit; font-si
   .staff-nav::-webkit-scrollbar { width: 6px; }
   .staff-nav::-webkit-scrollbar-thumb { background: rgba(168, 85, 247, .35); border-radius: 3px; }
 }
+.footer-legal { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.footer-legal a { color: var(--lilac); text-decoration: none; font-size: .9rem; }
+.footer-legal a:hover { color: var(--petal); }

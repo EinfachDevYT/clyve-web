@@ -139,7 +139,7 @@ final class SettingsController
             }
         }
         $was = Legal::enabled();
-        Settings::set(['legal_enabled' => $enable ? '1' : '0']);
+        Settings::set(['legal_enabled' => $enable ? '1' : '0', 'termination_button' => ($_POST['termination_button'] ?? '') === '1' ? '1' : '0']);
         if ($was !== $enable) {
             audit('staff:' . $staff['id'], $enable ? 'legal_on' : 'legal_off');
         }

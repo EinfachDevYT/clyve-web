@@ -42,6 +42,9 @@ final class LegalController
 
     public function terminateForm(): void
     {
+        if (!\App\Services\Settings::on('termination_button')) {
+            abort(404);
+        }
         $this->form('termination');
     }
 
@@ -52,6 +55,9 @@ final class LegalController
 
     public function terminateReview(): void
     {
+        if (!\App\Services\Settings::on('termination_button')) {
+            abort(404);
+        }
         $this->review('termination');
     }
 
@@ -62,6 +68,9 @@ final class LegalController
 
     public function terminateSubmit(): void
     {
+        if (!\App\Services\Settings::on('termination_button')) {
+            abort(404);
+        }
         $this->submit('termination');
     }
 

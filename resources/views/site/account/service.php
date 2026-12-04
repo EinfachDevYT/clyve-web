@@ -72,7 +72,7 @@ $progress = Hosting::termProgress($s);
   </section>
 <?php endif ?>
 
-<?php if (\App\Services\Legal::enabled() && $s['status'] !== 'cancelled'): ?>
+<?php if (\App\Services\Legal::enabled() && \App\Services\Settings::on('termination_button') && $s['status'] !== 'cancelled'): ?>
   <p class="muted small mt">Du möchtest den Dienst beenden? <a href="/vertraege-kuendigen?vertrag=<?= e(urlencode('Dienst #' . (int)$s['id'] . ' ' . $s['name'])) ?>">Vertrag hier kündigen</a></p>
 <?php endif ?>
 

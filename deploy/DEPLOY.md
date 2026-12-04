@@ -354,10 +354,10 @@ Den Dateinamen durch das gewünschte Backup ersetzen. Passt etwas nicht, liegt d
 1. Staff → Verwaltung → **Betreiber**: Belegmodus auf „Kleinunternehmer“ oder „Regelbesteuert“ stellen, Steuernummer bzw.
    USt-IdNr. eintragen.
 2. Verwaltung → **AGB & Widerruf**: Texte prüfen (Vorschau unter `/agb` und `/widerruf`), Schalter einschalten, speichern.
-3. Ab dann: Footer-Links zu AGB, Widerruf und „Verträge hier kündigen“, Annahme nur mit AGB-Häkchen und Button
+3. Ab dann: AGB im Footer, Annahme nur mit AGB-Häkchen und Button
    „Zahlungspflichtig annehmen“, Vertragsbestätigung per E-Mail. Dafür muss der E-Mail-Versand eingerichtet sein.
 
-Eingegangene Widerrufe und Kündigungen stehen im Staff-Bereich unter **Widerrufe & Kündigungen**.
+Eingegangene Widerrufe stehen im Staff-Bereich unter **Widerrufe**.
 
 ## Wartungsmodus
 

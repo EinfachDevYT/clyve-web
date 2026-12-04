@@ -10,8 +10,11 @@ $on = $settings['legal_enabled'] === '1';
     <div class="row-between"><h2>Verbraucherrecht</h2><?= $on ? '<span class="badge badge-ok">live</span>' : '<span class="badge badge-muted">aus</span>' ?></div>
     <label class="toggle<?= invalid('legal_enabled') ?>"><input type="checkbox" name="legal_enabled" value="1"<?= $on ? ' checked' : '' ?>>
       <span class="toggle-ui" aria-hidden="true"></span><span><b>AGB, Widerruf und Kündigungsbutton aktivieren</b>
-      <small>Verlinkt AGB und Widerrufsbelehrung im Footer, fragt bei der Annahme eines Angebots die AGB und den sofortigen Beginn ab („Zahlungspflichtig annehmen“), verschickt die Vertragsbestätigung mit beiden Texten als Anhang und schaltet die Widerrufsfunktion sowie den Button „Verträge hier kündigen“ frei.</small></span></label>
+      <small>Verlinkt AGB und Widerrufsbelehrung im Footer, fragt bei der Annahme eines Angebots die AGB und den sofortigen Beginn ab („Zahlungspflichtig annehmen“), verschickt die Vertragsbestätigung mit beiden Texten als Anhang und schaltet die Widerrufsfunktion frei.</small></span></label>
     <?= error_for('legal_enabled') ?>
+    <label class="toggle"><input type="checkbox" name="termination_button" value="1"<?= $settings['termination_button'] === '1' ? ' checked' : '' ?>>
+      <span class="toggle-ui" aria-hidden="true"></span><span><b>Kündigungsbutton „Verträge hier kündigen“</b>
+      <small>Standardmäßig aus – deine Dienste sind Prepaid und enden ohne Verlängerung von selbst. Hinweis: § 312k BGB verlangt den Button bei laufenden Diensten für Verbraucher; einschalten, falls du auf Nummer sicher gehen willst.</small></span></label>
     <?php if ($mode === 'hobby'): ?>
       <div class="notice">Du bist noch im Modus <b>Hobby</b>. Schalte das hier ein, sobald dein Gewerbe angemeldet ist, und stell gleichzeitig unter „Betreiber“ den Belegmodus um (Kleinunternehmer oder regulär).</div>
     <?php endif ?>

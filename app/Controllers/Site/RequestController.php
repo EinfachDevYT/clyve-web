@@ -218,7 +218,7 @@ final class RequestController
             flash('success', 'Auftrag erteilt! ' . money($result['charged']) . ' wurden von deinem Guthaben abgebucht. ' . ($result['early_start']
                 ? 'Wir legen los.'
                 : 'Wir beginnen nach Ablauf der Widerrufsfrist am ' . date_de($result['until']) . '.')
-                . ($result['mailed'] ? ' Die Vertragsbestätigung mit AGB und Widerrufsbelehrung ist per E-Mail unterwegs.' : ''));
+                . ($result['mailed'] ? ' Die Auftragsbestätigung mit AGB und Widerrufsbelehrung ist per E-Mail unterwegs.' : ''));
         } else {
             flash('success', 'Angebot angenommen. Wir legen los!');
         }

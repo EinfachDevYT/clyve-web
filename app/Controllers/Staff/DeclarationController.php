@@ -26,7 +26,7 @@ final class DeclarationController
                  WHERE d.status = ? ORDER BY d.id DESC LIMIT 200",
                 [$status]
             ),
-        ], 'Widerrufe & Kündigungen');
+        ], 'Widerrufe');
     }
 
     public function update(array $p): void

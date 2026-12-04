@@ -2,8 +2,8 @@
 use App\Services\Legal;
 ?>
 <header class="page-head">
-  <div><p class="kicker mono">Verträge</p><h1>Widerrufe &amp; Kündigungen</h1>
-    <p class="meta"><span>Eingänge über „Vertrag widerrufen“ und „Verträge hier kündigen“. Der Kunde hat automatisch eine Eingangsbestätigung bekommen.</span></p></div>
+  <div><p class="kicker mono">Kunden</p><h1>Widerrufe</h1>
+    <p class="meta"><span>Eingänge über die Widerrufsfunktion. Der Kunde hat automatisch eine Eingangsbestätigung bekommen.</span></p></div>
 </header>
 <nav class="settings-tabs" aria-label="Status">
   <a href="/erklaerungen"<?= $status === 'open' ? ' aria-current="page"' : '' ?>>Offen</a>

@@ -89,23 +89,20 @@
         <a href="/#ablauf">So läuft ein Auftrag</a>
         <a href="/#faq">Häufige Fragen</a>
       </nav>
-      <nav class="footer-col" aria-label="Kontakt &amp; Rechtliches">
-        <h3>Kontakt &amp; Recht</h3>
+      <nav class="footer-col" aria-label="Kontakt">
+        <h3>Kontakt</h3>
         <?php if (($mail = (string)config('business.email', '')) !== ''): ?><a href="mailto:<?= e($mail) ?>"><?= e($mail) ?></a><?php endif ?>
         <a href="https://discord.com/users/267311011520970752" target="_blank" rel="noopener">Discord</a>
         <a href="https://github.com/EinfachDevYT" target="_blank" rel="noopener">GitHub</a>
-        <a href="/impressum">Impressum</a>
-        <a href="/datenschutz">Datenschutz</a>
-        <?php if (\App\Services\Legal::enabled()): ?>
-          <a href="/agb">AGB</a>
-          <a href="/widerruf">Widerrufsbelehrung</a>
-          <a href="/vertrag-widerrufen">Vertrag widerrufen</a>
-          <a class="footer-strong" href="/vertraege-kuendigen">Verträge hier kündigen</a>
-        <?php endif ?>
       </nav>
     </div>
     <div class="footer-bar">
       <span class="mono muted">© <?= date('Y') ?> Clyve.dev · Alle Rechte vorbehalten</span>
+      <nav class="footer-legal" aria-label="Rechtliches">
+        <a href="/impressum">Impressum</a>
+        <?php if (\App\Services\Legal::enabled()): ?><a href="/agb">AGB</a><?php endif ?>
+        <a href="/datenschutz">Datenschutzerklärung</a>
+      </nav>
       <?php App\Core\View::partial('shared/signature') ?>
     </div>
   </footer>
