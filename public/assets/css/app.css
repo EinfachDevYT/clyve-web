@@ -717,3 +717,13 @@ pre.code code { background: none; border: 0; padding: 0; color: inherit; font-si
 .table td.neg { color: var(--lilac); }
 .imp-bar { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; padding: 10px 16px; margin-bottom: 18px; border-radius: 14px; background: rgba(252, 211, 77, .12); border: 1px solid rgba(252, 211, 77, .55); color: #FDE68A; font-size: .88rem; }
 .imp-bar form { margin: 0; }
+
+/* sidebar: the menu scrolls on its own when the window is too short, logo and account stay put */
+@media (min-width: 981px) {
+  .staff-side { overflow: hidden; }
+  .staff-side > .brand, .staff-side > .signature-compact, .staff-side > .staff-me { flex-shrink: 0; }
+  .staff-nav { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; align-content: start;
+    scrollbar-width: thin; scrollbar-color: rgba(168, 85, 247, .35) transparent; margin-right: -8px; padding-right: 8px; }
+  .staff-nav::-webkit-scrollbar { width: 6px; }
+  .staff-nav::-webkit-scrollbar-thumb { background: rgba(168, 85, 247, .35); border-radius: 3px; }
+}
